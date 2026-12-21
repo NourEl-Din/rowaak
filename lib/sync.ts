@@ -4,8 +4,9 @@ import { useDemo, type SharedState } from "./store";
 
 // Shares the demo state between devices through one Supabase row, with live updates.
 // Without NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_ANON_KEY the demo stays local.
-const URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+// Accept the project URL with or without a trailing "/rest/v1" (the API page shows both).
+const URL = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim().replace(/\/+$/, "").replace(/\/rest\/v1$/, "");
+const KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
 const TABLE = "demo_state";
 
 export const syncEnabled = Boolean(URL && KEY);
