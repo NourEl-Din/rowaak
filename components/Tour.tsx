@@ -48,6 +48,7 @@ const SCENARIOS: Scenario[] = [
   },
 ];
 
+// Renders a page at its own viewport size, scaled to fit the box it sits in.
 function ScaledFrame({ src, width, height }: { src: string; width: number; height: number }) {
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.6);
@@ -71,6 +72,35 @@ function ScaledFrame({ src, width, height }: { src: string; width: number; heigh
   );
 }
 
+// A phone with real proportions: as tall as the space allows, width follows the screen's aspect.
+const PHONE_W = 375;
+const PHONE_H = 780;
+const BEZEL = 8;
+function Phone({ src }: { src: string }) {
+  const area = useRef<HTMLDivElement>(null);
+  const [h, setH] = useState(640);
+  useEffect(() => {
+    const el = area.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => {
+      const byH = el.clientHeight;
+      const byW = ((el.clientWidth - 2 * BEZEL) * PHONE_H) / PHONE_W + 2 * BEZEL;
+      setH(Math.max(420, Math.min(byH, byW, PHONE_H + 2 * BEZEL)));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const w = ((h - 2 * BEZEL) * PHONE_W) / PHONE_H + 2 * BEZEL;
+  return (
+    <div ref={area} className="flex-1 min-h-0 w-full flex justify-center items-start">
+      <div style={{ width: w, height: h, borderWidth: BEZEL }}
+        className="rounded-[40px] border-primary-700 shadow-[0_24px_60px_rgba(15,59,60,.35)] overflow-hidden bg-surface shrink-0">
+        <ScaledFrame src={src} width={PHONE_W} height={PHONE_H} />
+      </div>
+    </div>
+  );
+}
+
 export default function Tour() {
   const [sc, setSc] = useState(0);
   const [st, setSt] = useState(0);
@@ -85,7 +115,7 @@ export default function Tour() {
   const last = st === scenario.steps.length - 1;
 
   return (
-    <div className="h-screen flex flex-col bg-sand-300 overflow-hidden">
+    <div className="min-h-screen flex flex-col bg-sand-300">
       <header className="bg-primary text-on-primary flex items-center gap-lg px-lg h-[64px] shrink-0">
         <Link href="/" className="flex items-center gap-sm">
           <ArchMark className="w-7 h-7 text-secondary" />
@@ -105,7 +135,7 @@ export default function Tour() {
         </button>
       </header>
 
-      <div className="flex-1 flex gap-lg p-lg min-h-0">
+      <div className="flex flex-wrap xl:flex-nowrap gap-lg p-lg xl:h-[calc(100vh-64px)] xl:min-h-[700px]">
         <aside className="w-[300px] shrink-0 bg-surface-raised rounded-lg border border-outline p-lg flex flex-col gap-md">
           <p className="font-body text-body-sm text-on-surface-muted">{scenario.pitch}</p>
           <ol className="flex flex-col gap-xs">
@@ -137,16 +167,14 @@ export default function Tour() {
           </div>
         </aside>
 
-        <section className="w-[330px] shrink-0 flex flex-col items-center gap-sm min-h-0">
+        <section className="flex-1 xl:flex-none xl:w-[380px] flex flex-col items-center gap-sm h-[calc(100vh-112px)] min-h-[540px] xl:h-auto xl:min-h-0">
           <span className="font-label text-label-md text-primary-700">الموبايل</span>
-          <div className="w-[320px] flex-1 max-h-[680px] rounded-[36px] border-[8px] border-primary-700 shadow-[0_24px_60px_rgba(15,59,60,.35)] overflow-hidden bg-surface">
-            <ScaledFrame key={`p-${phone}-${nonce}`} src={phone} width={390} height={844} />
-          </div>
+          <Phone key={`p-${phone}-${nonce}`} src={phone} />
         </section>
 
-        <section className="flex-1 flex flex-col gap-sm min-w-0 min-h-0">
+        <section className="w-full xl:w-auto xl:flex-1 flex flex-col gap-sm min-w-0 min-h-0">
           <span className="font-label text-label-md text-primary-700">لوحة تحكم الإدارة</span>
-          <div className="flex-1 rounded-lg border border-outline shadow-[0_16px_40px_rgba(15,59,60,.18)] overflow-hidden bg-surface">
+          <div className="aspect-[1440/1000] xl:aspect-auto xl:flex-1 rounded-lg border border-outline shadow-[0_16px_40px_rgba(15,59,60,.18)] overflow-hidden bg-surface">
             <ScaledFrame key={`c-${consoleUrl}-${nonce}`} src={consoleUrl} width={1440} height={1000} />
           </div>
         </section>
