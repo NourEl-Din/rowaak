@@ -79,12 +79,15 @@ function seed(now = Date.now()): { tickets: Ticket[]; activity: Activity[]; next
   return { tickets, activity, nextId: 1088, seededAt: now };
 }
 
+export type SharedState = Pick<State, "tickets" | "activity" | "nextId" | "seededAt" | "event">;
+
 type State = {
   tickets: Ticket[];
   activity: Activity[];
   nextId: number;
   seededAt: number;
   toast?: { id: number; text: string };
+  event?: { id: number; text: string };
   createPublicReport: (issue: string, location: { unit: string; floor: string; label: string }, note?: string) => string;
   assign: (id: string, who?: string) => void;
   accept: (id: string) => void;
@@ -119,6 +122,7 @@ export const useDemo = create<State>()(
           ),
           activity: act ? [{ ...act, at: Date.now() }, ...s.activity] : s.activity,
           toast: act ? { id: Date.now(), text: act.text } : s.toast,
+          event: act ? { id: Date.now(), text: act.text } : s.event,
         }));
       return {
         ...seed(),
@@ -135,6 +139,7 @@ export const useDemo = create<State>()(
             nextId: s.nextId + 1,
             activity: [{ at: now, text: `بلاغ جديد من زائر: ${issue} · ${loc.label}`, tone: "warn" }, ...s.activity],
             toast: { id: now, text: `بلاغ جديد ${id}: ${issue}` },
+            event: { id: now, text: `بلاغ جديد ${id}: ${issue}` },
           }));
           return id;
         },
@@ -161,10 +166,11 @@ export const useDemo = create<State>()(
             nextId: s.nextId + 1,
             activity: [{ at: now, text: `بلاغ جديد ${id}: ${p.title} · ${p.unit}`, tone: "warn" }, ...s.activity],
             toast: { id: now, text: `بلاغ جديد ${id}: ${p.title}` },
+            event: { id: now, text: `بلاغ جديد ${id}: ${p.title}` },
           }));
           return id;
         },
-        notify: (text, tone = "info") => set((s) => ({ activity: [{ at: Date.now(), text, tone }, ...s.activity], toast: { id: Date.now(), text } })),
+        notify: (text, tone = "info") => set((s) => ({ activity: [{ at: Date.now(), text, tone }, ...s.activity], toast: { id: Date.now(), text }, event: { id: Date.now(), text } })),
         dismissToast: () => set({ toast: undefined }),
         reset: () => set({ ...seed(), toast: undefined }),
       };
