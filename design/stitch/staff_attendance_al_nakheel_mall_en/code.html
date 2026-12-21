@@ -1,0 +1,555 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff &amp; Attendance — Riwaq | Al Nakheel Mall</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F3B3C',
+        'primary-700': '#0A2B2C',
+        'primary-500': '#1F5C5D',
+        'primary-100': '#DCEAE8',
+        'secondary': '#C9A24B',
+        'secondary-700': '#8A6514',
+        'secondary-100': '#F5EBD2',
+        'surface': '#FBF8F1',
+        'surface-raised': '#FFFFFF',
+        'sand': '#F3EBDA',
+        'sand-300': '#E8DFCB',
+        'on-surface': '#14302F',
+        'on-surface-muted': '#5B6B69',
+        'outline': '#E2D9C6',
+        'on-primary': '#F3EBDA',
+        'success': '#246A5A',
+        'success-100': '#DCEDE7',
+        'warning': '#7A570F',
+        'warning-100': '#F5EBD2',
+        'error': '#A93522',
+        'error-100': '#F6DDD7',
+        'info': '#2F6690',
+        'info-100': '#DCE8F2',
+        'dark-surface': '#0B1F20',
+        'dark-surface-raised': '#12292A',
+        'dark-on-surface': '#EDE6D6',
+        'dark-on-surface-muted': '#9DB0AE',
+        'dark-outline': '#22403F',
+        'dark-success': '#588D81',
+        'dark-warning': '#9A8049',
+        'dark-error': '#C06C5E',
+        'dark-info': '#5D88A8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'numeric': ['"IBM Plex Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-display': ['40px', { lineHeight: '1.25', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '1.3', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '1.4', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.6', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '1.4', fontWeight: '600' }],
+        'numeric-kpi': ['32px', { lineHeight: '1.1', fontWeight: '600' }],
+        'numeric-md': ['15px', { lineHeight: '1.4', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-numeric antialiased">
+
+  <div class="w-full min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar (LTR Navigation Shell — active: Staff & Attendance) -->
+    <aside class="hidden lg:flex w-[264px] shrink-0 min-h-[1024px] bg-primary text-on-primary flex-col justify-between border-r border-primary-700" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-xl p-xl">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-md pb-md border-b border-primary-500/40">
+          <div class="w-10 h-10 rounded-md bg-primary-700 border border-secondary/40 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-secondary" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M6 28V15C6 9.5 11 4.5 16 2C21 4.5 26 9.5 26 15V28" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M11 28V17C11 13.5 13.5 10.5 16 9C18.5 10.5 21 13.5 21 17V28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-numeric text-headline-md text-on-primary leading-tight">Riwaq</span>
+            <span data-design-text-token="body-sm" class="font-numeric text-body-sm text-on-primary/70">Operations Console</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-xs">
+          <a href="#dashboard" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;">dashboard</span>
+            <span data-design-text-token="body-md" class="font-numeric text-body-md">Dashboard</span>
+          </a>
+
+          <a href="#tickets" class="flex items-center justify-between px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;">build</span>
+              <span data-design-text-token="body-md" class="font-numeric text-body-md">Tickets &amp; Maintenance</span>
+            </div>
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums px-sm rounded-full bg-primary-700 text-secondary">27</span>
+          </a>
+
+          <a href="#tenants" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;">storefront</span>
+            <span data-design-text-token="body-md" class="font-numeric text-body-md">Tenants</span>
+          </a>
+
+          <a href="#permits" class="flex items-center justify-between px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;">assignment</span>
+              <span data-design-text-token="body-md" class="font-numeric text-body-md">Permits &amp; Requests</span>
+            </div>
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums px-sm rounded-full bg-primary-700 text-on-primary/90">9</span>
+          </a>
+
+          <a href="#staff" aria-current="page" class="relative flex items-center gap-md px-md py-md rounded-md bg-primary-700 text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="absolute left-0 top-2 bottom-2 w-1 rounded-full bg-secondary"></span>
+            <span class="material-symbols-outlined text-[20px] text-secondary" style="font-variation-settings: &#39;wght&#39; 300;">badge</span>
+            <span data-design-text-token="label-md" class="font-numeric text-label-md">Staff &amp; Attendance</span>
+          </a>
+
+          <a href="#security" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;">shield</span>
+            <span data-design-text-token="body-md" class="font-numeric text-body-md">Security &amp; Fines</span>
+          </a>
+
+          <a href="#reports" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;">bar_chart</span>
+            <span data-design-text-token="body-md" class="font-numeric text-body-md">Reports</span>
+          </a>
+
+          <a href="#settings" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;">settings</span>
+            <span data-design-text-token="body-md" class="font-numeric text-body-md">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Shift Status Footer -->
+      <div class="p-xl border-t border-primary-500/40">
+        <div class="p-md rounded-md bg-primary-700/70 flex items-center justify-between">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-md" class="font-numeric text-label-md text-on-primary">Morning Shift</span>
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-primary/70">08:00 - 16:00</span>
+          </div>
+          <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+      <!-- Top Header Bar -->
+      <header class="w-full bg-surface-raised border-b border-outline px-xl py-md">
+        <div class="w-full max-w-[1440px] mx-auto flex items-center justify-between gap-lg">
+
+          <!-- Left Side (LTR Start): Property Switcher & Search -->
+          <div class="flex items-center gap-lg flex-1 min-w-0">
+            <button type="button" class="inline-flex items-center gap-sm h-[44px] px-md rounded-md bg-sand text-on-surface border border-outline font-numeric text-label-md transition-colors duration-state-change ease-state-change hover:bg-sand-300 shrink-0">
+              <span class="material-symbols-outlined text-[18px] text-primary">domain</span>
+              <span data-design-text-token="label-md">Al Nakheel Mall ▾</span>
+            </button>
+
+            <div class="relative flex items-center w-full max-w-md">
+              <span class="material-symbols-outlined text-[20px] text-on-surface-muted absolute left-md pointer-events-none">search</span>
+              <input type="search" placeholder="Search ticket, unit like B-14, or tenant..." class="w-full h-[44px] pl-3xl pr-md rounded-md bg-surface text-on-surface placeholder:text-on-surface-muted border border-outline font-numeric text-body-md transition-colors duration-state-change ease-state-change focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+          </div>
+
+          <!-- Right Side (LTR End): Notifications & User Menu -->
+          <div class="flex items-center gap-lg shrink-0">
+            <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-[44px] h-[44px] rounded-md bg-surface text-on-surface border border-outline hover:bg-sand transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[22px]">notifications</span>
+              <span data-design-text-token="body-sm" class="absolute -top-1 -right-1 min-w-[20px] h-[20px] px-xs rounded-full bg-error text-surface-raised font-numeric text-body-sm tabular-nums flex items-center justify-center">5</span>
+            </button>
+
+            <div class="flex items-center gap-md pl-md border-l border-outline">
+              <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-numeric text-label-md shrink-0">
+                <span data-design-text-token="label-md">TM</span>
+              </div>
+              <div class="hidden sm:flex flex-col">
+                <span data-design-text-token="label-md" class="font-numeric text-label-md text-on-surface leading-tight">Tarek Mansour</span>
+                <span data-design-text-token="body-sm" class="font-numeric text-body-sm text-on-surface-muted">Operations Director</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </header>
+
+      <!-- Main Staff & Attendance Content -->
+      <main class="w-full max-w-[1440px] mx-auto px-xl py-xl flex flex-col gap-xl">
+
+        <!-- Page Header & Top Filters -->
+        <section class="flex flex-wrap items-center justify-between gap-md">
+          <h1 data-design-text-token="headline-lg" class="font-numeric text-headline-lg text-on-surface">Staff &amp; Attendance</h1>
+
+          <div class="flex flex-wrap items-center gap-md">
+            <!-- Date Picker -->
+            <button type="button" class="inline-flex items-center gap-sm h-[44px] px-md rounded-md bg-surface-raised text-on-surface border border-outline hover:bg-sand font-numeric text-numeric-md tabular-nums">
+              <span class="material-symbols-outlined text-[18px] text-primary">calendar_today</span>
+              <span data-design-text-token="numeric-md">Today · 16/12/2026</span>
+            </button>
+
+            <!-- Shift Selector -->
+            <div role="group" aria-label="Shift" class="inline-flex items-center p-xs rounded-md bg-sand border border-outline gap-xs">
+              <button type="button" class="h-[36px] px-md rounded-sm bg-primary text-on-primary font-numeric text-label-md">
+                <span data-design-text-token="label-md">Morning</span>
+              </button>
+              <button type="button" class="h-[36px] px-md rounded-sm text-on-surface-muted hover:text-on-surface font-numeric text-body-md">
+                <span data-design-text-token="body-md">Evening</span>
+              </button>
+              <button type="button" class="h-[36px] px-md rounded-sm text-on-surface-muted hover:text-on-surface font-numeric text-body-md">
+                <span data-design-text-token="body-md">Night</span>
+              </button>
+            </div>
+
+            <!-- Team Filter -->
+            <button type="button" class="inline-flex items-center gap-xs h-[44px] px-md rounded-md bg-surface-raised text-on-surface border border-outline hover:bg-sand font-numeric text-label-md">
+              <span data-design-text-token="label-md">All Teams ▾</span>
+            </button>
+
+            <!-- Distribution Mode Segmented Control: Manual / Auto -->
+            <div class="flex items-center gap-sm">
+              <span data-design-text-token="body-sm" class="font-numeric text-body-sm text-on-surface-muted">Dispatch:</span>
+              <div role="group" aria-label="Staff assignment mode" class="inline-flex items-center p-xs rounded-md bg-sand border border-outline gap-xs">
+                <button type="button" class="h-[36px] px-md rounded-sm text-on-surface-muted hover:text-on-surface font-numeric text-body-md">
+                  <span data-design-text-token="body-md">Manual</span>
+                </button>
+                <button type="button" class="h-[36px] px-md rounded-sm bg-primary text-on-primary font-numeric text-label-md">
+                  <span data-design-text-token="label-md">Auto</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- KPI Row -->
+        <section aria-label="Attendance summary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-lg items-stretch">
+          <article class="h-full bg-surface-raised border border-outline rounded-lg p-[20px] shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="body-sm" class="font-numeric text-body-sm text-on-surface-muted">Present</span>
+              <span data-design-text-token="numeric-kpi" class="font-numeric text-numeric-kpi tabular-nums text-success">182</span>
+            </div>
+            <div class="w-10 h-10 rounded-md bg-success-100 flex items-center justify-center text-success">
+              <span class="material-symbols-outlined text-[20px]">check_circle</span>
+            </div>
+          </article>
+
+          <article class="h-full bg-surface-raised border border-outline rounded-lg p-[20px] shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="body-sm" class="font-numeric text-body-sm text-on-surface-muted">Late</span>
+              <span data-design-text-token="numeric-kpi" class="font-numeric text-numeric-kpi tabular-nums text-warning">9</span>
+            </div>
+            <div class="w-10 h-10 rounded-md bg-warning-100 flex items-center justify-center text-warning">
+              <span class="material-symbols-outlined text-[20px]">schedule</span>
+            </div>
+          </article>
+
+          <article class="h-full bg-surface-raised border border-outline rounded-lg p-[20px] shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="body-sm" class="font-numeric text-body-sm text-on-surface-muted">Absent</span>
+              <span data-design-text-token="numeric-kpi" class="font-numeric text-numeric-kpi tabular-nums text-error">5</span>
+            </div>
+            <div class="w-10 h-10 rounded-md bg-error-100 flex items-center justify-center text-error">
+              <span class="material-symbols-outlined text-[20px]">person_off</span>
+            </div>
+          </article>
+
+          <article class="h-full bg-surface-raised border border-outline rounded-lg p-[20px] shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="body-sm" class="font-numeric text-body-sm text-on-surface-muted">Zone Coverage</span>
+              <span data-design-text-token="numeric-kpi" class="font-numeric text-numeric-kpi tabular-nums text-primary">96%</span>
+            </div>
+            <div class="w-10 h-10 rounded-md bg-sand flex items-center justify-center text-secondary-700">
+              <span class="material-symbols-outlined text-[20px]">map</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Main Split: Roster Table + Zone Coverage Floor-Plan Map -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-xl items-start">
+
+          <!-- Roster Table -->
+          <div class="xl:col-span-7 bg-surface-raised border border-outline rounded-lg shadow-[0_1px_2px_rgba(15,59,60,0.06)] overflow-x-auto min-w-0">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-sand border-b border-outline sticky top-0">
+                <tr class="h-[48px]">
+                  <th data-design-text-token="label-md" class="px-md font-numeric text-label-md text-on-surface whitespace-nowrap">Staff Member</th>
+                  <th data-design-text-token="label-md" class="px-md font-numeric text-label-md text-on-surface whitespace-nowrap">Team</th>
+                  <th data-design-text-token="label-md" class="px-md font-numeric text-label-md text-on-surface whitespace-nowrap">Zone</th>
+                  <th data-design-text-token="label-md" class="px-md font-numeric text-label-md text-on-surface whitespace-nowrap">Supervisor</th>
+                  <th data-design-text-token="label-md" class="px-md font-numeric text-label-md text-on-surface whitespace-nowrap">Check-in</th>
+                  <th data-design-text-token="label-md" class="px-md font-numeric text-label-md text-on-surface whitespace-nowrap">Method</th>
+                  <th data-design-text-token="label-md" class="px-md font-numeric text-label-md text-on-surface whitespace-nowrap">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline">
+
+                <!-- Row 1: Mahmoud El-Sayed -->
+                <tr class="h-[52px] bg-surface-raised hover:bg-sand/60 transition-colors duration-state-change">
+                  <td class="px-md whitespace-nowrap">
+                    <div class="flex items-center gap-sm">
+                      <img src="images/image_1.png" alt="Mahmoud El-Sayed" class="w-8 h-8 rounded-full object-cover border border-outline shrink-0">
+                      <span data-design-text-token="label-md" class="font-numeric text-label-md text-on-surface">Mahmoud El-Sayed</span>
+                    </div>
+                  </td>
+                  <td data-design-text-token="body-sm" class="px-md font-numeric text-body-sm text-on-surface whitespace-nowrap">Housekeeping</td>
+                  <td data-design-text-token="body-sm" class="px-md font-numeric text-body-sm text-on-surface-muted whitespace-nowrap">First Floor · B</td>
+                  <td data-design-text-token="body-sm" class="px-md font-numeric text-body-sm text-on-surface whitespace-nowrap">Karim Nabil</td>
+                  <td data-design-text-token="numeric-md" class="px-md font-numeric text-numeric-md tabular-nums text-on-surface whitespace-nowrap">06:58</td>
+                  <td data-design-text-token="body-sm" class="px-md font-numeric text-body-sm text-on-surface-muted whitespace-nowrap">Supervisor QR</td>
+                  <td class="px-md whitespace-nowrap">
+                    <span data-design-text-token="body-sm" class="px-md py-xs rounded-full bg-success-100 text-success font-numeric text-body-sm">Present</span>
+                  </td>
+                </tr>
+
+                <!-- Row 2 -->
+                <tr class="h-[52px] bg-surface-raised hover:bg-sand/60 transition-colors duration-state-change">
+                  <td class="px-md whitespace-nowrap">
+                    <div class="flex items-center gap-sm">
+                      <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-numeric text-body-sm shrink-0">KA</div>
+                      <span data-design-text-token="label-md" class="font-numeric text-label-md text-on-surface">Khaled Abdallah</span>
+                    </div>
+                  </td>
+                  <td data-design-text-token="body-sm" class="px-md font-numeric text-body-sm text-on-surface whitespace-nowrap">Housekeeping</td>
+                  <td data-design-text-token="body-sm" class="px-md font-numeric text-body-sm text-on-surface-muted whitespace-nowrap">Ground · Gate 1</td>
+                  <td data-design-text-token="body-sm" class="px-md font-numeric text-body-sm text-on-surface whitespace-nowrap">Karim Nabil</td>
+                  <td data-design-text-token="numeric-md" class="px-md font-numeric text-numeric-md tabular-nums text-on-surface whitespace-nowrap">06:54</td>
+                  <td data-design-text-token="body-sm" class="px-md font-numeric text-body-sm text-on-surface-muted whitespace-nowrap">Supervisor QR</td>
+                  <td class="px-md whitespace-nowrap">
+                    <span data-design-text-token="body-sm" class="px-md py-xs rounded-full bg-success-100 text-success font-numeric text-body-sm">Present</span>
+                  </td>
+                </tr>
+
+                <!-- Row 3 -->
+                <tr class="h-[52px] bg-surface-raised hover:bg-sand/60 transition-colors duration-state-change">
+                  <td class="px-md whitespace-nowrap">
+                    <div class="flex items-center gap-sm">
+                      <div class="w-8 h-8 rounded-full bg-primary-500 text-on-primary flex items-center justify-center font-numeric text-body-sm shrink-0">AS</div>
+                      <span data-design-text-token="label-md" class="font-numeric text-label-md text-on-surface">Ahmed Al-Saeed</span>
+                    </div>
+                  </td>
+                  <td data-design-text-token="body-sm" class="px-md font-numeric text-body-sm text-on-surface whitespace-nowrap">Maintenance</td>
+                  <td data-design-text-token="body-sm" class="px-md font-numeric text-body-sm text-on-surface-muted whitespace-nowrap">East Wing</td>
+                  <td data-design-text-token="body-sm" class="px-md font-numeric text-body-sm text-on-surface whitespace-nowrap">Fahd Al-Mutairi</td>
+                  <td data-design-text-token="numeric-md" class="px-md font-numeric text-numeric-md tabular-nums text-on-surface whitespace-nowrap">07:52</td>
+                  <td data-design-text-token="body-sm" class="px-md font-numeric text-body-sm text-on-surface-muted whitespace-nowrap">Biometric</td>
+                  <td class="px-md whitespace-nowrap">
+                    <span data-design-text-token="body-sm" class="px-md py-xs rounded-full bg-success-100 text-success font-numeric text-body-sm">Present</span>
+                  </td>
+                </tr>
+
+                <!-- Row 4 -->
+                <tr class="h-[52px] bg-surface-raised hover:bg-sand/60 transition-colors duration-state-change">
+                  <td class="px-md whitespace-nowrap">
+                    <div class="flex items-center gap-sm">
+                      <div class="w-8 h-8 rounded-full bg-warning-100 text-warning flex items-center justify-center font-numeric text-body-sm shrink-0">AH</div>
+                      <span data-design-text-token="label-md" class="font-numeric text-label-md text-on-surface">Alaa Hassan</span>
+                    </div>
+                  </td>
+                  <td data-design-text-token="body-sm" class="px-md font-numeric text-body-sm text-on-surface whitespace-nowrap">Housekeeping</td>
+                  <td data-design-text-token="body-sm" class="px-md font-numeric text-body-sm text-on-surface-muted whitespace-nowrap">Food Court</td>
+                  <td data-design-text-token="body-sm" class="px-md font-numeric text-body-sm text-on-surface whitespace-nowrap">Karim Nabil</td>
+                  <td data-design-text-token="numeric-md" class="px-md font-numeric text-numeric-md tabular-nums text-warning whitespace-nowrap">07:12</td>
+                  <td data-design-text-token="body-sm" class="px-md font-numeric text-body-sm text-on-surface-muted whitespace-nowrap">Supervisor QR</td>
+                  <td class="px-md whitespace-nowrap">
+                    <span data-design-text-token="body-sm" class="px-md py-xs rounded-full bg-warning-100 text-warning font-numeric text-body-sm">Late</span>
+                  </td>
+                </tr>
+
+                <!-- Row 5 -->
+                <tr class="h-[52px] bg-surface-raised hover:bg-sand/60 transition-colors duration-state-change">
+                  <td class="px-md whitespace-nowrap">
+                    <div class="flex items-center gap-sm">
+                      <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-numeric text-body-sm shrink-0">SQ</div>
+                      <span data-design-text-token="label-md" class="font-numeric text-label-md text-on-surface">Sultan Al-Qahtani</span>
+                    </div>
+                  </td>
+                  <td data-design-text-token="body-sm" class="px-md font-numeric text-body-sm text-on-surface whitespace-nowrap">Security</td>
+                  <td data-design-text-token="body-sm" class="px-md font-numeric text-body-sm text-on-surface-muted whitespace-nowrap">Central Atrium</td>
+                  <td data-design-text-token="body-sm" class="px-md font-numeric text-body-sm text-on-surface whitespace-nowrap">Nayef Al-Shammari</td>
+                  <td data-design-text-token="numeric-md" class="px-md font-numeric text-numeric-md tabular-nums text-on-surface whitespace-nowrap">06:48</td>
+                  <td data-design-text-token="body-sm" class="px-md font-numeric text-body-sm text-on-surface-muted whitespace-nowrap">Supervisor QR</td>
+                  <td class="px-md whitespace-nowrap">
+                    <span data-design-text-token="body-sm" class="px-md py-xs rounded-full bg-success-100 text-success font-numeric text-body-sm">Present</span>
+                  </td>
+                </tr>
+
+                <!-- Row 6 -->
+                <tr class="h-[52px] bg-surface-raised hover:bg-sand/60 transition-colors duration-state-change">
+                  <td class="px-md whitespace-nowrap">
+                    <div class="flex items-center gap-sm">
+                      <div class="w-8 h-8 rounded-full bg-error-100 text-error flex items-center justify-center font-numeric text-body-sm shrink-0">RM</div>
+                      <span data-design-text-token="label-md" class="font-numeric text-label-md text-on-surface">Rami Mounir</span>
+                    </div>
+                  </td>
+                  <td data-design-text-token="body-sm" class="px-md font-numeric text-body-sm text-on-surface whitespace-nowrap">Housekeeping</td>
+                  <td data-design-text-token="body-sm" class="px-md font-numeric text-body-sm text-on-surface-muted whitespace-nowrap">Back Service Corridor</td>
+                  <td data-design-text-token="body-sm" class="px-md font-numeric text-body-sm text-on-surface whitespace-nowrap">Karim Nabil</td>
+                  <td data-design-text-token="numeric-md" class="px-md font-numeric text-numeric-md tabular-nums text-on-surface-muted whitespace-nowrap">—</td>
+                  <td data-design-text-token="body-sm" class="px-md font-numeric text-body-sm text-on-surface-muted whitespace-nowrap">Not checked in</td>
+                  <td class="px-md whitespace-nowrap">
+                    <span data-design-text-token="body-sm" class="px-md py-xs rounded-full bg-error-100 text-error font-numeric text-body-sm">Absent</span>
+                  </td>
+                </tr>
+
+                <!-- Row 7 -->
+                <tr class="h-[52px] bg-surface-raised hover:bg-sand/60 transition-colors duration-state-change">
+                  <td class="px-md whitespace-nowrap">
+                    <div class="flex items-center gap-sm">
+                      <div class="w-8 h-8 rounded-full bg-primary-100 text-primary flex items-center justify-center font-numeric text-body-sm shrink-0">RO</div>
+                      <span data-design-text-token="label-md" class="font-numeric text-label-md text-on-surface">Reem Al-Otaibi</span>
+                    </div>
+                  </td>
+                  <td data-design-text-token="body-sm" class="px-md font-numeric text-body-sm text-on-surface whitespace-nowrap">Customer Service</td>
+                  <td data-design-text-token="body-sm" class="px-md font-numeric text-body-sm text-on-surface-muted whitespace-nowrap">Concierge Desk</td>
+                  <td data-design-text-token="body-sm" class="px-md font-numeric text-body-sm text-on-surface whitespace-nowrap">Salwa Al-Harbi</td>
+                  <td data-design-text-token="numeric-md" class="px-md font-numeric text-numeric-md tabular-nums text-on-surface whitespace-nowrap">08:02</td>
+                  <td data-design-text-token="body-sm" class="px-md font-numeric text-body-sm text-on-surface-muted whitespace-nowrap">Biometric</td>
+                  <td class="px-md whitespace-nowrap">
+                    <span data-design-text-token="body-sm" class="px-md py-xs rounded-full bg-success-100 text-success font-numeric text-body-sm">Present</span>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Side Panel: Floor-Plan Zone Coverage Map -->
+          <aside class="xl:col-span-5 bg-surface-raised border border-outline rounded-lg p-[20px] shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col gap-lg min-w-0">
+            <header class="flex flex-wrap items-center justify-between gap-sm">
+              <div class="flex flex-col gap-xs">
+                <h2 data-design-text-token="headline-md" class="font-numeric text-headline-md text-on-surface">Zone Coverage — Ground Floor</h2>
+                <span data-design-text-token="body-sm" class="font-numeric text-body-sm text-on-surface-muted">Live staff distribution across zones</span>
+              </div>
+            </header>
+
+            <!-- Legend -->
+            <div class="flex flex-wrap items-center gap-md">
+              <span class="inline-flex items-center gap-xs text-body-sm text-on-surface-muted">
+                <span class="w-3 h-3 rounded-sm bg-success-100 border border-success"></span>
+                <span data-design-text-token="body-sm">Covered</span>
+              </span>
+              <span class="inline-flex items-center gap-xs text-body-sm text-on-surface-muted">
+                <span class="w-3 h-3 rounded-sm bg-warning-100 border border-secondary"></span>
+                <span data-design-text-token="body-sm">Under-staffed</span>
+              </span>
+              <span class="inline-flex items-center gap-xs text-body-sm text-on-surface-muted">
+                <span class="w-3 h-3 rounded-sm bg-error-100 border border-error"></span>
+                <span data-design-text-token="body-sm">Uncovered</span>
+              </span>
+            </div>
+
+            <!-- Floor-Plan Style Zone Coverage Map in Sand Tones -->
+            <div class="rounded-lg bg-sand border border-outline p-md">
+              <svg class="w-full h-64" viewBox="0 0 420 260" fill="none" aria-label="Ground floor zone coverage map">
+                <!-- Outer Mall Footprint -->
+                <rect x="8" y="8" width="404" height="244" rx="12" class="fill-surface stroke-outline" stroke-width="1.5"></rect>
+
+                <!-- Top Service Corridor (Uncovered - Red) -->
+                <rect x="20" y="20" width="380" height="38" rx="6" class="fill-error-100 stroke-error" stroke-width="1.5"></rect>
+                <text x="210" y="44" text-anchor="middle" class="fill-error font-numeric text-body-sm">Back Service Corridor (0 / 2)</text>
+
+                <!-- East Wing (Covered - Green) -->
+                <rect x="284" y="70" width="116" height="120" rx="6" class="fill-success-100 stroke-success" stroke-width="1.5"></rect>
+                <text x="342" y="126" text-anchor="middle" class="fill-success font-numeric text-body-sm">East Wing</text>
+                <text x="342" y="144" text-anchor="middle" class="fill-success font-numeric text-body-sm">6 / 6</text>
+
+                <!-- Central Atrium (Covered - Green) -->
+                <rect x="148" y="70" width="124" height="120" rx="6" class="fill-success-100 stroke-success" stroke-width="1.5"></rect>
+                <text x="210" y="126" text-anchor="middle" class="fill-success font-numeric text-body-sm">Central Atrium</text>
+                <text x="210" y="144" text-anchor="middle" class="fill-success font-numeric text-body-sm">4 / 4</text>
+
+                <!-- West Wing (Under-staffed - Brass) -->
+                <rect x="20" y="70" width="116" height="120" rx="6" class="fill-warning-100 stroke-secondary" stroke-width="1.5"></rect>
+                <text x="78" y="126" text-anchor="middle" class="fill-warning font-numeric text-body-sm">West Wing</text>
+                <text x="78" y="144" text-anchor="middle" class="fill-warning font-numeric text-body-sm">2 / 3</text>
+
+                <!-- Gate 1 Entrance (Covered - Green) -->
+                <rect x="230" y="202" width="170" height="38" rx="6" class="fill-success-100 stroke-success" stroke-width="1.5"></rect>
+                <text x="315" y="226" text-anchor="middle" class="fill-success font-numeric text-body-sm">Gate 1 (3 / 3)</text>
+
+                <!-- Gate 2 Entrance (Covered - Green) -->
+                <rect x="20" y="202" width="198" height="38" rx="6" class="fill-success-100 stroke-success" stroke-width="1.5"></rect>
+                <text x="119" y="226" text-anchor="middle" class="fill-success font-numeric text-body-sm">Gate 2 &amp; Concierge (3 / 3)</text>
+              </svg>
+            </div>
+
+            <!-- Actionable Gap Callouts -->
+            <div class="flex flex-col gap-sm">
+              <div class="p-md rounded-md bg-error-100 border border-error/30 flex items-center justify-between gap-sm">
+                <span data-design-text-token="label-md" class="font-numeric text-label-md text-error">Back Service Corridor uncovered</span>
+                <button type="button" class="px-md py-xs rounded-md bg-error text-surface-raised font-numeric text-body-sm shrink-0">Assign Cover</button>
+              </div>
+              <div class="p-md rounded-md bg-warning-100 border border-secondary/50 flex items-center justify-between gap-sm">
+                <span data-design-text-token="label-md" class="font-numeric text-label-md text-warning">West Wing needs 1 more staff</span>
+                <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-warning shrink-0">2 / 3</span>
+              </div>
+            </div>
+          </aside>
+
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+
+
+</body></html>

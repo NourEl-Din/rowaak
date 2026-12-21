@@ -1,0 +1,377 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بوابة التحميل — رصيف 1 | رِواق</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F3B3C',
+        'primary-700': '#0A2B2C',
+        'primary-500': '#1F5C5D',
+        'primary-100': '#DCEAE8',
+        'secondary': '#C9A24B',
+        'secondary-700': '#8A6514',
+        'secondary-100': '#F5EBD2',
+        'surface': '#FBF8F1',
+        'surface-raised': '#FFFFFF',
+        'sand': '#F3EBDA',
+        'sand-300': '#E8DFCB',
+        'on-surface': '#14302F',
+        'on-surface-muted': '#5B6B69',
+        'outline': '#E2D9C6',
+        'on-primary': '#F3EBDA',
+        'success': '#246A5A',
+        'success-100': '#DCEDE7',
+        'warning': '#7A570F',
+        'warning-100': '#F5EBD2',
+        'error': '#A93522',
+        'error-100': '#F6DDD7',
+        'info': '#2F6690',
+        'info-100': '#DCE8F2',
+        'dark-surface': '#0B1F20',
+        'dark-surface-raised': '#12292A',
+        'dark-on-surface': '#EDE6D6',
+        'dark-on-surface-muted': '#9DB0AE',
+        'dark-outline': '#22403F',
+        'dark-success': '#588D81',
+        'dark-warning': '#9A8049',
+        'dark-error': '#C06C5E',
+        'dark-info': '#5D88A8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'numeric': ['"IBM Plex Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-display': ['40px', { lineHeight: '1.25', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '1.3', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '1.4', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.6', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '1.4', fontWeight: '600' }],
+        'numeric-kpi': ['32px', { lineHeight: '1.1', fontWeight: '600' }],
+        'numeric-md': ['15px', { lineHeight: '1.4', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="w-full max-w-[390px] mx-auto min-h-[884px] flex flex-col bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-primary text-on-primary px-lg pt-lg pb-lg">
+      <div class="flex items-center justify-between mb-sm">
+        <div class="flex items-center gap-sm">
+          <span class="w-8 h-8 rounded-md bg-primary-700 border border-secondary/40 flex items-center justify-center text-secondary">
+            <span class="material-symbols-outlined text-[18px]">local_shipping</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-secondary">رِواق · أمن البوابة</span>
+        </div>
+        <span class="px-sm py-xs rounded-full bg-primary-700 border border-outline/20 font-label text-label-md text-on-primary" data-design-text-token="label-md">
+          مول النخيل
+        </span>
+      </div>
+
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary">
+        بوابة التحميل · رصيف 1 · وردية مسائية
+      </h1>
+    </header>
+
+    <!-- Offline Cache & Sync Status Strip -->
+    <div class="bg-sand border-b border-outline px-lg py-sm flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+        <span id="sync-status-text" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface truncate">
+          متصل · آخر تحديث للتصاريح منذ 4 د
+        </span>
+      </div>
+      <button type="button" id="sync-btn" aria-label="تحديث التصاريح" class="shrink-0 inline-flex items-center gap-xs px-sm py-xs rounded-md bg-surface-raised border border-outline text-primary font-label text-label-md transition-colors duration-state-change hover:bg-primary-100">
+        <span id="sync-icon" class="material-symbols-outlined text-[16px]">sync</span>
+        <span data-design-text-token="label-md">تحديث</span>
+      </button>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-lg py-lg space-y-xl">
+
+      <!-- Huge Scan QR CTA -->
+      <section aria-label="مسح التصريح">
+        <button type="button" id="scan-qr-btn" class="w-full rounded-xl bg-primary hover:bg-primary-700 text-on-primary p-xl flex flex-col items-center text-center gap-md shadow-sm transition-colors duration-state-change border border-primary-700">
+          <span class="w-20 h-20 rounded-xl bg-primary-700 border-2 border-secondary flex items-center justify-center text-secondary">
+            <span class="material-symbols-outlined text-[44px]">qr_code_scanner</span>
+          </span>
+          <div class="space-y-xs">
+            <div data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary">
+              مسح رمز QR للتصريح
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/85">
+              يعمل المسح فوراً حتى عند ضعف الشبكة في الرصيف
+            </p>
+          </div>
+        </button>
+
+        <!-- Manual Lookup Toggle & Input -->
+        <div class="mt-md">
+          <button type="button" id="toggle-manual-btn" class="w-full h-[44px] rounded-lg bg-surface-raised border border-outline text-primary font-label text-label-md inline-flex items-center justify-center gap-sm hover:bg-sand transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]">keyboard</span>
+            <span data-design-text-token="label-md">إدخال رقم التصريح يدوياً</span>
+          </button>
+
+          <form id="manual-form" class="mt-sm flex gap-sm" hidden>
+            <input type="text" id="manual-permit-input" placeholder="مثال: PR-2207" dir="ltr" class="flex-1 h-[44px] px-md rounded-lg bg-surface-raised border border-outline text-on-surface font-numeric text-numeric-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <button type="submit" class="h-[44px] px-lg rounded-lg bg-primary text-on-primary font-label text-label-md hover:bg-primary-700 transition-colors duration-state-change">
+              تحقق
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Today's Entries & Exits Log -->
+      <section aria-label="سجل اليوم" class="space-y-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            سجل اليوم
+          </h2>
+          <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-surface-muted">
+            18 حركة
+          </span>
+        </div>
+
+        <!-- Filter Chips -->
+        <div class="flex items-center gap-sm overflow-x-auto pb-xs" role="tablist" aria-label="تصفية السجل">
+          <button type="button" data-filter="all" class="filter-chip px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-md shrink-0">
+            الكل
+          </button>
+          <button type="button" data-filter="in" class="filter-chip px-md py-xs rounded-full bg-surface-raised border border-outline text-on-surface font-label text-label-md shrink-0">
+            دخول
+          </button>
+          <button type="button" data-filter="out" class="filter-chip px-md py-xs rounded-full bg-surface-raised border border-outline text-on-surface font-label text-label-md shrink-0">
+            خروج
+          </button>
+          <button type="button" data-filter="denied" class="filter-chip px-md py-xs rounded-full bg-surface-raised border border-outline text-on-surface font-label text-label-md shrink-0">
+            مرفوض
+          </button>
+        </div>
+
+        <!-- Log Items -->
+        <div id="gate-log-list" class="space-y-sm">
+
+          <!-- Row 1: Entry Allowed -->
+          <article data-type="in" class="log-row bg-surface-raised border border-outline rounded-lg p-md space-y-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-sm">
+                <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-primary" dir="ltr">
+                  #PR-2207
+                </span>
+                <span class="px-sm py-xs rounded-full bg-success-100 text-success font-label text-label-md" data-design-text-token="label-md">
+                  دخول
+                </span>
+              </div>
+              <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-surface-muted" dir="ltr">
+                19:42
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-sm">
+              <div>
+                <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                  كافيه ليالي · G-03
+                </div>
+                <div data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                  دخول بضائع · محمود عبد الرحمن
+                </div>
+              </div>
+              <span class="px-sm py-xs rounded-sm bg-sand border border-outline font-body text-body-sm text-on-surface shrink-0" data-design-text-token="body-sm">
+                ق ص ع 4821
+              </span>
+            </div>
+          </article>
+
+          <!-- Row 2: Exit -->
+          <article data-type="out" class="log-row bg-surface-raised border border-outline rounded-lg p-md space-y-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-sm">
+                <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-primary" dir="ltr">
+                  #PR-2198
+                </span>
+                <span class="px-sm py-xs rounded-full bg-info-100 text-info font-label text-label-md" data-design-text-token="label-md">
+                  خروج
+                </span>
+              </div>
+              <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-surface-muted" dir="ltr">
+                19:15
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-sm">
+              <div>
+                <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                  متجر النخيل للأزياء · F-12
+                </div>
+                <div data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                  صيانة وتجهيز · طارق حسن
+                </div>
+              </div>
+              <span class="px-sm py-xs rounded-sm bg-sand border border-outline font-body text-body-sm text-on-surface shrink-0" data-design-text-token="body-sm">
+                س ب ن 7310
+              </span>
+            </div>
+          </article>
+
+          <!-- Row 3: Denied -->
+          <article data-type="denied" class="log-row bg-surface-raised border border-error/40 rounded-lg p-md space-y-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-sm">
+                <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-error" dir="ltr">
+                  #PR-2184
+                </span>
+                <span class="px-sm py-xs rounded-full bg-error-100 text-error font-label text-label-md" data-design-text-token="label-md">
+                  مرفوض
+                </span>
+              </div>
+              <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-surface-muted" dir="ltr">
+                18:30
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-sm">
+              <div>
+                <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                  مطعم الشام · FC-04
+                </div>
+                <div data-design-text-token="body-sm" class="font-body text-body-sm text-error">
+                  التصريح موقوف مالياً
+                </div>
+              </div>
+              <span class="px-sm py-xs rounded-sm bg-sand border border-outline font-body text-body-sm text-on-surface shrink-0" data-design-text-token="body-sm">
+                أ ب ج 1194
+              </span>
+            </div>
+          </article>
+
+          <!-- Row 4: Exit -->
+          <article data-type="out" class="log-row bg-surface-raised border border-outline rounded-lg p-md space-y-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-sm">
+                <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-primary" dir="ltr">
+                  #PR-2179
+                </span>
+                <span class="px-sm py-xs rounded-full bg-info-100 text-info font-label text-label-md" data-design-text-token="label-md">
+                  خروج
+                </span>
+              </div>
+              <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-surface-muted" dir="ltr">
+                17:50
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-sm">
+              <div>
+                <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                  صيدلية الشفاء · G-18
+                </div>
+                <div data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                  دخول بضائع · كريم عادل
+                </div>
+              </div>
+              <span class="px-sm py-xs rounded-sm bg-sand border border-outline font-body text-body-sm text-on-surface shrink-0" data-design-text-token="body-sm">
+                د هـ و 5502
+              </span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const toggleManualBtn = document.getElementById('toggle-manual-btn');
+      const manualForm = document.getElementById('manual-form');
+      if (toggleManualBtn && manualForm) {
+        toggleManualBtn.addEventListener('click', function () {
+          manualForm.hidden = !manualForm.hidden;
+        });
+      }
+
+      const syncBtn = document.getElementById('sync-btn');
+      const syncStatus = document.getElementById('sync-status-text');
+      if (syncBtn && syncStatus) {
+        syncBtn.addEventListener('click', function () {
+          syncStatus.textContent = 'متصل · تم تحديث التصاريح الآن';
+        });
+      }
+
+      const chips = document.querySelectorAll('.filter-chip');
+      const rows = document.querySelectorAll('.log-row');
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          const filter = chip.getAttribute('data-filter');
+          chips.forEach(function (c) {
+            c.classList.remove('bg-primary', 'text-on-primary');
+            c.classList.add('bg-surface-raised', 'border', 'border-outline', 'text-on-surface');
+          });
+          chip.classList.add('bg-primary', 'text-on-primary');
+          chip.classList.remove('bg-surface-raised', 'border', 'border-outline', 'text-on-surface');
+
+          rows.forEach(function (row) {
+            const type = row.getAttribute('data-type');
+            row.hidden = filter !== 'all' && type !== filter;
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

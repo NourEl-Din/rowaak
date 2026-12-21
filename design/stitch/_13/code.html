@@ -1,0 +1,430 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مهامي — تطبيق الفني | رِواق</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F3B3C',
+        'primary-700': '#0A2B2C',
+        'primary-500': '#1F5C5D',
+        'primary-100': '#DCEAE8',
+        'secondary': '#C9A24B',
+        'secondary-700': '#8A6514',
+        'secondary-100': '#F5EBD2',
+        'surface': '#FBF8F1',
+        'surface-raised': '#FFFFFF',
+        'sand': '#F3EBDA',
+        'sand-300': '#E8DFCB',
+        'on-surface': '#14302F',
+        'on-surface-muted': '#5B6B69',
+        'outline': '#E2D9C6',
+        'on-primary': '#F3EBDA',
+        'success': '#246A5A',
+        'success-100': '#DCEDE7',
+        'warning': '#7A570F',
+        'warning-100': '#F5EBD2',
+        'error': '#A93522',
+        'error-100': '#F6DDD7',
+        'info': '#2F6690',
+        'info-100': '#DCE8F2',
+        'dark-surface': '#0B1F20',
+        'dark-surface-raised': '#12292A',
+        'dark-on-surface': '#EDE6D6',
+        'dark-on-surface-muted': '#9DB0AE',
+        'dark-outline': '#22403F',
+        'dark-success': '#588D81',
+        'dark-warning': '#9A8049',
+        'dark-error': '#C06C5E',
+        'dark-info': '#5D88A8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'numeric': ['"IBM Plex Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-display': ['40px', { lineHeight: '1.25', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '1.3', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '1.4', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.6', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '1.4', fontWeight: '600' }],
+        'numeric-kpi': ['32px', { lineHeight: '1.1', fontWeight: '600' }],
+        'numeric-md': ['15px', { lineHeight: '1.4', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="w-full max-w-[390px] mx-auto min-h-[884px] bg-surface flex flex-col relative pb-[100px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Offline Mode Banner (Basement sync) -->
+    <div class="w-full bg-sand border-b border-outline px-lg py-sm flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm min-w-0">
+        <span class="material-symbols-outlined text-[18px] text-warning shrink-0">sync_problem</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">غير متصل · 2 تحديث بانتظار المزامنة</span>
+      </div>
+      <button type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface-raised border border-outline text-primary font-body text-body-sm shrink-0 hover:bg-sand-300 transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[16px]">sync</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">مزامنة</span>
+      </button>
+    </div>
+
+    <!-- App Header -->
+    <header class="px-lg pt-lg pb-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]">engineering</span>
+        </div>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">مهامي</h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">أحمد السعيد · فني سباكة وتكييف</span>
+        </div>
+      </div>
+      <span data-design-text-token="body-sm" class="px-md py-xs rounded-full bg-primary-100 text-primary font-body text-body-sm shrink-0">مول النخيل</span>
+    </header>
+
+    <!-- Status Tabs -->
+    <nav aria-label="حالة المهام" class="px-lg pb-md">
+      <div class="grid grid-cols-3 gap-xs p-xs rounded-md bg-sand border border-outline">
+        <button type="button" data-tab="new" aria-pressed="true" class="tab-btn py-sm px-xs rounded-sm bg-surface-raised text-primary border border-outline flex items-center justify-center gap-xs transition-colors duration-state-change">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">جديدة (3)</span>
+        </button>
+
+        <button type="button" data-tab="in-progress" aria-pressed="false" class="tab-btn py-sm px-xs rounded-sm text-on-surface-muted flex items-center justify-center gap-xs hover:text-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">قيد التنفيذ (2)</span>
+        </button>
+
+        <button type="button" data-tab="awaiting-verify" aria-pressed="false" class="tab-btn py-sm px-xs rounded-sm text-on-surface-muted flex items-center justify-center gap-xs hover:text-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">بانتظار التحقق (4)</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Job List -->
+    <main class="flex-1 px-lg flex flex-col gap-md">
+
+      <!-- Tab Panel: جديدة (3) -->
+      <section id="panel-new" class="tab-panel flex flex-col gap-md">
+
+        <!-- Card 1: #TK-1042 (Urgent / Plumbing) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-surface-raised border border-outline rounded-lg p-lg shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-error shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md text-on-surface tabular-nums">#TK-1042</span>
+              <span data-design-text-token="body-sm" class="px-sm py-xs rounded-full bg-error-100 text-error font-body text-body-sm">عاجل</span>
+            </div>
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-error-100 text-error">
+              <span class="material-symbols-outlined text-[15px]">timer</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">متأخر 15 د</span>
+            </span>
+          </div>
+
+          <div class="flex items-start gap-md">
+            <div class="w-10 h-10 rounded-md bg-primary-100 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">water_drop</span>
+            </div>
+            <div class="flex flex-col gap-xs min-w-0 flex-1">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface">تسريب مياه في السقف — سباكة</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">محل B-14 · المنطقة الشرقية</p>
+            </div>
+          </div>
+
+          <div class="pt-sm border-t border-outline flex items-center justify-between gap-sm text-on-surface-muted">
+            <div class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[16px] text-primary">directions_walk</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">على بُعد 80 م · الدور الأرضي</span>
+            </div>
+            <span class="text-primary inline-flex items-center gap-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">التفاصيل</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 2: #TK-1051 (High / AC) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-surface-raised border border-outline rounded-lg p-lg shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-warning shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md text-on-surface tabular-nums">#TK-1051</span>
+              <span data-design-text-token="body-sm" class="px-sm py-xs rounded-full bg-warning-100 text-warning font-body text-body-sm">عالي</span>
+            </div>
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-warning-100 text-warning">
+              <span class="material-symbols-outlined text-[15px]">timer</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">متبقي 25 د</span>
+            </span>
+          </div>
+
+          <div class="flex items-start gap-md">
+            <div class="w-10 h-10 rounded-md bg-primary-100 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">ac_unit</span>
+            </div>
+            <div class="flex flex-col gap-xs min-w-0 flex-1">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface">ضعف تبريد وحدة التكييف — تكييف</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">ردهة المطاعم F-02 · جناح الشمال</p>
+            </div>
+          </div>
+
+          <div class="pt-sm border-t border-outline flex items-center justify-between gap-sm text-on-surface-muted">
+            <div class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[16px] text-primary">directions_walk</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">على بُعد 140 م · الدور الثاني</span>
+            </div>
+            <span class="text-primary inline-flex items-center gap-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">التفاصيل</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 3: #TK-1054 (Normal / Escalators) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-surface-raised border border-outline rounded-lg p-lg shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md text-on-surface tabular-nums">#TK-1054</span>
+              <span data-design-text-token="body-sm" class="px-sm py-xs rounded-full bg-primary-100 text-primary font-body text-body-sm">عادي</span>
+            </div>
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-100 text-success">
+              <span class="material-symbols-outlined text-[15px]">schedule</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">متبقي 01:40</span>
+            </span>
+          </div>
+
+          <div class="flex items-start gap-md">
+            <div class="w-10 h-10 rounded-md bg-primary-100 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">escalator</span>
+            </div>
+            <div class="flex flex-col gap-xs min-w-0 flex-1">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface">اهتزاز في السلم الكهربائي — سلالم</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">بوابة 1 · البهو الرئيسي</p>
+            </div>
+          </div>
+
+          <div class="pt-sm border-t border-outline flex items-center justify-between gap-sm text-on-surface-muted">
+            <div class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[16px] text-primary">directions_walk</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">على بُعد 45 م · البدروم B1</span>
+            </div>
+            <span class="text-primary inline-flex items-center gap-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">التفاصيل</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+            </span>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Tab Panel: قيد التنفيذ (2) -->
+      <section id="panel-in-progress" class="tab-panel flex flex-col gap-md" hidden>
+        <article class="w-full bg-surface-raised border border-outline rounded-lg p-lg shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-warning shrink-0"></span>
+              <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md text-on-surface tabular-nums">#TK-1039</span>
+              <span data-design-text-token="body-sm" class="px-sm py-xs rounded-full bg-warning-100 text-warning font-body text-body-sm">عالي</span>
+            </div>
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-warning-100 text-warning">
+              <span class="material-symbols-outlined text-[15px]">timer</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">متبقي 18 د</span>
+            </span>
+          </div>
+          <div class="flex items-start gap-md">
+            <div class="w-10 h-10 rounded-md bg-primary-100 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">bolt</span>
+            </div>
+            <div class="flex flex-col gap-xs min-w-0 flex-1">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface">فصل قاطع إنارة الممر — كهرباء</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">مواقف B2 · العمود C-12</p>
+            </div>
+          </div>
+          <div class="pt-sm border-t border-outline flex items-center justify-between gap-sm text-on-surface-muted">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">على بُعد 30 م · البدروم B2</span>
+            <span data-design-text-token="body-sm" class="px-sm py-xs rounded-full bg-sand text-warning font-body text-body-sm">بانتظار المزامنة</span>
+          </div>
+        </article>
+
+        <article class="w-full bg-surface-raised border border-outline rounded-lg p-lg shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+              <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md text-on-surface tabular-nums">#TK-1035</span>
+              <span data-design-text-token="body-sm" class="px-sm py-xs rounded-full bg-primary-100 text-primary font-body text-body-sm">عادي</span>
+            </div>
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-100 text-success">
+              <span class="material-symbols-outlined text-[15px]">schedule</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">في الوقت</span>
+            </span>
+          </div>
+          <div class="flex items-start gap-md">
+            <div class="w-10 h-10 rounded-md bg-primary-100 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">ac_unit</span>
+            </div>
+            <div class="flex flex-col gap-xs min-w-0 flex-1">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface">صيانة فلتر التكييف — تكييف</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">كافيه ليالي G-03 · الدور الأرضي</p>
+            </div>
+          </div>
+          <div class="pt-sm border-t border-outline flex items-center justify-between gap-sm text-on-surface-muted">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">على بُعد 110 م · الدور الأرضي</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary">متابعة</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Tab Panel: بانتظار التحقق (4) -->
+      <section id="panel-awaiting-verify" class="tab-panel flex flex-col gap-md" hidden>
+        <article class="w-full bg-surface-raised border border-outline rounded-lg p-lg shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col gap-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md text-on-surface tabular-nums">#TK-1028</span>
+            <span data-design-text-token="body-sm" class="px-sm py-xs rounded-full bg-success-100 text-success font-body text-body-sm">بانتظار مراجعة المشرف</span>
+          </div>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">استبدال صمام مياه — محل A-08 · الدور الأرضي</p>
+        </article>
+        <article class="w-full bg-surface-raised border border-outline rounded-lg p-lg shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col gap-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md text-on-surface tabular-nums">#TK-1024</span>
+            <span data-design-text-token="body-sm" class="px-sm py-xs rounded-full bg-success-100 text-success font-body text-body-sm">بانتظار مراجعة المشرف</span>
+          </div>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">إصلاح لوحة إنارة واجهة — محل C-19 · الدور الأول</p>
+        </article>
+        <article class="w-full bg-surface-raised border border-outline rounded-lg p-lg shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col gap-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md text-on-surface tabular-nums">#TK-1021</span>
+            <span data-design-text-token="body-sm" class="px-sm py-xs rounded-full bg-success-100 text-success font-body text-body-sm">بانتظار مراجعة المشرف</span>
+          </div>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">ضبط حساس السلم الغربي — بوابة 3 · الدور الأول</p>
+        </article>
+        <article class="w-full bg-surface-raised border border-outline rounded-lg p-lg shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col gap-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md text-on-surface tabular-nums">#TK-1017</span>
+            <span data-design-text-token="body-sm" class="px-sm py-xs rounded-full bg-success-100 text-success font-body text-body-sm">بانتظار مراجعة المشرف</span>
+          </div>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">فحص ضغط التبريد — غرفة التبريد B1</p>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Persistent Floating Corner Buttons: Customer Service & Red SOS -->
+    <div class="fixed bottom-[84px] left-lg z-30 flex flex-col items-start gap-sm">
+      <button type="button" aria-label="خدمة العملاء" class="h-[44px] px-md rounded-full bg-surface-raised text-primary border border-outline shadow-[0_16px_40px_rgba(15,59,60,0.18)] flex items-center gap-xs hover:bg-sand transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]">support_agent</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">خدمة العملاء</span>
+      </button>
+
+      <button type="button" aria-label="نداء طوارئ SOS" class="h-[44px] px-md rounded-full bg-error text-surface-raised shadow-[0_16px_40px_rgba(15,59,60,0.18)] flex items-center gap-xs hover:opacity-90 transition-opacity duration-state-change">
+        <span class="material-symbols-outlined text-[18px]">emergency</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">SOS طوارئ</span>
+      </button>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="التنقل السفلي" class="fixed bottom-0 inset-x-0 mx-auto w-full max-w-[390px] bg-surface-raised border-t border-outline px-md py-sm z-20">
+      <div class="grid grid-cols-4 gap-xs">
+        <button type="button" class="flex flex-col items-center justify-center gap-xs py-xs text-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">assignment</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">مهامي</span>
+        </button>
+        <button type="button" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-muted">
+          <span class="material-symbols-outlined text-[22px]">calendar_today</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">الوقائية</span>
+        </button>
+        <button type="button" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-muted">
+          <span class="material-symbols-outlined text-[22px]">inventory_2</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">القطع</span>
+        </button>
+        <button type="button" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-muted">
+          <span class="material-symbols-outlined text-[22px]">person</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">حسابي</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const panels = {
+        'new': document.getElementById('panel-new'),
+        'in-progress': document.getElementById('panel-in-progress'),
+        'awaiting-verify': document.getElementById('panel-awaiting-verify')
+      };
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          tabButtons.forEach((b) => {
+            const isActive = b === btn;
+            b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            b.classList.toggle('bg-surface-raised', isActive);
+            b.classList.toggle('text-primary', isActive);
+            b.classList.toggle('border', isActive);
+            b.classList.toggle('border-outline', isActive);
+            b.classList.toggle('text-on-surface-muted', !isActive);
+          });
+          Object.keys(panels).forEach((key) => {
+            panels[key].hidden = key !== target;
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,540 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مكافحة الحشرات — رِواق | مول النخيل</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F3B3C',
+        'primary-700': '#0A2B2C',
+        'primary-500': '#1F5C5D',
+        'primary-100': '#DCEAE8',
+        'secondary': '#C9A24B',
+        'secondary-700': '#8A6514',
+        'secondary-100': '#F5EBD2',
+        'surface': '#FBF8F1',
+        'surface-raised': '#FFFFFF',
+        'sand': '#F3EBDA',
+        'sand-300': '#E8DFCB',
+        'on-surface': '#14302F',
+        'on-surface-muted': '#5B6B69',
+        'outline': '#E2D9C6',
+        'on-primary': '#F3EBDA',
+        'success': '#246A5A',
+        'success-100': '#DCEDE7',
+        'warning': '#7A570F',
+        'warning-100': '#F5EBD2',
+        'error': '#A93522',
+        'error-100': '#F6DDD7',
+        'info': '#2F6690',
+        'info-100': '#DCE8F2',
+        'dark-surface': '#0B1F20',
+        'dark-surface-raised': '#12292A',
+        'dark-on-surface': '#EDE6D6',
+        'dark-on-surface-muted': '#9DB0AE',
+        'dark-outline': '#22403F',
+        'dark-success': '#588D81',
+        'dark-warning': '#9A8049',
+        'dark-error': '#C06C5E',
+        'dark-info': '#5D88A8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'numeric': ['"IBM Plex Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-display': ['40px', { lineHeight: '1.25', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '1.3', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '1.4', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.6', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '1.4', fontWeight: '600' }],
+        'numeric-kpi': ['32px', { lineHeight: '1.1', fontWeight: '600' }],
+        'numeric-md': ['15px', { lineHeight: '1.4', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="w-full min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Right Sidebar (RTL Navigation Shell — identical to sibling screens, active: مكافحة الحشرات) -->
+    <aside class="hidden lg:flex w-[264px] shrink-0 min-h-[1024px] bg-primary text-on-primary flex-col justify-between border-l border-primary-700" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-xl p-xl">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-md pb-md border-b border-primary-500/40">
+          <div class="w-10 h-10 rounded-md bg-primary-700 border border-secondary/40 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-secondary" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M6 28V15C6 9.5 11 4.5 16 2C21 4.5 26 9.5 26 15V28" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M11 28V17C11 13.5 13.5 10.5 16 9C18.5 10.5 21 13.5 21 17V28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary leading-tight">رِواق</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/70">إدارة العمليات</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="القائمة الرئيسية" class="flex flex-col gap-xs">
+          <a href="#dashboard" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;">dashboard</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">لوحة التحكم</span>
+          </a>
+
+          <a href="#tickets" class="flex items-center justify-between px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;">build</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">البلاغات والصيانة</span>
+            </div>
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums px-sm rounded-full bg-primary-700 text-secondary">27</span>
+          </a>
+
+          <a href="#tenants" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;">storefront</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">المستأجرون</span>
+          </a>
+
+          <a href="#permits" class="flex items-center justify-between px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;">assignment</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">الطلبات والتصاريح</span>
+            </div>
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums px-sm rounded-full bg-primary-700 text-on-primary/90">9</span>
+          </a>
+
+          <a href="#staff" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;">badge</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">الموظفون والحضور</span>
+          </a>
+
+          <a href="#pest-control" aria-current="page" class="relative flex items-center gap-md px-md py-md rounded-md bg-primary-700 text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="absolute right-0 top-2 bottom-2 w-1 rounded-full bg-secondary"></span>
+            <span class="material-symbols-outlined text-[20px] text-secondary" style="font-variation-settings: &#39;wght&#39; 300;">pest_control</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">مكافحة الحشرات</span>
+          </a>
+
+          <a href="#security" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;">shield</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">الأمن والمخالفات</span>
+          </a>
+
+          <a href="#reports" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;">bar_chart</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">التقارير</span>
+          </a>
+
+          <a href="#settings" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;">settings</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">الإعدادات</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Shift Status Footer -->
+      <div class="p-xl border-t border-primary-500/40">
+        <div class="p-md rounded-md bg-primary-700/70 flex items-center justify-between">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary">الوردية الصباحية</span>
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-primary/70">08:00 - 16:00</span>
+          </div>
+          <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+      <!-- Top Header Bar (identical to sibling screens) -->
+      <header class="w-full bg-surface-raised border-b border-outline px-xl py-md">
+        <div class="w-full max-w-[1440px] mx-auto flex items-center justify-between gap-lg">
+
+          <!-- Right Side (RTL Start): Property Switcher & Search -->
+          <div class="flex items-center gap-lg flex-1 min-w-0">
+            <button type="button" class="inline-flex items-center gap-sm h-[44px] px-md rounded-md bg-sand text-on-surface border border-outline transition-colors duration-state-change ease-state-change hover:bg-sand-300 shrink-0">
+              <span class="material-symbols-outlined text-[18px] text-primary">domain</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">مول النخيل ▾</span>
+            </button>
+
+            <div class="relative flex items-center w-full max-w-md">
+              <span class="material-symbols-outlined text-[20px] text-on-surface-muted absolute right-md pointer-events-none">search</span>
+              <input type="search" placeholder="ابحث عن بلاغ، وحدة مثل B-14، أو مستأجر..." class="w-full h-[44px] pr-3xl pl-md rounded-md bg-surface text-on-surface placeholder:text-on-surface-muted border border-outline font-body text-body-md transition-colors duration-state-change ease-state-change focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+          </div>
+
+          <!-- Left Side (RTL End): Notifications & User Menu -->
+          <div class="flex items-center gap-lg shrink-0">
+            <button type="button" aria-label="الإشعارات" class="relative inline-flex items-center justify-center w-[44px] h-[44px] rounded-md bg-surface text-on-surface border border-outline hover:bg-sand transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[22px]">notifications</span>
+              <span data-design-text-token="body-sm" class="absolute -top-1 -left-1 min-w-[20px] h-[20px] px-xs rounded-full bg-error text-surface-raised font-body text-body-sm tabular-nums flex items-center justify-center">5</span>
+            </button>
+
+            <div class="flex items-center gap-md pr-md border-r border-outline">
+              <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md">طم</span>
+              </div>
+              <div class="hidden sm:flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface leading-tight">طارق منصور</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">مدير التشغيل</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </header>
+
+      <!-- Main Pest Control Content -->
+      <main class="w-full max-w-[1440px] mx-auto px-xl py-xl flex flex-col gap-xl">
+
+        <!-- Page Header & Area Color Legend -->
+        <section class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex items-center gap-lg">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">مكافحة الحشرات</h1>
+            <div class="flex items-center gap-xs bg-surface-raised border border-outline rounded-md p-xs">
+              <button type="button" aria-label="الشهر السابق" class="w-8 h-8 rounded-sm flex items-center justify-center text-on-surface hover:bg-sand">
+                <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+              </button>
+              <span data-design-text-token="label-md" class="px-sm font-label text-label-md text-on-surface">ديسمبر 2026</span>
+              <button type="button" aria-label="الشهر التالي" class="w-8 h-8 rounded-sm flex items-center justify-center text-on-surface hover:bg-sand">
+                <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Area Color Legend -->
+          <div class="flex flex-wrap items-center gap-sm">
+            <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-warning-100 text-warning">
+              <span class="w-2 h-2 rounded-full bg-warning"></span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">ردهة المطاعم</span>
+            </span>
+            <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-info-100 text-info">
+              <span class="w-2 h-2 rounded-full bg-info"></span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">الممرات</span>
+            </span>
+            <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-error-100 text-error">
+              <span class="w-2 h-2 rounded-full bg-error"></span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">غرف النفايات</span>
+            </span>
+            <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-100 text-success">
+              <span class="w-2 h-2 rounded-full bg-success"></span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">المصارف</span>
+            </span>
+          </div>
+        </section>
+
+        <!-- 12-Column Layout: Monthly Calendar (8 cols) + Selected Panel & Reactive Spot Tickets (4 cols) -->
+        <div class="grid grid-cols-12 gap-xl items-start">
+
+          <!-- Monthly Calendar (8 columns) -->
+          <section class="col-span-12 xl:col-span-8 bg-surface-raised border border-outline rounded-lg p-xl shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">جدول المعالجات الوقائية الشهري</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">14 معالجة مجدولة</span>
+            </div>
+
+            <!-- Day Headers -->
+            <div class="grid grid-cols-7 gap-xs border-b border-outline pb-sm text-center">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">السبت</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">الأحد</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">الإثنين</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">الثلاثاء</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">الأربعاء</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">الخميس</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">الجمعة</span>
+            </div>
+
+            <!-- Calendar Weeks Grid -->
+            <div class="grid grid-cols-7 gap-xs">
+              <!-- Week 1 -->
+              <div class="min-h-[92px] p-sm rounded-md bg-surface border border-outline/60 flex flex-col gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">1</span>
+              </div>
+              <div class="min-h-[92px] p-sm rounded-md bg-surface border border-outline/60 flex flex-col gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">2</span>
+                <span data-design-text-token="body-sm" class="px-xs py-xs rounded-sm bg-warning-100 text-warning font-body text-body-sm">ردهة المطاعم</span>
+              </div>
+              <div class="min-h-[92px] p-sm rounded-md bg-surface border border-outline/60 flex flex-col gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">3</span>
+              </div>
+              <div class="min-h-[92px] p-sm rounded-md bg-surface border border-outline/60 flex flex-col gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">4</span>
+                <span data-design-text-token="body-sm" class="px-xs py-xs rounded-sm bg-error-100 text-error font-body text-body-sm">غرف النفايات</span>
+              </div>
+              <div class="min-h-[92px] p-sm rounded-md bg-surface border border-outline/60 flex flex-col gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">5</span>
+              </div>
+              <div class="min-h-[92px] p-sm rounded-md bg-surface border border-outline/60 flex flex-col gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">6</span>
+                <span data-design-text-token="body-sm" class="px-xs py-xs rounded-sm bg-info-100 text-info font-body text-body-sm">الممرات</span>
+              </div>
+              <div class="min-h-[92px] p-sm rounded-md bg-surface border border-outline/60 flex flex-col gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">7</span>
+              </div>
+
+              <!-- Week 2 -->
+              <div class="min-h-[92px] p-sm rounded-md bg-surface border border-outline/60 flex flex-col gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">8</span>
+                <span data-design-text-token="body-sm" class="px-xs py-xs rounded-sm bg-success-100 text-success font-body text-body-sm">المصارف B1</span>
+              </div>
+              <div class="min-h-[92px] p-sm rounded-md bg-surface border border-outline/60 flex flex-col gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">9</span>
+              </div>
+              <div class="min-h-[92px] p-sm rounded-md bg-surface border border-outline/60 flex flex-col gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">10</span>
+                <span data-design-text-token="body-sm" class="px-xs py-xs rounded-sm bg-warning-100 text-warning font-body text-body-sm">ردهة المطاعم</span>
+              </div>
+              <div class="min-h-[92px] p-sm rounded-md bg-surface border border-outline/60 flex flex-col gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">11</span>
+                <span data-design-text-token="body-sm" class="px-xs py-xs rounded-sm bg-error-100 text-error font-body text-body-sm">غرف النفايات</span>
+              </div>
+              <div class="min-h-[92px] p-sm rounded-md bg-surface border border-outline/60 flex flex-col gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">12</span>
+              </div>
+              <div class="min-h-[92px] p-sm rounded-md bg-surface border border-outline/60 flex flex-col gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">13</span>
+                <span data-design-text-token="body-sm" class="px-xs py-xs rounded-sm bg-info-100 text-info font-body text-body-sm">الممرات</span>
+              </div>
+              <div class="min-h-[92px] p-sm rounded-md bg-surface border border-outline/60 flex flex-col gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">14</span>
+              </div>
+
+              <!-- Week 3 -->
+              <div class="min-h-[92px] p-sm rounded-md bg-surface border border-outline/60 flex flex-col gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">15</span>
+                <span data-design-text-token="body-sm" class="px-xs py-xs rounded-sm bg-success-100 text-success font-body text-body-sm">المصارف G</span>
+              </div>
+              <div class="min-h-[92px] p-sm rounded-md bg-surface border border-outline/60 flex flex-col gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">16</span>
+              </div>
+              <!-- Day 17 (Selected Treatment) -->
+              <div class="min-h-[92px] p-sm rounded-md bg-sand border-2 border-primary flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary tabular-nums">17</span>
+                  <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                </div>
+                <span data-design-text-token="body-sm" class="px-xs py-xs rounded-sm bg-warning-100 text-warning font-body text-body-sm">مطاعم F-02</span>
+              </div>
+              <div class="min-h-[92px] p-sm rounded-md bg-surface border border-outline/60 flex flex-col gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">18</span>
+                <span data-design-text-token="body-sm" class="px-xs py-xs rounded-sm bg-error-100 text-error font-body text-body-sm">غرف النفايات</span>
+              </div>
+              <div class="min-h-[92px] p-sm rounded-md bg-surface border border-outline/60 flex flex-col gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">19</span>
+              </div>
+              <div class="min-h-[92px] p-sm rounded-md bg-surface border border-outline/60 flex flex-col gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">20</span>
+                <span data-design-text-token="body-sm" class="px-xs py-xs rounded-sm bg-info-100 text-info font-body text-body-sm">الممرات</span>
+              </div>
+              <div class="min-h-[92px] p-sm rounded-md bg-surface border border-outline/60 flex flex-col gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">21</span>
+              </div>
+
+              <!-- Week 4 -->
+              <div class="min-h-[92px] p-sm rounded-md bg-surface border border-outline/60 flex flex-col gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">22</span>
+                <span data-design-text-token="body-sm" class="px-xs py-xs rounded-sm bg-success-100 text-success font-body text-body-sm">المصارف B2</span>
+              </div>
+              <div class="min-h-[92px] p-sm rounded-md bg-surface border border-outline/60 flex flex-col gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">23</span>
+              </div>
+              <div class="min-h-[92px] p-sm rounded-md bg-surface border border-outline/60 flex flex-col gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">24</span>
+                <span data-design-text-token="body-sm" class="px-xs py-xs rounded-sm bg-warning-100 text-warning font-body text-body-sm">ردهة المطاعم</span>
+              </div>
+              <div class="min-h-[92px] p-sm rounded-md bg-surface border border-outline/60 flex flex-col gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">25</span>
+                <span data-design-text-token="body-sm" class="px-xs py-xs rounded-sm bg-error-100 text-error font-body text-body-sm">غرف النفايات</span>
+              </div>
+              <div class="min-h-[92px] p-sm rounded-md bg-surface border border-outline/60 flex flex-col gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">26</span>
+              </div>
+              <div class="min-h-[92px] p-sm rounded-md bg-surface border border-outline/60 flex flex-col gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">27</span>
+                <span data-design-text-token="body-sm" class="px-xs py-xs rounded-sm bg-info-100 text-info font-body text-body-sm">الممرات</span>
+              </div>
+              <div class="min-h-[92px] p-sm rounded-md bg-surface border border-outline/60 flex flex-col gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">28</span>
+              </div>
+
+              <!-- Week 5 -->
+              <div class="min-h-[92px] p-sm rounded-md bg-surface border border-outline/60 flex flex-col gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">29</span>
+                <span data-design-text-token="body-sm" class="px-xs py-xs rounded-sm bg-success-100 text-success font-body text-body-sm">المصارف G</span>
+              </div>
+              <div class="min-h-[92px] p-sm rounded-md bg-surface border border-outline/60 flex flex-col gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">30</span>
+              </div>
+              <div class="min-h-[92px] p-sm rounded-md bg-surface border border-outline/60 flex flex-col gap-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">31</span>
+                <span data-design-text-token="body-sm" class="px-xs py-xs rounded-sm bg-warning-100 text-warning font-body text-body-sm">ردهة المطاعم</span>
+              </div>
+              <div class="min-h-[92px] p-sm rounded-md bg-surface/40 border border-outline/30"></div>
+              <div class="min-h-[92px] p-sm rounded-md bg-surface/40 border border-outline/30"></div>
+              <div class="min-h-[92px] p-sm rounded-md bg-surface/40 border border-outline/30"></div>
+              <div class="min-h-[92px] p-sm rounded-md bg-surface/40 border border-outline/30"></div>
+            </div>
+          </section>
+
+          <!-- Side Column (4 columns): Selected Treatment Panel + Reactive Spot Tickets -->
+          <aside class="col-span-12 xl:col-span-4 flex flex-col gap-xl">
+
+            <!-- Selected Treatment Panel -->
+            <section class="bg-surface-raised border border-outline rounded-lg p-xl shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col gap-md">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md text-primary tabular-nums">#PC-214</span>
+                <span id="treatment-status" data-design-text-token="body-sm" class="px-md py-xs rounded-full bg-warning-100 text-warning font-body text-body-sm">بانتظار تحقق الجودة</span>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">معالجة وقائية — ردهة المطاعم</h2>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">17 ديسمبر 2026 · 02:00 ص</span>
+              </div>
+
+              <div class="flex flex-col gap-sm pt-sm border-t border-outline">
+                <div class="flex items-center justify-between gap-sm">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">المنطقة</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">ردهة المطاعم F-01 إلى F-12</span>
+                </div>
+                <div class="flex items-center justify-between gap-sm">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">المقاول / الفني</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">شركة النخيل · م. سامح رشوان</span>
+                </div>
+              </div>
+
+              <!-- Approved Chemicals Used -->
+              <div class="p-md rounded-md bg-sand border border-outline flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">المواد المعتمدة المستخدمة</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">• دلتامثرين 2.5% (مرخص بلدياً)</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">• جل طُعم حيوي آمن للمناطق الغذائية</span>
+              </div>
+
+              <!-- Before / After Photos -->
+              <div class="grid grid-cols-2 gap-sm">
+                <div class="flex flex-col gap-xs">
+                  <img src="images/image_1.png" alt="قبل المعالجة #PC-214" class="w-full h-28 object-cover rounded-md border border-outline">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-center">قبل المعالجة</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <img src="images/image_2.png" alt="بعد المعالجة #PC-214" class="w-full h-28 object-cover rounded-md border border-outline">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-success text-center">بعد المعالجة</span>
+                </div>
+              </div>
+
+              <!-- Approve Button ("اعتماد") -->
+              <button id="btn-approve-treatment" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full h-[44px] px-lg rounded-md bg-primary text-on-primary flex items-center justify-center gap-sm hover:bg-primary-500 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]">verified</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">اعتماد</span>
+              </button>
+            </section>
+
+            <!-- Reactive Spot Tickets List -->
+            <section class="bg-surface-raised border border-outline rounded-lg p-xl shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col gap-md">
+              <div class="flex items-center justify-between">
+                <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface">بلاغات طارئة متفرقة</h2>
+                <span data-design-text-token="body-sm" class="px-sm py-xs rounded-full bg-error-100 text-error font-body text-body-sm tabular-nums">3 بلاغات</span>
+              </div>
+
+              <div class="flex flex-col gap-sm">
+                <article class="p-md rounded-md bg-surface border border-outline flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md text-primary tabular-nums">#PC-908</span>
+                    <span data-design-text-token="body-sm" class="px-sm py-xs rounded-full bg-error-100 text-error font-body text-body-sm">عاجل</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">رصد حشرات قرب مصرف مطبخ G-08</p>
+                </article>
+
+                <article class="p-md rounded-md bg-surface border border-outline flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md text-primary tabular-nums">#PC-905</span>
+                    <span data-design-text-token="body-sm" class="px-sm py-xs rounded-full bg-warning-100 text-warning font-body text-body-sm">عالي</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">معالجة موضعية — غرفة النفايات B2</p>
+                </article>
+
+                <article class="p-md rounded-md bg-surface border border-outline flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md text-primary tabular-nums">#PC-901</span>
+                    <span data-design-text-token="body-sm" class="px-sm py-xs rounded-full bg-success-100 text-success font-body text-body-sm">مغلق</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">فحص مصيدة الممر الشرقي</p>
+                </article>
+              </div>
+            </section>
+
+          </aside>
+
+        </div>
+
+      </main>
+
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const approveBtn = document.getElementById('btn-approve-treatment');
+      const statusBadge = document.getElementById('treatment-status');
+      approveBtn.addEventListener('click', () => {
+        statusBadge.textContent = 'تم الاعتماد';
+        statusBadge.classList.remove('bg-warning-100', 'text-warning');
+        statusBadge.classList.add('bg-success-100', 'text-success');
+      });
+    })();
+  </script>
+
+
+</body></html>

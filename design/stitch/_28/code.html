@@ -1,0 +1,543 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تقرير الأداء الشهري · نوفمبر — رِواق | مول النخيل</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F3B3C',
+        'primary-700': '#0A2B2C',
+        'primary-500': '#1F5C5D',
+        'primary-100': '#DCEAE8',
+        'secondary': '#C9A24B',
+        'secondary-700': '#8A6514',
+        'secondary-100': '#F5EBD2',
+        'surface': '#FBF8F1',
+        'surface-raised': '#FFFFFF',
+        'sand': '#F3EBDA',
+        'sand-300': '#E8DFCB',
+        'on-surface': '#14302F',
+        'on-surface-muted': '#5B6B69',
+        'outline': '#E2D9C6',
+        'on-primary': '#F3EBDA',
+        'success': '#246A5A',
+        'success-100': '#DCEDE7',
+        'warning': '#7A570F',
+        'warning-100': '#F5EBD2',
+        'error': '#A93522',
+        'error-100': '#F6DDD7',
+        'info': '#2F6690',
+        'info-100': '#DCE8F2',
+        'dark-surface': '#0B1F20',
+        'dark-surface-raised': '#12292A',
+        'dark-on-surface': '#EDE6D6',
+        'dark-on-surface-muted': '#9DB0AE',
+        'dark-outline': '#22403F',
+        'dark-success': '#588D81',
+        'dark-warning': '#9A8049',
+        'dark-error': '#C06C5E',
+        'dark-info': '#5D88A8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'numeric': ['"IBM Plex Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-display': ['40px', { lineHeight: '1.25', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '1.3', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '1.4', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.6', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '1.4', fontWeight: '600' }],
+        'numeric-kpi': ['32px', { lineHeight: '1.1', fontWeight: '600' }],
+        'numeric-md': ['15px', { lineHeight: '1.4', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="w-full min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Right Sidebar (active: التقارير) -->
+    <aside class="hidden lg:flex w-[264px] shrink-0 min-h-[1024px] bg-primary text-on-primary flex-col justify-between border-l border-primary-700" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-xl p-xl">
+        <div class="flex items-center gap-md pb-md border-b border-primary-500/40">
+          <div class="w-10 h-10 rounded-md bg-primary-700 border border-secondary/40 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-secondary" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M6 28V15C6 9.5 11 4.5 16 2C21 4.5 26 9.5 26 15V28" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M11 28V17C11 13.5 13.5 10.5 16 9C18.5 10.5 21 13.5 21 17V28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary leading-tight">رِواق</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/70">إدارة العمليات</span>
+          </div>
+        </div>
+
+        <nav aria-label="القائمة الرئيسية" class="flex flex-col gap-xs">
+          <a href="#dashboard" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">لوحة التحكم</span>
+          </a>
+          <a href="#tickets" class="flex items-center justify-between px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary">
+            <div class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[20px]">build</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">البلاغات والصيانة</span>
+            </div>
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums px-sm rounded-full bg-primary-700 text-secondary">27</span>
+          </a>
+          <a href="#tenants" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary">
+            <span class="material-symbols-outlined text-[20px]">storefront</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">المستأجرون</span>
+          </a>
+          <a href="#permits" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary">
+            <span class="material-symbols-outlined text-[20px]">assignment</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">الطلبات والتصاريح</span>
+          </a>
+          <a href="#security" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary">
+            <span class="material-symbols-outlined text-[20px]">shield</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">الأمن والمخالفات</span>
+          </a>
+          <a href="#reports" aria-current="page" class="relative flex items-center gap-md px-md py-md rounded-md bg-primary-700 text-on-primary">
+            <span class="absolute right-0 top-2 bottom-2 w-1 rounded-full bg-secondary"></span>
+            <span class="material-symbols-outlined text-[20px] text-secondary">bar_chart</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">التقارير</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">الإعدادات</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-xl border-t border-primary-500/40">
+        <div class="p-md rounded-md bg-primary-700/70 flex items-center justify-between">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary">مول النخيل</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/70">تقارير الإدارة</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-secondary">insights</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header -->
+      <header class="bg-surface-raised border-b border-outline px-xl py-lg flex flex-wrap items-center justify-between gap-lg">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+            تقرير الأداء الشهري · نوفمبر
+          </h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+            ملخص مؤشرات التشغيل والصيانة والحضور والتحصيل · مول النخيل
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-md">
+          <button type="button" id="schedule-btn" class="h-[44px] px-lg rounded-lg bg-surface border border-outline text-on-surface hover:bg-sand font-label text-label-md inline-flex items-center gap-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-primary">schedule_send</span>
+            <span data-design-text-token="label-md">جدولة إرسال</span>
+          </button>
+
+          <button type="button" id="export-pdf-btn" class="h-[44px] px-xl rounded-lg bg-primary text-on-primary hover:bg-primary-700 font-label text-label-md inline-flex items-center gap-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+            <span data-design-text-token="label-md">تصدير PDF</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-xl space-y-xl">
+
+        <!-- Action Feedback Banner -->
+        <div id="report-feedback" hidden class="p-md rounded-lg bg-success-100 border border-success/40 text-success font-label text-label-md" data-design-text-token="label-md"></div>
+
+        <!-- Schedule Send Inline Form -->
+        <form id="schedule-form" hidden class="bg-surface-raised border border-primary/40 rounded-xl p-lg flex flex-wrap items-end gap-md shadow-sm">
+          <label class="flex-1 min-w-[200px] flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">تكرار الإرسال</span>
+            <select class="h-[44px] px-md rounded-lg bg-surface border border-outline font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option>شهرياً (اليوم 1 من كل شهر)</option>
+              <option>أسبوعياً (كل أحد 09:00)</option>
+            </select>
+          </label>
+          <label class="flex-1 min-w-[220px] flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">المستلمون</span>
+            <input type="text" value="مدير العمليات، المدير المالي" class="h-[44px] px-md rounded-lg bg-surface border border-outline font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <button type="submit" class="h-[44px] px-xl rounded-lg bg-primary text-on-primary font-label text-label-md">حفظ الجدولة</button>
+        </form>
+
+        <!-- KPI Row (5 KPIs) -->
+        <section aria-label="المؤشرات الرئيسية" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-md">
+          <article class="bg-surface-raised border border-outline rounded-xl p-lg space-y-xs shadow-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">التزام SLA</span>
+            <div data-design-text-token="numeric-kpi" class="font-numeric text-numeric-kpi tabular-nums text-success" dir="ltr">93%</div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-success">+2% عن أكتوبر</span>
+          </article>
+
+          <article class="bg-surface-raised border border-outline rounded-xl p-lg space-y-xs shadow-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">متوسط زمن الإغلاق</span>
+            <div class="flex items-baseline gap-xs">
+              <span data-design-text-token="numeric-kpi" class="font-numeric text-numeric-kpi tabular-nums text-primary" dir="ltr">3.4</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">س</span>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">أسرع بـ 18 دقيقة</span>
+          </article>
+
+          <article class="bg-surface-raised border border-outline rounded-xl p-lg space-y-xs shadow-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">بلاغات</span>
+            <div data-design-text-token="numeric-kpi" class="font-numeric text-numeric-kpi tabular-nums text-on-surface" dir="ltr">612</div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">98% مغلقة</span>
+          </article>
+
+          <article class="bg-surface-raised border border-outline rounded-xl p-lg space-y-xs shadow-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">نسبة الحضور</span>
+            <div data-design-text-token="numeric-kpi" class="font-numeric text-numeric-kpi tabular-nums text-primary" dir="ltr">96%</div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-success">أعلى من المستهدف</span>
+          </article>
+
+          <article class="bg-surface-raised border border-outline rounded-xl p-lg space-y-xs shadow-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">تحصيل</span>
+            <div data-design-text-token="numeric-kpi" class="font-numeric text-numeric-kpi tabular-nums text-secondary-700" dir="ltr">87%</div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">مستحقات نوفمبر</span>
+          </article>
+        </section>
+
+        <!-- Charts Grid (2x2) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-xl">
+
+          <!-- Chart 1: SLA Compliance by Department (Horizontal Bars) -->
+          <section class="bg-surface-raised border border-outline rounded-xl p-xl space-y-lg shadow-sm">
+            <div class="flex items-center justify-between pb-sm border-b border-outline">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                الالتزام بـ SLA حسب القسم
+              </h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">المستهدف 90%</span>
+            </div>
+
+            <div class="space-y-md">
+              <div class="space-y-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">تكييف</span>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-success" dir="ltr">96%</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-sand overflow-hidden">
+                  <div class="h-full bg-success rounded-full" style="width: 96%;"></div>
+                </div>
+              </div>
+
+              <div class="space-y-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">نظافة</span>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-success" dir="ltr">95%</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-sand overflow-hidden">
+                  <div class="h-full bg-success rounded-full" style="width: 95%;"></div>
+                </div>
+              </div>
+
+              <div class="space-y-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">كهرباء</span>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-primary" dir="ltr">94%</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-sand overflow-hidden">
+                  <div class="h-full bg-primary rounded-full" style="width: 94%;"></div>
+                </div>
+              </div>
+
+              <div class="space-y-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">مصاعد</span>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-primary" dir="ltr">91%</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-sand overflow-hidden">
+                  <div class="h-full bg-primary rounded-full" style="width: 91%;"></div>
+                </div>
+              </div>
+
+              <div class="space-y-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">سباكة</span>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-warning" dir="ltr">89%</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-sand overflow-hidden">
+                  <div class="h-full bg-secondary rounded-full" style="width: 89%;"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Chart 2: Tickets by Source -->
+          <section class="bg-surface-raised border border-outline rounded-xl p-xl space-y-lg shadow-sm">
+            <div class="flex items-center justify-between pb-sm border-b border-outline">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                البلاغات حسب المصدر
+              </h2>
+              <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-surface-muted" dir="ltr">612</span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-around gap-xl py-md">
+              <!-- Donut Chart SVG -->
+              <div class="relative w-44 h-44 shrink-0">
+                <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90" role="img" aria-label="توزيع البلاغات حسب المصدر">
+                  <circle cx="60" cy="60" r="46" fill="none" stroke="#F3EBDA" stroke-width="18"></circle>
+                  <!-- QR عام 44% (circumference ~ 289) -> 127 -->
+                  <circle cx="60" cy="60" r="46" fill="none" stroke="#0F3B3C" stroke-width="18" stroke-dasharray="127 289" stroke-dashoffset="0"></circle>
+                  <!-- المستأجر 31% -> 90 -->
+                  <circle cx="60" cy="60" r="46" fill="none" stroke="#C9A24B" stroke-width="18" stroke-dasharray="90 289" stroke-dashoffset="-127"></circle>
+                  <!-- الجودة 25% -> 72 -->
+                  <circle cx="60" cy="60" r="46" fill="none" stroke="#246A5A" stroke-width="18" stroke-dasharray="72 289" stroke-dashoffset="-217"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span data-design-text-token="numeric-kpi" class="font-numeric text-numeric-kpi tabular-nums text-on-surface" dir="ltr">612</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">بلاغ</span>
+                </div>
+              </div>
+
+              <!-- Legend -->
+              <div class="space-y-md min-w-[190px]">
+                <div class="flex items-center justify-between gap-lg">
+                  <div class="flex items-center gap-sm">
+                    <span class="w-3 h-3 rounded-sm bg-primary shrink-0" aria-hidden="true"></span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">QR عام</span>
+                  </div>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-surface" dir="ltr">268 (44%)</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-lg">
+                  <div class="flex items-center gap-sm">
+                    <span class="w-3 h-3 rounded-sm bg-secondary shrink-0" aria-hidden="true"></span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">المستأجر</span>
+                  </div>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-surface" dir="ltr">190 (31%)</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-lg">
+                  <div class="flex items-center gap-sm">
+                    <span class="w-3 h-3 rounded-sm bg-success shrink-0" aria-hidden="true"></span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">الجودة</span>
+                  </div>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-surface" dir="ltr">154 (25%)</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Chart 3: Top 5 Zones by Complaints -->
+          <section class="bg-surface-raised border border-outline rounded-xl p-xl space-y-lg shadow-sm">
+            <div class="flex items-center justify-between pb-sm border-b border-outline">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                أعلى 5 مناطق في الشكاوى
+              </h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">نوفمبر 2026</span>
+            </div>
+
+            <div class="space-y-md">
+              <div class="space-y-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">1. منطقة المطاعم · الدور الأول</span>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-surface" dir="ltr">142</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-sand overflow-hidden">
+                  <div class="h-full bg-primary rounded-full" style="width: 100%;"></div>
+                </div>
+              </div>
+
+              <div class="space-y-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">2. دورة مياه الرجال · بوابة 2</span>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-surface" dir="ltr">98</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-sand overflow-hidden">
+                  <div class="h-full bg-primary-500 rounded-full" style="width: 69%;"></div>
+                </div>
+              </div>
+
+              <div class="space-y-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">3. البهو الرئيسي · الدور الأرضي</span>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-surface" dir="ltr">84</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-sand overflow-hidden">
+                  <div class="h-full bg-primary-500 rounded-full" style="width: 59%;"></div>
+                </div>
+              </div>
+
+              <div class="space-y-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">4. بوابة التحميل · رصيف 1</span>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-surface" dir="ltr">63</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-sand overflow-hidden">
+                  <div class="h-full bg-secondary rounded-full" style="width: 44%;"></div>
+                </div>
+              </div>
+
+              <div class="space-y-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">5. الرواق الغربي · B-14</span>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-surface" dir="ltr">51</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-sand overflow-hidden">
+                  <div class="h-full bg-secondary rounded-full" style="width: 36%;"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Chart 4: Fines Issued vs Collected -->
+          <section class="bg-surface-raised border border-outline rounded-xl p-xl space-y-lg shadow-sm">
+            <div class="flex items-center justify-between pb-sm border-b border-outline">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                المخالفات: الصادرة مقابل المحصّلة
+              </h2>
+              <div class="flex items-center gap-md">
+                <span class="inline-flex items-center gap-xs font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-primary" aria-hidden="true"></span>صادرة
+                </span>
+                <span class="inline-flex items-center gap-xs font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-success" aria-hidden="true"></span>محصّلة
+                </span>
+              </div>
+            </div>
+
+            <!-- Weekly Grouped Vertical Bars -->
+            <div class="h-44 flex items-end justify-around gap-md px-md pt-md border-b border-outline">
+              <div class="flex flex-col items-center gap-xs">
+                <div class="flex items-end gap-xs h-32">
+                  <div class="w-6 bg-primary rounded-t-sm" style="height: 82%;"></div>
+                  <div class="w-6 bg-success rounded-t-sm" style="height: 64%;"></div>
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted pb-xs">أسبوع 1</span>
+              </div>
+
+              <div class="flex flex-col items-center gap-xs">
+                <div class="flex items-end gap-xs h-32">
+                  <div class="w-6 bg-primary rounded-t-sm" style="height: 95%;"></div>
+                  <div class="w-6 bg-success rounded-t-sm" style="height: 70%;"></div>
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted pb-xs">أسبوع 2</span>
+              </div>
+
+              <div class="flex flex-col items-center gap-xs">
+                <div class="flex items-end gap-xs h-32">
+                  <div class="w-6 bg-primary rounded-t-sm" style="height: 68%;"></div>
+                  <div class="w-6 bg-success rounded-t-sm" style="height: 55%;"></div>
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted pb-xs">أسبوع 3</span>
+              </div>
+
+              <div class="flex flex-col items-center gap-xs">
+                <div class="flex items-end gap-xs h-32">
+                  <div class="w-6 bg-primary rounded-t-sm" style="height: 76%;"></div>
+                  <div class="w-6 bg-success rounded-t-sm" style="height: 48%;"></div>
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted pb-xs">أسبوع 4</span>
+              </div>
+            </div>
+
+            <!-- Summary Totals -->
+            <div class="grid grid-cols-2 gap-md">
+              <div class="p-md rounded-lg bg-sand/70 border border-outline">
+                <div data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">إجمالي الصادرة (23 مخالفة)</div>
+                <div data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-primary" dir="ltr">61,000 ج.م</div>
+              </div>
+              <div class="p-md rounded-lg bg-success-100/60 border border-success/30">
+                <div data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">إجمالي المحصّلة</div>
+                <div data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-success" dir="ltr">38,500 ج.م</div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const exportBtn = document.getElementById('export-pdf-btn');
+      const scheduleBtn = document.getElementById('schedule-btn');
+      const scheduleForm = document.getElementById('schedule-form');
+      const feedback = document.getElementById('report-feedback');
+
+      if (exportBtn && feedback) {
+        exportBtn.addEventListener('click', function () {
+          feedback.textContent = 'تم تجهيز تقرير الأداء الشهري · نوفمبر بصيغة PDF بنجاح';
+          feedback.hidden = false;
+        });
+      }
+      if (scheduleBtn && scheduleForm) {
+        scheduleBtn.addEventListener('click', function () {
+          scheduleForm.hidden = !scheduleForm.hidden;
+        });
+        scheduleForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          scheduleForm.hidden = true;
+          if (feedback) {
+            feedback.textContent = 'تم تفعيل جدولة إرسال التقرير الشهري تلقائياً';
+            feedback.hidden = false;
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

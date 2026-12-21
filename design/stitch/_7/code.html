@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مسح بطاقة الموظف — تطبيق المشرف | رِواق</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F3B3C',
+        'primary-700': '#0A2B2C',
+        'primary-500': '#1F5C5D',
+        'primary-100': '#DCEAE8',
+        'secondary': '#C9A24B',
+        'secondary-700': '#8A6514',
+        'secondary-100': '#F5EBD2',
+        'surface': '#FBF8F1',
+        'surface-raised': '#FFFFFF',
+        'sand': '#F3EBDA',
+        'sand-300': '#E8DFCB',
+        'on-surface': '#14302F',
+        'on-surface-muted': '#5B6B69',
+        'outline': '#E2D9C6',
+        'on-primary': '#F3EBDA',
+        'success': '#246A5A',
+        'success-100': '#DCEDE7',
+        'warning': '#7A570F',
+        'warning-100': '#F5EBD2',
+        'error': '#A93522',
+        'error-100': '#F6DDD7',
+        'info': '#2F6690',
+        'info-100': '#DCE8F2',
+        'dark-surface': '#0B1F20',
+        'dark-surface-raised': '#12292A',
+        'dark-on-surface': '#EDE6D6',
+        'dark-on-surface-muted': '#9DB0AE',
+        'dark-outline': '#22403F',
+        'dark-success': '#588D81',
+        'dark-warning': '#9A8049',
+        'dark-error': '#C06C5E',
+        'dark-info': '#5D88A8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'numeric': ['"IBM Plex Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-display': ['40px', { lineHeight: '1.25', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '1.3', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '1.4', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.6', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '1.4', fontWeight: '600' }],
+        'numeric-kpi': ['32px', { lineHeight: '1.1', fontWeight: '600' }],
+        'numeric-md': ['15px', { lineHeight: '1.4', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-on-primary font-body antialiased">
+
+  <div class="w-full max-w-[390px] mx-auto min-h-[884px] relative overflow-hidden flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Full-Screen Camera Feed Backdrop -->
+    <img src="images/image_1.png" alt="عرض الكاميرا لمسح بطاقة الموظف" class="absolute inset-0 w-full h-full object-cover">
+    <!-- Dark Teal Camera Scrim -->
+    <div class="absolute inset-0 bg-primary-700/75"></div>
+
+    <!-- Top Scanner Controls -->
+    <header class="relative z-10 px-lg pt-2xl pb-md flex items-center justify-between">
+      <button type="button" aria-label="إغلاق الماسح" class="w-[48px] h-[48px] rounded-full bg-primary-700/90 border border-outline/30 text-on-primary flex items-center justify-center transition-colors duration-state-change hover:bg-primary">
+        <span class="material-symbols-outlined text-[24px]">close</span>
+      </button>
+
+      <div class="px-lg py-sm rounded-full bg-primary-700/90 border border-outline/30">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary">مسح بطاقة موظف</span>
+      </div>
+
+      <button type="button" id="flashlight-btn" aria-label="تشغيل الفلاش" aria-pressed="false" class="w-[48px] h-[48px] rounded-full bg-primary-700/90 border border-outline/30 text-on-primary flex items-center justify-center transition-colors duration-state-change hover:bg-primary">
+        <span id="flashlight-icon" class="material-symbols-outlined text-[24px]">flashlight_off</span>
+      </button>
+    </header>
+
+    <!-- Center Arch-Shaped Scanning Frame in Brass -->
+    <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-xl gap-xl">
+      <div class="relative w-64 h-80 flex items-center justify-center">
+        <!-- Arch Frame SVG in Brass -->
+        <svg class="w-full h-full text-secondary" viewBox="0 0 256 320" fill="none" aria-hidden="true">
+          <!-- Subtle full arch outline -->
+          <path d="M12 308V124C12 66 68 24 128 8C188 24 244 66 244 124V308H12Z" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.35"></path>
+          <!-- Bold Brass Arch Corner Brackets -->
+          <path d="M12 164V124C12 66 68 24 128 8C188 24 244 66 244 124V164" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path>
+          <path d="M12 264V308H56" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M244 264V308H200" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+          <!-- Scan Laser Line -->
+          <line x1="28" y1="184" x2="228" y2="184" stroke="currentColor" stroke-width="2" stroke-opacity="0.85"></line>
+        </svg>
+      </div>
+
+      <!-- Hint Pill -->
+      <div class="px-xl py-md rounded-full bg-primary-700/90 border border-secondary/50 text-center">
+        <p data-design-text-token="label-md" class="font-label text-label-md text-on-primary">
+          وجّه الكاميرا نحو بطاقة الموظف
+        </p>
+      </div>
+    </main>
+
+    <!-- Bottom Helper Bar -->
+    <footer class="relative z-10 px-lg pb-2xl pt-md flex items-center justify-center">
+      <button type="button" class="h-[48px] px-xl rounded-full bg-primary-700/90 border border-outline/30 text-on-primary font-label text-label-md inline-flex items-center gap-sm">
+        <span class="material-symbols-outlined text-[20px] text-secondary">keyboard</span>
+        <span data-design-text-token="label-md">إدخال الرقم الوظيفي يدوياً</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('flashlight-btn');
+      const icon = document.getElementById('flashlight-icon');
+      if (btn && icon) {
+        btn.addEventListener('click', function () {
+          const on = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+          icon.textContent = on ? 'flashlight_off' : 'flashlight_on';
+          icon.classList.toggle('text-secondary', !on);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

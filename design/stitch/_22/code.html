@@ -1,0 +1,580 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>غرفة التحكم — رِواق | مول النخيل</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F3B3C',
+        'primary-700': '#0A2B2C',
+        'primary-500': '#1F5C5D',
+        'primary-100': '#DCEAE8',
+        'secondary': '#C9A24B',
+        'secondary-700': '#8A6514',
+        'secondary-100': '#F5EBD2',
+        'surface': '#FBF8F1',
+        'surface-raised': '#FFFFFF',
+        'sand': '#F3EBDA',
+        'sand-300': '#E8DFCB',
+        'on-surface': '#14302F',
+        'on-surface-muted': '#5B6B69',
+        'outline': '#E2D9C6',
+        'on-primary': '#F3EBDA',
+        'success': '#246A5A',
+        'success-100': '#DCEDE7',
+        'warning': '#7A570F',
+        'warning-100': '#F5EBD2',
+        'error': '#A93522',
+        'error-100': '#F6DDD7',
+        'info': '#2F6690',
+        'info-100': '#DCE8F2',
+        'dark-surface': '#0B1F20',
+        'dark-surface-raised': '#12292A',
+        'dark-on-surface': '#EDE6D6',
+        'dark-on-surface-muted': '#9DB0AE',
+        'dark-outline': '#22403F',
+        'dark-success': '#588D81',
+        'dark-warning': '#9A8049',
+        'dark-error': '#C06C5E',
+        'dark-info': '#5D88A8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'numeric': ['"IBM Plex Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-display': ['40px', { lineHeight: '1.25', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '1.3', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '1.4', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.6', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '1.4', fontWeight: '600' }],
+        'numeric-kpi': ['32px', { lineHeight: '1.1', fontWeight: '600' }],
+        'numeric-md': ['15px', { lineHeight: '1.4', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes sos-pulse {
+      0% { transform: scale(1); opacity: 0.85; }
+      70% { transform: scale(2.1); opacity: 0; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    .sos-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sos-pulse 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+
+  <div class="w-full min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Right Sidebar (RTL Navigation Shell — active: الأمن والمخالفات → غرفة التحكم) -->
+    <aside class="hidden lg:flex w-[248px] shrink-0 min-h-[1024px] bg-primary-700 text-on-primary flex-col justify-between border-l border-dark-outline" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-xl p-xl">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-md pb-md border-b border-dark-outline">
+          <div class="w-10 h-10 rounded-md bg-dark-surface border border-secondary/40 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-secondary" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M6 28V15C6 9.5 11 4.5 16 2C21 4.5 26 9.5 26 15V28" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M11 28V17C11 13.5 13.5 10.5 16 9C18.5 10.5 21 13.5 21 17V28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary leading-tight">رِواق</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted">الأمن وخدمة العملاء</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="القائمة الرئيسية" class="flex flex-col gap-xs">
+          <a href="#dashboard" class="flex items-center gap-md px-md py-md rounded-md text-dark-on-surface-muted hover:bg-primary/50 hover:text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">لوحة التحكم</span>
+          </a>
+
+          <a href="#tickets" class="flex items-center justify-between px-md py-md rounded-md text-dark-on-surface-muted hover:bg-primary/50 hover:text-on-primary transition-colors duration-state-change">
+            <div class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[20px]">build</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">البلاغات والصيانة</span>
+            </div>
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums px-sm rounded-full bg-dark-surface text-secondary">27</span>
+          </a>
+
+          <a href="#tenants" class="flex items-center gap-md px-md py-md rounded-md text-dark-on-surface-muted hover:bg-primary/50 hover:text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">storefront</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">المستأجرون</span>
+          </a>
+
+          <a href="#permits" class="flex items-center justify-between px-md py-md rounded-md text-dark-on-surface-muted hover:bg-primary/50 hover:text-on-primary transition-colors duration-state-change">
+            <div class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[20px]">assignment</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">الطلبات والتصاريح</span>
+            </div>
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums px-sm rounded-full bg-dark-surface text-dark-on-surface">7</span>
+          </a>
+
+          <!-- Active Parent: الأمن والمخالفات → غرفة التحكم -->
+          <div class="flex flex-col gap-xs">
+            <a href="#security" class="flex items-center gap-md px-md py-md rounded-md bg-dark-surface-raised text-on-primary">
+              <span class="material-symbols-outlined text-[20px] text-secondary">shield</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">الأمن والمخالفات</span>
+            </a>
+
+            <div class="pr-xl flex flex-col gap-xs">
+              <a href="#control-room" aria-current="page" class="relative flex items-center justify-between px-md py-sm rounded-md bg-primary text-on-primary">
+                <span class="absolute right-0 top-1.5 bottom-1.5 w-1 rounded-full bg-secondary"></span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">غرفة التحكم</span>
+                <span class="w-2 h-2 rounded-full bg-error" aria-hidden="true"></span>
+              </a>
+              <a href="#fines" class="flex items-center px-md py-sm rounded-md text-dark-on-surface-muted hover:text-on-primary">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">المخالفات</span>
+              </a>
+              <a href="#dock-gates" class="flex items-center px-md py-sm rounded-md text-dark-on-surface-muted hover:text-on-primary">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">بوابات التحميل</span>
+              </a>
+            </div>
+          </div>
+
+          <a href="#staff" class="flex items-center gap-md px-md py-md rounded-md text-dark-on-surface-muted hover:bg-primary/50 hover:text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">badge</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">الموظفون والحضور</span>
+          </a>
+
+          <a href="#settings" class="flex items-center gap-md px-md py-md rounded-md text-dark-on-surface-muted hover:bg-primary/50 hover:text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">الإعدادات</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Shift Status Footer -->
+      <div class="p-xl border-t border-dark-outline">
+        <div class="p-md rounded-md bg-dark-surface border border-dark-outline flex items-center justify-between">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">الوردية المسائية</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted">مشرف: كريم منصور</span>
+          </div>
+          <span class="w-2.5 h-2.5 rounded-full bg-dark-success" aria-hidden="true"></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Command Area -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Command Strip -->
+      <header class="bg-dark-surface-raised border-b border-dark-outline px-xl py-md flex flex-wrap items-center justify-between gap-lg">
+        <div class="flex items-center gap-md">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">
+            غرفة التحكم · مول النخيل
+          </h1>
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-dark-surface border border-dark-outline text-dark-on-surface">
+            <span class="w-2 h-2 rounded-full bg-dark-success" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">بث مباشر</span>
+          </span>
+        </div>
+
+        <!-- Top Strip Live Counters -->
+        <div class="flex flex-wrap items-center gap-md">
+          <div class="px-md py-sm rounded-lg bg-dark-surface border border-dark-outline flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[18px] text-dark-success">shield_person</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted">حراس في الخدمة</span>
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-dark-on-surface" dir="ltr">34/36</span>
+          </div>
+
+          <div class="px-md py-sm rounded-lg bg-error/25 border border-error/60 flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[18px] text-error-100">warning</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">حوادث مفتوحة</span>
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-error-100" dir="ltr">2</span>
+          </div>
+
+          <div class="px-md py-sm rounded-lg bg-dark-surface border border-dark-outline flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[18px] text-secondary">badge</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted">تصاريح نشطة الآن</span>
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-secondary" dir="ltr">7</span>
+          </div>
+
+          <div class="px-md py-sm rounded-lg bg-dark-surface border border-dark-outline flex items-center gap-xs text-dark-on-surface-muted">
+            <span class="material-symbols-outlined text-[18px]">schedule</span>
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-dark-on-surface" dir="ltr">21:16</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Command Grid: Right Column (Alerts Feed) + Center/Left (Floor Plan + Urgent SOS Foreground Card) -->
+      <main class="flex-1 p-xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+        <!-- Right Column: Live Alerts Feed -->
+        <section aria-label="سجل التنبيهات المباشرة" class="lg:col-span-4 bg-dark-surface-raised border border-dark-outline rounded-xl p-lg space-y-md">
+          <div class="flex items-center justify-between pb-sm border-b border-dark-outline">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[20px] text-secondary">notifications_active</span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">
+                التنبيهات المباشرة
+              </h2>
+            </div>
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums px-sm py-xs rounded-full bg-dark-surface text-secondary">
+              4
+            </span>
+          </div>
+
+          <div class="space-y-md">
+
+            <!-- Alert 1: Active SOS -->
+            <article class="p-md rounded-lg bg-error/15 border border-error/60 space-y-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="label-md" class="px-sm py-xs rounded-full bg-error text-surface-raised font-label text-label-md">
+                  SOS عاجل
+                </span>
+                <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-dark-on-surface-muted" dir="ltr">
+                  21:14
+                </span>
+              </div>
+              <div data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">
+                نداء طوارئ من محل B-14 · زارا
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted">
+                قيد المعالجة · ياسمين طارق
+              </p>
+            </article>
+
+            <!-- Alert 2: Uncovered Point -->
+            <article class="p-md rounded-lg bg-dark-surface border border-dark-warning/60 space-y-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="label-md" class="px-sm py-xs rounded-full bg-dark-warning/25 text-secondary font-label text-label-md">
+                  تغطية أمنية
+                </span>
+                <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-dark-on-surface-muted" dir="ltr">
+                  21:01
+                </span>
+              </div>
+              <div data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">
+                نقطة بدون تغطية: بوابة 3 منذ 15 د
+              </div>
+              <div class="flex items-center justify-between pt-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted">الدور الأرضي · شرق</span>
+                <button type="button" class="text-secondary font-label text-label-md hover:underline" data-design-text-token="label-md">
+                  توجيه بديل
+                </button>
+              </div>
+            </article>
+
+            <!-- Alert 3: Late SLA -->
+            <article class="p-md rounded-lg bg-dark-surface border border-dark-error/50 space-y-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="label-md" class="px-sm py-xs rounded-full bg-error/20 text-dark-error font-label text-label-md">
+                  تأخر SLA
+                </span>
+                <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-dark-on-surface-muted" dir="ltr">
+                  20:52
+                </span>
+              </div>
+              <div data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">
+                SLA متأخر: تسريب مياه B-14
+              </div>
+              <div class="flex items-center justify-between pt-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted">سباكة · تذكرة #TK-1042</span>
+                <button type="button" class="text-secondary font-label text-label-md hover:underline" data-design-text-token="label-md">
+                  متابعة الفني
+                </button>
+              </div>
+            </article>
+
+            <!-- Alert 4: Denied Entry -->
+            <article class="p-md rounded-lg bg-dark-surface border border-dark-outline space-y-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="label-md" class="px-sm py-xs rounded-full bg-error/20 text-dark-error font-label text-label-md">
+                  بوابة التحميل
+                </span>
+                <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-dark-on-surface-muted" dir="ltr">
+                  20:30
+                </span>
+              </div>
+              <div data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">
+                محاولة دخول مرفوضة: رصيف 1
+              </div>
+              <div class="flex items-center justify-between pt-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted">تصريح #PR-2184 · موقوف مالياً</span>
+                <button type="button" class="text-secondary font-label text-label-md hover:underline" data-design-text-token="label-md">
+                  عرض السجل
+                </button>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- Center / Left: Ground Floor Plan + Foreground Urgent SOS Card -->
+        <section aria-label="المخطط التفاعلي ونداء الطوارئ" class="lg:col-span-8 space-y-lg">
+
+          <!-- Floor Plan Card -->
+          <div class="bg-dark-surface-raised border border-dark-outline rounded-xl p-lg space-y-md relative">
+            <div class="flex flex-wrap items-center justify-between gap-md">
+              <div class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[20px] text-secondary">map</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">
+                  المخطط الحي · الدور الأرضي
+                </h2>
+              </div>
+
+              <!-- Map Legend -->
+              <div class="flex flex-wrap items-center gap-md">
+                <span class="inline-flex items-center gap-xs font-body text-body-sm text-dark-on-surface-muted" data-design-text-token="body-sm">
+                  <span class="w-2.5 h-2.5 rounded-full bg-error" aria-hidden="true"></span>
+                  نداء SOS نشط
+                </span>
+                <span class="inline-flex items-center gap-xs font-body text-body-sm text-dark-on-surface-muted" data-design-text-token="body-sm">
+                  <span class="w-2.5 h-2.5 rounded-full bg-dark-success" aria-hidden="true"></span>
+                  حارس مناوب
+                </span>
+                <span class="inline-flex items-center gap-xs font-body text-body-sm text-dark-on-surface-muted" data-design-text-token="body-sm">
+                  <span class="w-2.5 h-2.5 rounded-full bg-secondary" aria-hidden="true"></span>
+                  نقطة تحتاج تغطية
+                </span>
+              </div>
+            </div>
+
+            <!-- Stylized Teal / Sand Ground Floor Plan SVG -->
+            <div class="rounded-xl bg-dark-surface border border-dark-outline p-md overflow-hidden">
+              <svg viewBox="0 0 820 390" class="w-full h-auto" role="img" aria-label="مخطط الدور الأرضي لمول النخيل مع موقع نداء الطوارئ في محل B-14">
+                <!-- Outer Mall Footprint in Teal & Sand -->
+                <rect x="20" y="24" width="780" height="342" rx="18" fill="#0F3B3C" stroke="#C9A24B" stroke-width="2" stroke-opacity="0.55"></rect>
+
+                <!-- Central Atrium & Main Sand Corridor -->
+                <rect x="190" y="138" width="440" height="114" rx="12" fill="#F3EBDA" fill-opacity="0.14" stroke="#E8DFCB" stroke-width="1.5" stroke-opacity="0.45"></rect>
+                <circle cx="410" cy="195" r="42" fill="#1F5C5D" stroke="#C9A24B" stroke-width="1.5" stroke-opacity="0.7"></circle>
+                <text x="410" y="200" text-anchor="middle" fill="#F3EBDA" font-size="13" font-family="IBM Plex Sans Arabic, sans-serif">البهو الرئيسي</text>
+
+                <!-- Zone A: East Wing & Gate 3 (Uncovered) -->
+                <rect x="44" y="44" width="210" height="84" rx="8" fill="#12292A" stroke="#588D81" stroke-width="1.5"></rect>
+                <text x="149" y="82" text-anchor="middle" fill="#EDE6D6" font-size="14" font-family="IBM Plex Sans Arabic, sans-serif">منطقة أ · الأزياء الشرقية</text>
+                <text x="149" y="104" text-anchor="middle" fill="#9DB0AE" font-size="12" font-family="IBM Plex Sans Arabic, sans-serif">بوابة 1 · بوابة 3</text>
+
+                <!-- Zone B: West Wing (Zara B-14 SOS) -->
+                <rect x="566" y="44" width="210" height="84" rx="8" fill="#12292A" stroke="#C06C5E" stroke-width="2"></rect>
+                <text x="671" y="78" text-anchor="middle" fill="#EDE6D6" font-size="14" font-family="IBM Plex Sans Arabic, sans-serif">محل B-14 · زارا</text>
+                <text x="671" y="100" text-anchor="middle" fill="#F6DDD7" font-size="12" font-family="IBM Plex Sans Arabic, sans-serif">نداء طوارئ SOS · 21:14</text>
+
+                <!-- Zone C: Food Court & Cafes -->
+                <rect x="44" y="262" width="280" height="84" rx="8" fill="#12292A" stroke="#588D81" stroke-width="1.5"></rect>
+                <text x="184" y="300" text-anchor="middle" fill="#EDE6D6" font-size="14" font-family="IBM Plex Sans Arabic, sans-serif">منطقة المطاعم والكافيهات (G-03)</text>
+                <text x="184" y="322" text-anchor="middle" fill="#9DB0AE" font-size="12" font-family="IBM Plex Sans Arabic, sans-serif">تغطية طبيعية · 4 حراس</text>
+
+                <!-- Zone D: Loading Dock 1 -->
+                <rect x="496" y="262" width="280" height="84" rx="8" fill="#12292A" stroke="#C9A24B" stroke-width="1.5" stroke-opacity="0.7"></rect>
+                <text x="636" y="300" text-anchor="middle" fill="#EDE6D6" font-size="14" font-family="IBM Plex Sans Arabic, sans-serif">بوابة التحميل · رصيف 1</text>
+                <text x="636" y="322" text-anchor="middle" fill="#F3EBDA" font-size="12" font-family="IBM Plex Sans Arabic, sans-serif">محاولة دخول مرفوضة #PR-2184</text>
+
+                <!-- Gate 3 Warning Marker (No Coverage) -->
+                <circle cx="236" cy="112" r="7" fill="#C9A24B"></circle>
+                <text x="222" y="116" text-anchor="start" fill="#F3EBDA" font-size="11" font-family="IBM Plex Sans Arabic, sans-serif">بوابة 3 (بدون تغطية)</text>
+
+                <!-- Guard Patrol Markers -->
+                <circle cx="315" cy="175" r="7" fill="#588D81" stroke="#FBF8F1" stroke-width="2"></circle>
+                <circle cx="520" cy="165" r="7" fill="#588D81" stroke="#FBF8F1" stroke-width="2"></circle>
+                <text x="520" y="150" text-anchor="middle" fill="#EDE6D6" font-size="11" font-family="IBM Plex Sans Arabic, sans-serif">حارس أحمد (45 م)</text>
+                <circle cx="240" cy="285" r="7" fill="#588D81" stroke="#FBF8F1" stroke-width="2"></circle>
+
+                <!-- Pulsing Red Marker for Active SOS at B-14 -->
+                <circle cx="742" cy="86" r="14" fill="#A93522" class="sos-ring"></circle>
+                <circle cx="742" cy="86" r="10" fill="#A93522" stroke="#FFFFFF" stroke-width="2.5"></circle>
+                <text x="742" y="90" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="IBM Plex Sans, sans-serif">!</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Foreground Urgent Alert Card -->
+          <article aria-label="نداء طوارئ SOS نشط" class="bg-dark-surface-raised border-2 border-error rounded-xl p-xl shadow-lg space-y-lg">
+            <div class="flex flex-wrap items-start justify-between gap-md pb-md border-b border-dark-outline">
+              <div class="space-y-xs">
+                <div class="flex items-center gap-sm">
+                  <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-error text-surface-raised font-label text-label-md" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-[16px]">emergency</span>
+                    نداء طوارئ SOS
+                  </span>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-dark-on-surface-muted" dir="ltr">
+                    21:14
+                  </span>
+                </div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">
+                  محل B-14 · زارا
+                </h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted">
+                  الدور الأرضي · الرواق الغربي · أقرب حارس: أحمد سالم (45 م)
+                </p>
+              </div>
+
+              <!-- Caller Info -->
+              <div class="px-lg py-md rounded-lg bg-dark-surface border border-dark-outline space-y-xs">
+                <div data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted">المتصل</div>
+                <div data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">ياسمين طارق (مديرة المتجر)</div>
+                <div data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-secondary" dir="ltr">
+                  01094827110
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-md">
+              <button type="button" id="btn-call-caller" class="h-[48px] px-lg rounded-lg bg-primary hover:bg-primary-500 text-on-primary font-label text-label-md inline-flex items-center gap-sm transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]">call</span>
+                <span data-design-text-token="label-md">اتصال</span>
+              </button>
+
+              <button type="button" id="btn-dispatch-guard" class="h-[48px] px-lg rounded-lg bg-secondary text-primary-700 hover:bg-sand font-label text-label-md inline-flex items-center gap-sm transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]">directions_run</span>
+                <span data-design-text-token="label-md">إرسال أقرب حارس</span>
+              </button>
+
+              <button type="button" id="btn-open-chat" class="h-[48px] px-lg rounded-lg bg-dark-surface border border-dark-outline text-dark-on-surface hover:bg-primary/40 font-label text-label-md inline-flex items-center gap-sm transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]">chat</span>
+                <span data-design-text-token="label-md">فتح محادثة</span>
+              </button>
+
+              <button type="button" id="btn-close-incident" class="h-[48px] px-lg rounded-lg bg-error/20 border border-error text-surface-raised hover:bg-error font-label text-label-md inline-flex items-center gap-sm mr-auto transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]">task_alt</span>
+                <span data-design-text-token="label-md">إغلاق الحادث</span>
+              </button>
+            </div>
+
+            <!-- Action Feedback Banner -->
+            <div id="sos-feedback" hidden class="px-md py-sm rounded-lg bg-dark-success/20 border border-dark-success text-dark-on-surface font-label text-label-md" data-design-text-token="label-md"></div>
+
+            <!-- Required Notes Sheet for Closing Incident -->
+            <form id="close-incident-form" hidden class="p-lg rounded-lg bg-dark-surface border border-dark-outline space-y-md">
+              <div class="flex items-center justify-between">
+                <label for="close-notes" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">
+                  ملاحظات إغلاق الحادث <span class="text-dark-error">*</span>
+                </label>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted">حقل إلزامي لتوثيق الإجراء</span>
+              </div>
+              <textarea id="close-notes" rows="2" required placeholder="اكتب ملخص ما تم من تدخل أمني وسبب إغلاق نداء الطوارئ..." class="w-full rounded-lg bg-dark-surface-raised border border-dark-outline text-dark-on-surface px-md py-sm font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"></textarea>
+              <div class="flex items-center justify-end gap-sm">
+                <button type="button" id="cancel-close-btn" class="h-[40px] px-lg rounded-lg bg-dark-surface-raised border border-dark-outline text-dark-on-surface font-label text-label-md">
+                  إلغاء
+                </button>
+                <button type="submit" class="h-[40px] px-lg rounded-lg bg-dark-success text-surface-raised font-label text-label-md hover:bg-success transition-colors duration-state-change">
+                  تأكيد إغلاق الحادث
+                </button>
+              </div>
+            </form>
+          </article>
+
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const feedback = document.getElementById('sos-feedback');
+      const dispatchBtn = document.getElementById('btn-dispatch-guard');
+      const callBtn = document.getElementById('btn-call-caller');
+      const chatBtn = document.getElementById('btn-open-chat');
+      const closeBtn = document.getElementById('btn-close-incident');
+      const closeForm = document.getElementById('close-incident-form');
+      const cancelCloseBtn = document.getElementById('cancel-close-btn');
+      const closeNotes = document.getElementById('close-notes');
+
+      function showFeedback(msg) {
+        if (!feedback) return;
+        feedback.textContent = msg;
+        feedback.hidden = false;
+      }
+
+      if (dispatchBtn) {
+        dispatchBtn.addEventListener('click', function () {
+          showFeedback('تم توجيه الحارس أحمد سالم (على بُعد 45 م) إلى محل B-14 · زارا');
+        });
+      }
+      if (callBtn) {
+        callBtn.addEventListener('click', function () {
+          showFeedback('جارٍ الاتصال بـ ياسمين طارق على 01094827110...');
+        });
+      }
+      if (chatBtn) {
+        chatBtn.addEventListener('click', function () {
+          showFeedback('تم فتح قناة المحادثة الفورية مع محل B-14 · زارا');
+        });
+      }
+      if (closeBtn && closeForm) {
+        closeBtn.addEventListener('click', function () {
+          closeForm.hidden = !closeForm.hidden;
+          if (!closeForm.hidden && closeNotes) closeNotes.focus();
+        });
+      }
+      if (cancelCloseBtn && closeForm) {
+        cancelCloseBtn.addEventListener('click', function () {
+          closeForm.hidden = true;
+        });
+      }
+      if (closeForm) {
+        closeForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (closeNotes && !closeNotes.value.trim()) {
+            closeNotes.focus();
+            return;
+          }
+          closeForm.hidden = true;
+          showFeedback('تم إغلاق نداء الطوارئ وتوثيق الملاحظات في سجل الحوادث');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

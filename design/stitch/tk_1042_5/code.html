@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التحقق من الإصلاح #TK-1042 | رِواق</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F3B3C',
+        'primary-700': '#0A2B2C',
+        'primary-500': '#1F5C5D',
+        'primary-100': '#DCEAE8',
+        'secondary': '#C9A24B',
+        'secondary-700': '#8A6514',
+        'secondary-100': '#F5EBD2',
+        'surface': '#FBF8F1',
+        'surface-raised': '#FFFFFF',
+        'sand': '#F3EBDA',
+        'sand-300': '#E8DFCB',
+        'on-surface': '#14302F',
+        'on-surface-muted': '#5B6B69',
+        'outline': '#E2D9C6',
+        'on-primary': '#F3EBDA',
+        'success': '#246A5A',
+        'success-100': '#DCEDE7',
+        'warning': '#7A570F',
+        'warning-100': '#F5EBD2',
+        'error': '#A93522',
+        'error-100': '#F6DDD7',
+        'info': '#2F6690',
+        'info-100': '#DCE8F2',
+        'dark-surface': '#0B1F20',
+        'dark-surface-raised': '#12292A',
+        'dark-on-surface': '#EDE6D6',
+        'dark-on-surface-muted': '#9DB0AE',
+        'dark-outline': '#22403F',
+        'dark-success': '#588D81',
+        'dark-warning': '#9A8049',
+        'dark-error': '#C06C5E',
+        'dark-info': '#5D88A8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'numeric': ['"IBM Plex Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-display': ['40px', { lineHeight: '1.25', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '1.3', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '1.4', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.6', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '1.4', fontWeight: '600' }],
+        'numeric-kpi': ['32px', { lineHeight: '1.1', fontWeight: '600' }],
+        'numeric-md': ['15px', { lineHeight: '1.4', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="w-full max-w-[390px] mx-auto min-h-[884px] bg-surface flex flex-col relative pb-[100px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline px-lg py-md flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm min-w-0">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="رجوع إلى جولة التفتيش" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-md bg-surface-raised text-on-surface border border-outline shrink-0 hover:bg-sand transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+        </button>
+        <div class="flex flex-col min-w-0">
+          <h1 data-design-text-token="label-md" class="font-label text-label-md text-on-surface">التحقق من الإصلاح <span class="font-numeric tabular-nums text-primary">#TK-1042</span></h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">تسريب مياه في السقف · محل B-14</span>
+        </div>
+      </div>
+
+      <span data-design-text-token="body-sm" class="px-sm py-xs rounded-full bg-sand text-on-surface font-body text-body-sm shrink-0">سباكة</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-lg pt-lg flex flex-col gap-lg">
+
+      <!-- Before vs After Photos Side by Side -->
+      <section class="bg-surface-raised border border-outline rounded-lg p-lg shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col gap-md">
+        <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface">مقارنة الصور (قبل / بعد)</h2>
+
+        <div class="grid grid-cols-2 gap-md">
+          <div class="flex flex-col gap-xs">
+            <img src="images/image_1.png" alt="صورة قبل الإصلاح #TK-1042" class="w-full h-40 object-cover rounded-md border border-outline">
+            <span data-design-text-token="body-sm" class="px-sm py-xs rounded-sm bg-sand text-on-surface font-body text-body-sm text-center">قبل الإصلاح</span>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <img src="images/image_2.png" alt="صورة بعد الإصلاح #TK-1042" class="w-full h-40 object-cover rounded-md border border-outline">
+            <span data-design-text-token="body-sm" class="px-sm py-xs rounded-sm bg-success-100 text-success font-body text-body-sm text-center">بعد الإصلاح</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Technician Name & Time Taken -->
+      <section class="bg-surface-raised border border-outline rounded-lg p-lg shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <div class="w-10 h-10 rounded-full bg-primary-100 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]">engineering</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">أحمد السعيد</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">فني سباكة وتكييف</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-end">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">الوقت المستغرق</span>
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md text-primary tabular-nums">45 دقيقة</span>
+          </div>
+        </div>
+
+        <div class="p-md rounded-md bg-surface border border-outline">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">
+            ملاحظة الفني: تم استبدال الوصلة النحاسية التالفة واختبار الضغط لمدة 15 دقيقة دون أي تسريب.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Action Bar: Approve & Close (Teal) vs Reject: Not Fixed -->
+    <footer class="fixed bottom-0 inset-x-0 mx-auto w-full max-w-[390px] bg-surface-raised border-t border-outline px-lg py-md z-20">
+      <div class="grid grid-cols-2 gap-sm">
+        <button id="btn-reject-open" type="button" class="h-[48px] px-md rounded-md bg-surface-raised text-error border border-error flex items-center justify-center gap-xs hover:bg-error-100 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">رفض: لم يُصلح</span>
+        </button>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="h-[48px] px-md rounded-md bg-primary text-on-primary flex items-center justify-center gap-xs hover:bg-primary-500 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]">verified</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">اعتماد وإغلاق</span>
+        </button>
+      </div>
+    </footer>
+
+    <!-- Reject Sheet (Hidden on load, opens on "رفض: لم يُصلح") -->
+    <div id="reject-sheet" class="fixed inset-0 z-40 flex items-end justify-center bg-on-surface/40" hidden>
+      <div class="w-full max-w-[390px] bg-surface-raised rounded-t-xl border-t border-outline p-xl shadow-[0_16px_40px_rgba(15,59,60,0.18)] flex flex-col gap-lg">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">رفض الإصلاح</h2>
+          <button id="btn-reject-close" type="button" aria-label="إغلاق النافذة" class="w-9 h-9 rounded-md border border-outline flex items-center justify-center text-on-surface">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">سبب الرفض <span class="text-error">*</span></span>
+          <textarea rows="3" placeholder="اذكر سبب عدم اعتماد الإصلاح..." class="w-full p-md rounded-md bg-surface text-on-surface placeholder:text-on-surface-muted border border-outline font-body text-body-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+        </label>
+
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">صورة توضيحية <span class="text-error">*</span></span>
+          <button type="button" class="h-24 rounded-md bg-sand border border-dashed border-outline text-primary flex flex-col items-center justify-center gap-xs hover:bg-sand-300">
+            <span class="material-symbols-outlined text-[24px]">add_a_photo</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">التقاط صورة الملاحظة</span>
+          </button>
+        </div>
+
+        <button type="button" class="w-full h-[48px] rounded-md bg-error text-surface-raised flex items-center justify-center gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md">تأكيد الرفض وإعادة الإسناد</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const sheet = document.getElementById('reject-sheet');
+      const openBtn = document.getElementById('btn-reject-open');
+      const closeBtn = document.getElementById('btn-reject-close');
+
+      openBtn.addEventListener('click', () => {
+        sheet.hidden = false;
+      });
+      closeBtn.addEventListener('click', () => {
+        sheet.hidden = true;
+      });
+    })();
+  </script>
+
+
+</body></html>

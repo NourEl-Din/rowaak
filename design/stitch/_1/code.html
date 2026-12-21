@@ -1,0 +1,283 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول — رِواق</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F3B3C',
+        'primary-700': '#0A2B2C',
+        'primary-500': '#1F5C5D',
+        'primary-100': '#DCEAE8',
+        'secondary': '#C9A24B',
+        'secondary-700': '#8A6514',
+        'secondary-100': '#F5EBD2',
+        'surface': '#FBF8F1',
+        'surface-raised': '#FFFFFF',
+        'sand': '#F3EBDA',
+        'sand-300': '#E8DFCB',
+        'on-surface': '#14302F',
+        'on-surface-muted': '#5B6B69',
+        'outline': '#E2D9C6',
+        'on-primary': '#F3EBDA',
+        'success': '#246A5A',
+        'success-100': '#DCEDE7',
+        'warning': '#7A570F',
+        'warning-100': '#F5EBD2',
+        'error': '#A93522',
+        'error-100': '#F6DDD7',
+        'info': '#2F6690',
+        'info-100': '#DCE8F2',
+        'dark-surface': '#0B1F20',
+        'dark-surface-raised': '#12292A',
+        'dark-on-surface': '#EDE6D6',
+        'dark-on-surface-muted': '#9DB0AE',
+        'dark-outline': '#22403F',
+        'dark-success': '#588D81',
+        'dark-warning': '#9A8049',
+        'dark-error': '#C06C5E',
+        'dark-info': '#5D88A8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'numeric': ['"IBM Plex Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-display': ['40px', { lineHeight: '1.25', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '1.3', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '1.4', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.6', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '1.4', fontWeight: '600' }],
+        'numeric-kpi': ['32px', { lineHeight: '1.1', fontWeight: '600' }],
+        'numeric-md': ['15px', { lineHeight: '1.4', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <main class="w-full min-h-[1024px] grid grid-cols-1 lg:grid-cols-2" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Right Half (Column 1 in RTL): Login Form on Warm Off-White -->
+    <section class="min-w-0 min-h-[1024px] bg-surface flex flex-col justify-between px-xl py-xl sm:px-3xl sm:py-2xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+      <!-- Top Bar: Language Switch -->
+      <header class="flex items-center justify-between w-full max-w-md mx-auto">
+        <div class="flex items-center gap-sm lg:hidden">
+          <svg class="w-7 h-7 text-primary" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M6 28V15C6 9.5 11 4.5 16 2C21 4.5 26 9.5 26 15V28" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M11 28V17C11 13.5 13.5 10.5 16 9C18.5 10.5 21 13.5 21 17V28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">رِواق</span>
+        </div>
+        <div class="mr-auto">
+          <button type="button" id="lang-switch" class="inline-flex items-center gap-xs px-md py-sm rounded-full bg-sand text-on-surface border border-outline font-numeric text-numeric-md transition-colors duration-state-change ease-state-change hover:bg-sand-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">language</span>
+            <span data-design-text-token="numeric-md">English</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Center Form Container -->
+      <div class="w-full max-w-md mx-auto my-auto py-2xl flex flex-col gap-2xl">
+        <div class="flex flex-col gap-sm">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+            تسجيل الدخول
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+            أدخل بيانات حسابك للوصول إلى لوحة تشغيل مول النخيل
+          </p>
+        </div>
+
+        <form id="login-form" class="flex flex-col gap-xl" novalidate>
+          <!-- Email Field -->
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-sm w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">البريد الإلكتروني</span>
+            <input type="email" name="email" dir="ltr" autocomplete="email" placeholder="tariq.mansour@nakheel-mall.sa" class="w-full h-[44px] px-md rounded-md bg-surface-raised text-on-surface placeholder:text-on-surface-muted border border-outline font-numeric text-numeric-md text-right transition-colors duration-state-change ease-state-change focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" required>
+          </label>
+
+          <!-- Password Field -->
+          <!-- COMPONENT: input-field-icon -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-sm w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">كلمة المرور</span>
+            <div class="relative flex items-center w-full">
+              <input id="password-input" type="password" name="password" autocomplete="current-password" placeholder="••••••••" class="w-full h-[44px] pl-3xl pr-md rounded-md bg-surface-raised text-on-surface placeholder:text-on-surface-muted border border-outline font-numeric text-numeric-md transition-colors duration-state-change ease-state-change focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" required>
+              <button type="button" id="toggle-password" aria-label="إظهار كلمة المرور" class="absolute left-sm inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span id="toggle-password-icon" class="material-symbols-outlined text-[20px]">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <!-- Remember Me & Forgot Password Row -->
+          <div class="flex items-center justify-between gap-md">
+            <!-- COMPONENT: checkbox-standard -->
+            <label data-component-id="checkbox-standard" data-component-type="checkbox" data-component-variant="standard" class="inline-flex items-center gap-sm cursor-pointer select-none">
+              <input type="checkbox" name="remember" value="accepted" class="w-4 h-4 rounded-sm border-outline text-primary bg-surface-raised focus:ring-2 focus:ring-primary focus:ring-offset-0 transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">تذكرني</span>
+            </label>
+
+            <a href="#forgot-password" class="font-label text-label-md text-primary hover:text-primary-500 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+              <span data-design-text-token="label-md">نسيت كلمة المرور؟</span>
+            </a>
+          </div>
+
+          <!-- Primary Submit Button -->
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-sm h-[44px] px-lg rounded-md bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-primary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span data-design-text-token="label-md">دخول</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Subtle Footer -->
+      <footer class="w-full max-w-md mx-auto flex items-center justify-between text-on-surface-muted">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">منصة إدارة المراكز التجارية</span>
+        <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums">v2.4</span>
+      </footer>
+    </section>
+
+    <!-- Left Half (Column 2 in RTL): Deep Teal Visual Colonnade Panel -->
+    <aside class="hidden lg:flex min-w-0 min-h-[1024px] bg-gradient-to-b from-primary to-primary-700 text-on-primary flex-col justify-between p-3xl relative overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+      <!-- Top Brand Mark -->
+      <div class="relative z-10 flex items-center gap-md">
+        <div class="w-11 h-11 rounded-md border border-secondary/40 bg-primary-700/60 flex items-center justify-center">
+          <svg class="w-6 h-6 text-secondary" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M6 28V15C6 9.5 11 4.5 16 2C21 4.5 26 9.5 26 15V28" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M11 28V17C11 13.5 13.5 10.5 16 9C18.5 10.5 21 13.5 21 17V28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-primary">رِواق</span>
+      </div>
+
+      <!-- Center Large Line Illustration: Repeating Pointed Arches (Mall Colonnade) in Brass -->
+      <div class="relative z-10 flex-1 flex items-center justify-center py-xl">
+        <svg class="w-full max-w-lg text-secondary" viewBox="0 0 560 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="رسم هندسي لأقواس الرواق المعمارية">
+          <!-- Horizon / Colonnade Floor Baseline -->
+          <line x1="20" y1="356" x2="540" y2="356" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.6"></line>
+          <line x1="56" y1="370" x2="504" y2="370" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.35"></line>
+
+          <!-- Outer Repeating Colonnade Arches (Perspective Sequence) -->
+          <!-- Arch 1 (Foreground Right) -->
+          <path d="M44 356V168C44 106 94 58 148 34C202 58 252 106 252 168V356" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.9"></path>
+          <path d="M64 356V174C64 122 106 80 148 58C190 80 232 122 232 174V356" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"></path>
+
+          <!-- Arch 2 (Center) -->
+          <path d="M176 356V168C176 106 226 58 280 34C334 58 384 106 384 168V356" stroke="currentColor" stroke-width="1.75"></path>
+          <path d="M196 356V174C196 122 238 80 280 58C322 80 364 122 364 174V356" stroke="currentColor" stroke-width="1" stroke-opacity="0.5"></path>
+
+          <!-- Arch 3 (Foreground Left) -->
+          <path d="M308 356V168C308 106 358 58 412 34C466 58 516 106 516 168V356" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.9"></path>
+          <path d="M328 356V174C328 122 370 80 412 58C454 80 496 122 496 174V356" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"></path>
+
+          <!-- Inner Recessed Arcade Depth Arches -->
+          <path d="M222 356V208C222 168 250 134 280 116C310 134 338 168 338 208V356" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.55"></path>
+          <path d="M244 356V232C244 202 261 178 280 164C299 178 316 202 316 232V356" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.35"></path>
+
+          <!-- Subtle Geometric Crown Finials & Column Capitals -->
+          <circle cx="148" cy="24" r="3" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"></circle>
+          <circle cx="280" cy="24" r="3.5" fill="currentColor" fill-opacity="0.85"></circle>
+          <circle cx="412" cy="24" r="3" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"></circle>
+
+          <!-- Column Capital Horizontal Ticks -->
+          <line x1="38" y1="168" x2="70" y2="168" stroke="currentColor" stroke-width="1" stroke-opacity="0.6"></line>
+          <line x1="170" y1="168" x2="202" y2="168" stroke="currentColor" stroke-width="1" stroke-opacity="0.6"></line>
+          <line x1="358" y1="168" x2="390" y2="168" stroke="currentColor" stroke-width="1" stroke-opacity="0.6"></line>
+          <line x1="490" y1="168" x2="522" y2="168" stroke="currentColor" stroke-width="1" stroke-opacity="0.6"></line>
+        </svg>
+      </div>
+
+      <!-- Bottom Wordmark & Tagline -->
+      <div class="relative z-10 flex flex-col gap-md">
+        <div class="w-12 h-1 bg-secondary rounded-full"></div>
+        <h2 data-design-text-token="headline-display" class="font-headline text-headline-display text-on-primary">
+          رِواق
+        </h2>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-primary/90">
+          كل تشغيل المول في مكان واحد
+        </p>
+      </div>
+
+    </aside>
+
+  </main>
+
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('toggle-password');
+      const passwordInput = document.getElementById('password-input');
+      const toggleIcon = document.getElementById('toggle-password-icon');
+
+      if (toggleBtn && passwordInput && toggleIcon) {
+        toggleBtn.addEventListener('click', function () {
+          const isPassword = passwordInput.type === 'password';
+          passwordInput.type = isPassword ? 'text' : 'password';
+          toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+          toggleBtn.setAttribute('aria-label', isPassword ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور');
+        });
+      }
+
+      const form = document.getElementById('login-form');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

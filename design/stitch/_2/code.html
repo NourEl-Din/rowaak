@@ -1,0 +1,706 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم — رِواق | مول النخيل</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F3B3C',
+        'primary-700': '#0A2B2C',
+        'primary-500': '#1F5C5D',
+        'primary-100': '#DCEAE8',
+        'secondary': '#C9A24B',
+        'secondary-700': '#8A6514',
+        'secondary-100': '#F5EBD2',
+        'surface': '#FBF8F1',
+        'surface-raised': '#FFFFFF',
+        'sand': '#F3EBDA',
+        'sand-300': '#E8DFCB',
+        'on-surface': '#14302F',
+        'on-surface-muted': '#5B6B69',
+        'outline': '#E2D9C6',
+        'on-primary': '#F3EBDA',
+        'success': '#246A5A',
+        'success-100': '#DCEDE7',
+        'warning': '#7A570F',
+        'warning-100': '#F5EBD2',
+        'error': '#A93522',
+        'error-100': '#F6DDD7',
+        'info': '#2F6690',
+        'info-100': '#DCE8F2',
+        'dark-surface': '#0B1F20',
+        'dark-surface-raised': '#12292A',
+        'dark-on-surface': '#EDE6D6',
+        'dark-on-surface-muted': '#9DB0AE',
+        'dark-outline': '#22403F',
+        'dark-success': '#588D81',
+        'dark-warning': '#9A8049',
+        'dark-error': '#C06C5E',
+        'dark-info': '#5D88A8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'numeric': ['"IBM Plex Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-display': ['40px', { lineHeight: '1.25', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '1.3', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '1.4', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.6', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '1.4', fontWeight: '600' }],
+        'numeric-kpi': ['32px', { lineHeight: '1.1', fontWeight: '600' }],
+        'numeric-md': ['15px', { lineHeight: '1.4', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="w-full min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Right Sidebar (RTL Navigation Shell) -->
+    <aside class="hidden lg:flex w-[264px] shrink-0 min-h-[1024px] bg-primary text-on-primary flex-col justify-between border-l border-primary-700" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-xl p-xl">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-md pb-md border-b border-primary-500/40">
+          <div class="w-10 h-10 rounded-md bg-primary-700 border border-secondary/40 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-secondary" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M6 28V15C6 9.5 11 4.5 16 2C21 4.5 26 9.5 26 15V28" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M11 28V17C11 13.5 13.5 10.5 16 9C18.5 10.5 21 13.5 21 17V28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary leading-tight">رِواق</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/70">إدارة العمليات</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="القائمة الرئيسية" class="flex flex-col gap-xs">
+          <a href="#dashboard" aria-current="page" class="relative flex items-center gap-md px-md py-md rounded-md bg-primary-700 text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="absolute right-0 top-2 bottom-2 w-1 rounded-full bg-secondary"></span>
+            <span class="material-symbols-outlined text-[20px] text-secondary" style="font-variation-settings: &#39;wght&#39; 300;">dashboard</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">لوحة التحكم</span>
+          </a>
+
+          <a href="#tickets" class="flex items-center justify-between px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;">build</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">البلاغات والصيانة</span>
+            </div>
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums px-sm rounded-full bg-primary-700 text-secondary">27</span>
+          </a>
+
+          <a href="#tenants" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;">storefront</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">المستأجرون</span>
+          </a>
+
+          <a href="#permits" class="flex items-center justify-between px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;">assignment</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">الطلبات والتصاريح</span>
+            </div>
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums px-sm rounded-full bg-primary-700 text-on-primary/90">9</span>
+          </a>
+
+          <a href="#staff" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;">badge</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">الموظفون والحضور</span>
+          </a>
+
+          <a href="#security" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;">shield</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">الأمن والمخالفات</span>
+          </a>
+
+          <a href="#reports" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;">bar_chart</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">التقارير</span>
+          </a>
+
+          <a href="#settings" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;">settings</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">الإعدادات</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Shift Status Footer -->
+      <div class="p-xl border-t border-primary-500/40">
+        <div class="p-md rounded-md bg-primary-700/70 flex items-center justify-between">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary">الوردية الصباحية</span>
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-primary/70">08:00 - 16:00</span>
+          </div>
+          <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+      <!-- Top Header Bar -->
+      <header class="w-full bg-surface-raised border-b border-outline px-xl py-md">
+        <div class="w-full max-w-[1440px] mx-auto flex items-center justify-between gap-lg">
+
+          <!-- Right Side (RTL Start): Property Switcher & Search -->
+          <div class="flex items-center gap-lg flex-1 min-w-0">
+            <button type="button" class="inline-flex items-center gap-sm h-[44px] px-md rounded-md bg-sand text-on-surface border border-outline font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-sand-300 shrink-0">
+              <span class="material-symbols-outlined text-[18px] text-primary">domain</span>
+              <span data-design-text-token="label-md">مول النخيل ▾</span>
+            </button>
+
+            <div class="relative flex items-center w-full max-w-md">
+              <span class="material-symbols-outlined text-[20px] text-on-surface-muted absolute right-md pointer-events-none">search</span>
+              <input type="search" placeholder="ابحث عن بلاغ، وحدة مثل B-14، أو مستأجر..." class="w-full h-[44px] pr-3xl pl-md rounded-md bg-surface text-on-surface placeholder:text-on-surface-muted border border-outline font-body text-body-md transition-colors duration-state-change ease-state-change focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+          </div>
+
+          <!-- Left Side (RTL End): Notifications & User Menu -->
+          <div class="flex items-center gap-lg shrink-0">
+            <button type="button" aria-label="الإشعارات" class="relative inline-flex items-center justify-center w-[44px] h-[44px] rounded-md bg-surface text-on-surface border border-outline hover:bg-sand transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[22px]">notifications</span>
+              <span data-design-text-token="body-sm" class="absolute -top-1 -left-1 min-w-[20px] h-[20px] px-xs rounded-full bg-error text-surface-raised font-numeric text-body-sm tabular-nums flex items-center justify-center">5</span>
+            </button>
+
+            <div class="flex items-center gap-md pr-md border-r border-outline">
+              <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0">
+                <span data-design-text-token="label-md">طم</span>
+              </div>
+              <div class="hidden sm:flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface leading-tight">طارق منصور</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">مدير التشغيل</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </header>
+
+      <!-- Main Dashboard Content -->
+      <main class="w-full max-w-[1440px] mx-auto px-xl py-xl flex flex-col gap-xl">
+
+        <!-- 1. Greeting & Critical SLA Alert Banner -->
+        <section class="flex flex-col gap-lg">
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <div class="flex items-baseline gap-md">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">صباح الخير</h1>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">طارق — نظرة عامة على تشغيل مول النخيل</span>
+            </div>
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-surface-muted">الأربعاء، 16 ديسمبر 2026</span>
+          </div>
+
+          <!-- Alert Banner -->
+          <div role="alert" class="w-full rounded-lg bg-error-100 border border-error/30 px-lg py-md flex flex-wrap items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[22px] text-error" style="font-variation-settings: &#39;FILL&#39; 1;">warning</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-error">3 بلاغات تخطت وقت الاستجابة</span>
+            </div>
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm h-[36px] px-lg rounded-md bg-error text-surface-raised font-label text-label-md transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">
+              <span data-design-text-token="label-md">عرض</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 2. Row of 4 KPI Tiles -->
+        <section aria-label="المؤشرات الرئيسية" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-xl items-stretch">
+
+          <!-- KPI 1: SLA Compliance -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-raised border border-outline rounded-lg p-[20px] shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">التزام SLA</span>
+              <span class="material-symbols-outlined text-[20px] text-secondary">verified</span>
+            </div>
+            <div class="flex items-end justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="numeric-kpi" class="font-numeric text-numeric-kpi tabular-nums text-on-surface">94%</span>
+                <div class="inline-flex items-center gap-xs text-success">
+                  <span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums">+2% عن أمس</span>
+                </div>
+              </div>
+              <!-- Brass Sparkline -->
+              <svg class="w-24 h-10 text-secondary shrink-0" viewBox="0 0 96 40" fill="none" aria-hidden="true">
+                <polyline points="4,32 18,28 32,30 48,20 64,22 80,12 92,8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                <circle cx="92" cy="8" r="3" fill="currentColor"></circle>
+              </svg>
+            </div>
+          </article>
+
+          <!-- KPI 2: Open Tickets -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-raised border border-outline rounded-lg p-[20px] shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">بلاغات مفتوحة</span>
+              <span class="material-symbols-outlined text-[20px] text-primary">confirmation_number</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="numeric-kpi" class="font-numeric text-numeric-kpi tabular-nums text-on-surface">27</span>
+              <div class="inline-flex items-center gap-xs text-on-surface-muted">
+                <span class="material-symbols-outlined text-[16px] text-success">arrow_downward</span>
+                <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums">-4 عن أمس</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- KPI 3: Attendance Today -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-raised border border-outline rounded-lg p-[20px] shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">الحضور اليوم</span>
+              <span class="material-symbols-outlined text-[20px] text-primary">groups</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="numeric-kpi" class="font-numeric text-numeric-kpi tabular-nums text-on-surface">182/196</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">92.8% نسبة الحضور الفعلي</span>
+            </div>
+          </article>
+
+          <!-- KPI 4: Pending Approvals -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-raised border border-outline rounded-lg p-[20px] shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">طلبات بانتظار الموافقة</span>
+              <span class="material-symbols-outlined text-[20px] text-warning">pending_actions</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="numeric-kpi" class="font-numeric text-numeric-kpi tabular-nums text-on-surface">9</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">4 تصاريح أعمال ليلية</span>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- 3. Middle Two Columns: Critical Tickets & Shift Attendance -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-stretch">
+
+          <!-- (a) Critical Tickets -->
+          <article class="lg:col-span-7 h-full bg-surface-raised border border-outline rounded-lg p-[20px] shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col gap-lg">
+            <header class="flex items-center justify-between">
+              <div class="flex items-center gap-sm">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">بلاغات حرجة</h2>
+                <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums px-sm rounded-full bg-sand text-on-surface-muted">5</span>
+              </div>
+              <a href="#tickets" class="font-label text-label-md text-primary hover:text-primary-500 transition-colors duration-state-change">
+                <span data-design-text-token="label-md">كل البلاغات</span>
+              </a>
+            </header>
+
+            <div class="flex flex-col divide-y divide-outline">
+
+              <!-- Ticket 1: Breached -->
+              <div class="py-md first:pt-0 last:pb-0 flex flex-wrap items-center justify-between gap-md">
+                <div class="flex items-center gap-md min-w-0">
+                  <div class="w-10 h-10 rounded-md bg-sand flex items-center justify-center text-primary shrink-0">
+                    <span class="material-symbols-outlined text-[20px]">ac_unit</span>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">عطل وحدة التكييف المركزية</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">B-14 · أزياء النخبة</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-lg shrink-0">
+                  <div class="flex items-center gap-sm">
+                    <div class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center font-body text-body-sm">أس</div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">أحمد السعيد</span>
+                  </div>
+                  <div class="flex flex-col items-end gap-xs min-w-[120px]">
+                    <span data-design-text-token="label-md" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-error-100 text-error font-label text-label-md tabular-nums">متجاوز +24د</span>
+                    <div class="w-24 h-1 rounded-full bg-sand overflow-hidden">
+                      <div class="w-full h-full bg-error rounded-full"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ticket 2: Breached -->
+              <div class="py-md flex flex-wrap items-center justify-between gap-md">
+                <div class="flex items-center gap-md min-w-0">
+                  <div class="w-10 h-10 rounded-md bg-sand flex items-center justify-center text-primary shrink-0">
+                    <span class="material-symbols-outlined text-[20px]">elevator</span>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">توقف مصعد البوابة الشرقية</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">E-02 · بهو البوابة 2</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-lg shrink-0">
+                  <div class="flex items-center gap-sm">
+                    <div class="w-7 h-7 rounded-full bg-primary-500 text-on-primary flex items-center justify-center font-body text-body-sm">خح</div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">خالد الحربي</span>
+                  </div>
+                  <div class="flex flex-col items-end gap-xs min-w-[120px]">
+                    <span data-design-text-token="label-md" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-error-100 text-error font-label text-label-md tabular-nums">متجاوز +12د</span>
+                    <div class="w-24 h-1 rounded-full bg-sand overflow-hidden">
+                      <div class="w-full h-full bg-error rounded-full"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ticket 3: At Risk -->
+              <div class="py-md flex flex-wrap items-center justify-between gap-md">
+                <div class="flex items-center gap-md min-w-0">
+                  <div class="w-10 h-10 rounded-md bg-sand flex items-center justify-center text-primary shrink-0">
+                    <span class="material-symbols-outlined text-[20px]">electrical_services</span>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">انقطاع إنارة الواجهة الرئيسية</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">G-03 · مقهى الرواق</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-lg shrink-0">
+                  <div class="flex items-center gap-sm">
+                    <div class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center font-body text-body-sm">مف</div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">محمود فتحي</span>
+                  </div>
+                  <div class="flex flex-col items-end gap-xs min-w-[120px]">
+                    <span data-design-text-token="label-md" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-warning-100 text-warning font-label text-label-md tabular-nums">معرض للخطر 18د</span>
+                    <div class="w-24 h-1 rounded-full bg-sand overflow-hidden">
+                      <div class="w-4/5 h-full bg-secondary rounded-full"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ticket 4: At Risk -->
+              <div class="py-md flex flex-wrap items-center justify-between gap-md">
+                <div class="flex items-center gap-md min-w-0">
+                  <div class="w-10 h-10 rounded-md bg-sand flex items-center justify-center text-primary shrink-0">
+                    <span class="material-symbols-outlined text-[20px]">plumbing</span>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">تسرب مياه في منطقة المطاعم</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">F-08 · مطعم المذاق</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-lg shrink-0">
+                  <div class="flex items-center gap-sm">
+                    <div class="w-7 h-7 rounded-full bg-primary-500 text-on-primary flex items-center justify-center font-body text-body-sm">سد</div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">سالم الدوسري</span>
+                  </div>
+                  <div class="flex flex-col items-end gap-xs min-w-[120px]">
+                    <span data-design-text-token="label-md" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-warning-100 text-warning font-label text-label-md tabular-nums">معرض للخطر 25د</span>
+                    <div class="w-24 h-1 rounded-full bg-sand overflow-hidden">
+                      <div class="w-3/4 h-full bg-secondary rounded-full"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ticket 5: OK -->
+              <div class="py-md last:pb-0 flex flex-wrap items-center justify-between gap-md">
+                <div class="flex items-center gap-md min-w-0">
+                  <div class="w-10 h-10 rounded-md bg-sand flex items-center justify-center text-primary shrink-0">
+                    <span class="material-symbols-outlined text-[20px]">door_front</span>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">فحص قفل مخرج الطوارئ</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">S-11 · صيدلية الدواء</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-lg shrink-0">
+                  <div class="flex items-center gap-sm">
+                    <div class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center font-body text-body-sm">عش</div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">عمر الشريف</span>
+                  </div>
+                  <div class="flex flex-col items-end gap-xs min-w-[120px]">
+                    <span data-design-text-token="label-md" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-100 text-success font-label text-label-md tabular-nums">في الوقت 1س 40د</span>
+                    <div class="w-24 h-1 rounded-full bg-sand overflow-hidden">
+                      <div class="w-2/5 h-full bg-secondary rounded-full"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </article>
+
+          <!-- (b) Shift Attendance Stacked Bars -->
+          <article class="lg:col-span-5 h-full bg-surface-raised border border-outline rounded-lg p-[20px] shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col justify-between gap-lg">
+            <header class="flex flex-wrap items-center justify-between gap-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">حضور الورديات</h2>
+              <div class="flex items-center gap-md">
+                <span class="inline-flex items-center gap-xs text-body-sm text-on-surface-muted">
+                  <span class="w-2.5 h-2.5 rounded-full bg-success"></span>
+                  <span data-design-text-token="body-sm">حاضر</span>
+                </span>
+                <span class="inline-flex items-center gap-xs text-body-sm text-on-surface-muted">
+                  <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+                  <span data-design-text-token="body-sm">متأخر</span>
+                </span>
+                <span class="inline-flex items-center gap-xs text-body-sm text-on-surface-muted">
+                  <span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+                  <span data-design-text-token="body-sm">غائب</span>
+                </span>
+              </div>
+            </header>
+
+            <div class="flex flex-col gap-xl my-auto">
+
+              <!-- Team 1: Cleaning -->
+              <div class="flex flex-col gap-sm">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">نظافة</span>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-surface-muted">54 / 58</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-sand overflow-hidden flex">
+                  <div class="h-full bg-success" style="width: 86%;" title="حاضر: 50"></div>
+                  <div class="h-full bg-secondary" style="width: 7%;" title="متأخر: 4"></div>
+                  <div class="h-full bg-error" style="width: 7%;" title="غائب: 4"></div>
+                </div>
+                <div class="flex items-center gap-lg text-body-sm text-on-surface-muted font-numeric tabular-nums">
+                  <span>حاضر: 50</span>
+                  <span>متأخر: 4</span>
+                  <span>غائب: 4</span>
+                </div>
+              </div>
+
+              <!-- Team 2: Security -->
+              <div class="flex flex-col gap-sm">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">أمن</span>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-surface-muted">46 / 48</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-sand overflow-hidden flex">
+                  <div class="h-full bg-success" style="width: 92%;" title="حاضر: 44"></div>
+                  <div class="h-full bg-secondary" style="width: 4%;" title="متأخر: 2"></div>
+                  <div class="h-full bg-error" style="width: 4%;" title="غائب: 2"></div>
+                </div>
+                <div class="flex items-center gap-lg text-body-sm text-on-surface-muted font-numeric tabular-nums">
+                  <span>حاضر: 44</span>
+                  <span>متأخر: 2</span>
+                  <span>غائب: 2</span>
+                </div>
+              </div>
+
+              <!-- Team 3: Maintenance -->
+              <div class="flex flex-col gap-sm">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">صيانة</span>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-surface-muted">42 / 46</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-sand overflow-hidden flex">
+                  <div class="h-full bg-success" style="width: 83%;" title="حاضر: 38"></div>
+                  <div class="h-full bg-secondary" style="width: 9%;" title="متأخر: 4"></div>
+                  <div class="h-full bg-error" style="width: 8%;" title="غائب: 4"></div>
+                </div>
+                <div class="flex items-center gap-lg text-body-sm text-on-surface-muted font-numeric tabular-nums">
+                  <span>حاضر: 38</span>
+                  <span>متأخر: 4</span>
+                  <span>غائب: 4</span>
+                </div>
+              </div>
+
+              <!-- Team 4: Customer Service -->
+              <div class="flex flex-col gap-sm">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">خدمة عملاء</span>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-surface-muted">40 / 44</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-sand overflow-hidden flex">
+                  <div class="h-full bg-success" style="width: 84%;" title="حاضر: 37"></div>
+                  <div class="h-full bg-secondary" style="width: 7%;" title="متأخر: 3"></div>
+                  <div class="h-full bg-error" style="width: 9%;" title="غائب: 4"></div>
+                </div>
+                <div class="flex items-center gap-lg text-body-sm text-on-surface-muted font-numeric tabular-nums">
+                  <span>حاضر: 37</span>
+                  <span>متأخر: 3</span>
+                  <span>غائب: 4</span>
+                </div>
+              </div>
+
+            </div>
+          </article>
+
+        </section>
+
+        <!-- 4. Bottom Row: 7-Day Line Chart & Activity Feed -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-stretch">
+
+          <!-- Line Chart: Tickets over 7 Days -->
+          <article class="lg:col-span-7 h-full bg-surface-raised border border-outline rounded-lg p-[20px] shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col justify-between gap-lg">
+            <header class="flex flex-wrap items-center justify-between gap-md">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">البلاغات خلال 7 أيام</h2>
+              <div class="flex items-center gap-lg">
+                <span class="inline-flex items-center gap-xs text-body-sm text-on-surface-muted">
+                  <span class="w-3 h-1 rounded-full bg-primary"></span>
+                  <span data-design-text-token="body-sm">مفتوحة</span>
+                </span>
+                <span class="inline-flex items-center gap-xs text-body-sm text-on-surface-muted">
+                  <span class="w-3 h-1 rounded-full bg-secondary"></span>
+                  <span data-design-text-token="body-sm">مغلقة</span>
+                </span>
+              </div>
+            </header>
+
+            <div class="w-full">
+              <svg class="w-full h-56" viewBox="0 0 640 210" fill="none" aria-label="رسم بياني خطي للبلاغات المفتوحة والمغلقة خلال 7 أيام">
+                <!-- Horizontal Gridlines -->
+                <line x1="40" y1="20" x2="620" y2="20" class="stroke-outline" stroke-width="1" stroke-dasharray="4 4"></line>
+                <line x1="40" y1="65" x2="620" y2="65" class="stroke-outline" stroke-width="1" stroke-dasharray="4 4"></line>
+                <line x1="40" y1="110" x2="620" y2="110" class="stroke-outline" stroke-width="1" stroke-dasharray="4 4"></line>
+                <line x1="40" y1="155" x2="620" y2="155" class="stroke-outline" stroke-width="1"></line>
+
+                <!-- Y-axis Labels -->
+                <text x="12" y="24" class="fill-on-surface-muted font-numeric text-body-sm">40</text>
+                <text x="12" y="69" class="fill-on-surface-muted font-numeric text-body-sm">30</text>
+                <text x="12" y="114" class="fill-on-surface-muted font-numeric text-body-sm">20</text>
+                <text x="12" y="159" class="fill-on-surface-muted font-numeric text-body-sm">10</text>
+
+                <!-- Opened Tickets Line (Primary Deep Teal) -->
+                <polyline points="70,88 158,64 246,74 334,48 422,78 510,56 598,82" class="stroke-primary" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                <circle cx="70" cy="88" r="4" class="fill-primary"></circle>
+                <circle cx="158" cy="64" r="4" class="fill-primary"></circle>
+                <circle cx="246" cy="74" r="4" class="fill-primary"></circle>
+                <circle cx="334" cy="48" r="4" class="fill-primary"></circle>
+                <circle cx="422" cy="78" r="4" class="fill-primary"></circle>
+                <circle cx="510" cy="56" r="4" class="fill-primary"></circle>
+                <circle cx="598" cy="82" r="4" class="fill-primary"></circle>
+
+                <!-- Closed Tickets Line (Secondary Brass) -->
+                <polyline points="70,104 158,82 246,68 334,62 422,68 510,44 598,58" class="stroke-secondary" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                <circle cx="70" cy="104" r="4" class="fill-secondary"></circle>
+                <circle cx="158" cy="82" r="4" class="fill-secondary"></circle>
+                <circle cx="246" cy="68" r="4" class="fill-secondary"></circle>
+                <circle cx="334" cy="62" r="4" class="fill-secondary"></circle>
+                <circle cx="422" cy="68" r="4" class="fill-secondary"></circle>
+                <circle cx="510" cy="44" r="4" class="fill-secondary"></circle>
+                <circle cx="598" cy="58" r="4" class="fill-secondary"></circle>
+
+                <!-- X-axis Labels (Dates) -->
+                <text x="58" y="185" class="fill-on-surface-muted font-numeric text-body-sm">10/12</text>
+                <text x="146" y="185" class="fill-on-surface-muted font-numeric text-body-sm">11/12</text>
+                <text x="234" y="185" class="fill-on-surface-muted font-numeric text-body-sm">12/12</text>
+                <text x="322" y="185" class="fill-on-surface-muted font-numeric text-body-sm">13/12</text>
+                <text x="410" y="185" class="fill-on-surface-muted font-numeric text-body-sm">14/12</text>
+                <text x="498" y="185" class="fill-on-surface-muted font-numeric text-body-sm">15/12</text>
+                <text x="586" y="185" class="fill-on-surface-muted font-numeric text-body-sm">16/12</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Today's Activity Feed -->
+          <article class="lg:col-span-5 h-full bg-surface-raised border border-outline rounded-lg p-[20px] shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col gap-lg">
+            <header class="flex items-center justify-between">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">نشاط اليوم</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">مباشر</span>
+            </header>
+
+            <div class="flex flex-col gap-lg">
+
+              <div class="flex items-start gap-md">
+                <div class="w-8 h-8 rounded-full bg-success-100 text-success flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]">check_circle</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">تم اعتماد تصريح أعمال ليلية لمحل G-03</p>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">طارق منصور · منذ 10 دقائق</span>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-md">
+                <div class="w-8 h-8 rounded-full bg-primary-100 text-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]">engineering</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">تم تعيين الفني أحمد السعيد لبلاغ وحدة B-14</p>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">مشرف الصيانة · منذ 22 دقيقة</span>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-md">
+                <div class="w-8 h-8 rounded-full bg-error-100 text-error flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]">gavel</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">تسجيل مخالفة إشغال ممر خدمة لوحدة A-05</p>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">دورية الأمن · منذ 45 دقيقة</span>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-md">
+                <div class="w-8 h-8 rounded-full bg-secondary-100 text-warning flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]">inventory_2</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">تحديث حالة بلاغ وحدة F-08 إلى بانتظار قطع غيار</p>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">سالم الدوسري · منذ ساعة</span>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-md">
+                <div class="w-8 h-8 rounded-full bg-info-100 text-info flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]">badge</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">اكتمال تسجيل حضور فريق الأمن للوردية الصباحية</p>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">النظام · 08:15</span>
+                </div>
+              </div>
+
+            </div>
+          </article>
+
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+
+
+</body></html>
