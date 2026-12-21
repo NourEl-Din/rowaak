@@ -42,8 +42,11 @@ export default function Home() {
               البلاغات والـ SLA، المستأجرين والتصاريح، الحضور بالـ QR، والأمن. كل الشاشات هنا شغالة بداتا نموذجية لمول النخيل.
             </p>
             <div className="flex flex-wrap gap-md">
-              <Link href="/r/gate-2-wc" className="h-[48px] px-xl rounded-md bg-secondary text-primary-700 font-label text-label-md flex items-center gap-sm">
-                <span className="material-symbols-outlined">play_arrow</span>ابدأ القصة
+              <Link href="/tour" className="h-[48px] px-xl rounded-md bg-secondary text-primary-700 font-label text-label-md flex items-center gap-sm">
+                <span className="material-symbols-outlined">play_arrow</span>جولة الديمو
+              </Link>
+              <Link href="/r/gate-2-wc" className="h-[48px] px-xl rounded-md border border-on-primary/30 font-label text-label-md flex items-center gap-sm hover:bg-primary-500/40">
+                <span className="material-symbols-outlined">qr_code_2</span>ابدأ القصة
               </Link>
               <Link href="/console" className="h-[48px] px-xl rounded-md border border-on-primary/30 font-label text-label-md flex items-center gap-sm hover:bg-primary-500/40">
                 <span className="material-symbols-outlined">dashboard</span>لوحة التحكم

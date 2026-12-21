@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArchMark } from "./Logo";
-import { useDemo, openTicketCount } from "@/lib/store";
+import { useDemo, openTicketCount, useReady, PERMITS_PENDING_BASE } from "@/lib/store";
 
 type Item = { label: string; icon: string; href: string; badge?: "tickets" | "permits" };
 
@@ -34,7 +34,10 @@ function isActive(path: string, href: string) {
 export default function ConsoleSidebar({ dark = false }: { dark?: boolean }) {
   const path = usePathname() || "";
   const tickets = useDemo((s) => openTicketCount(s));
-  const badges = { tickets, permits: 9 };
+  const ready = useReady();
+  const permits = useDemo((s) => s.permits);
+  const pending = PERMITS_PENDING_BASE + permits.filter((p) => p.status === "finance" || p.status === "review").length;
+  const badges = { tickets, permits: ready ? pending : 9 };
   return (
     <aside
       className={`hidden lg:flex w-[264px] shrink-0 min-h-screen sticky top-0 h-screen overflow-y-auto ${

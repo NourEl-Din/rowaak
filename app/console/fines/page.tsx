@@ -1,7 +1,12 @@
-import Screen from "@/screens/generated/Fines";
+import Screen from "@/screens/live/Fines";
+import { FineSelection } from "@/components/live/FinesLive";
 
 export const metadata = { title: "المخالفات · رِواق" };
 
 export default function Page() {
-  return <Screen />;
+  return (
+    <FineSelection>
+      <Screen />
+    </FineSelection>
+  );
 }

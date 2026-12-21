@@ -1,4 +1,4 @@
-import Screen from "@/screens/generated/Finance";
+import Screen from "@/screens/live/FinancePage";
 
 export const metadata = { title: "الموافقات المالية والتحصيل · رِواق" };
 

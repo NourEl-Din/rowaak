@@ -33,9 +33,80 @@ export const TECHNICIAN = "أحمد السعيد";
 export const INSPECTOR = "طارق العتيبي";
 export const MANAGER = "طارق منصور";
 
+
+export type PermitStatus = "finance" | "review" | "approved" | "rejected" | "hold";
+export type Permit = {
+  id: string;
+  type: string;
+  icon: string;
+  unit: string;
+  window: string;
+  date: string;
+  contractor: string;
+  workers: number;
+  driver?: string;
+  plate?: string;
+  status: PermitStatus;
+  createdAt: number;
+  note?: string;
+};
+export type FineStatus = "issued" | "disputed" | "paid" | "cancelled";
+export type Fine = {
+  id: string;
+  unit: string;
+  type: string;
+  amount: number;
+  inspector: string;
+  status: FineStatus;
+  createdAt: number;
+  note?: string;
+  dispute?: string;
+};
+export type Tenant = { name: string; unit: string; debt: number; overdue: number; limit: number };
+
+export const TENANTS: Record<string, Tenant> = {
+  "G-03": { name: "كافيه ليالي", unit: "G-03", debt: 48500, overdue: 35, limit: 30000 },
+  "FC-04": { name: "مطعم الشام", unit: "FC-04", debt: 22300, overdue: 50, limit: 20000 },
+  "B-14": { name: "أزياء النخبة", unit: "B-14", debt: 0, overdue: 0, limit: 40000 },
+  "F-08": { name: "مطعم المذاق", unit: "F-08", debt: 6800, overdue: 8, limit: 25000 },
+  "A-08": { name: "بصريات الرؤية", unit: "A-08", debt: 0, overdue: 0, limit: 15000 },
+  "F-02": { name: "مطعم الديوان", unit: "F-02", debt: 0, overdue: 0, limit: 20000 },
+};
+export const tenantLabel = (unit: string) => `${TENANTS[unit]?.name ?? "مستأجر"} · ${unit}`;
+
+// Morning cleaning shift: who has scanned in already, and who is still expected.
+export const SHIFT_SIZE = 24;
+export const SHIFT_PRESENT_BASE = 18;
+export const SHIFT_PENDING = [
+  { name: "رامي منير", role: "عامل نظافة", zone: "الدور الأول · المنطقة ج" },
+  { name: "سامح جمال", role: "عامل نظافة", zone: "البوابة الغربية" },
+  { name: "هاني فؤاد", role: "عامل نظافة", zone: "ساحة المطاعم" },
+  { name: "محمود السيد", role: "عامل نظافة", zone: "الدور الأول - المنطقة ب" },
+  { name: "عادل شوقي", role: "عامل نظافة", zone: "مواقف الزوار · P2" },
+  { name: "كريم ماهر", role: "عامل نظافة", zone: "دورات المياه · بوابة 2" },
+];
+export const ATTENDANCE_BASE = 182;
+export const PERMITS_PENDING_BASE = 6;
+
+export const PERMIT_STATUS: Record<PermitStatus, { label: string; cls: string }> = {
+  finance: { label: "بانتظار الموافقة المالية", cls: "bg-warning-100 text-warning" },
+  review: { label: "بانتظار فريق التصاريح", cls: "bg-info-100 text-info" },
+  approved: { label: "معتمد", cls: "bg-success-100 text-success" },
+  rejected: { label: "مرفوض", cls: "bg-error-100 text-error" },
+  hold: { label: "إيقاف مالي", cls: "bg-error-100 text-error" },
+};
+export const FINE_STATUS: Record<FineStatus, { label: string; cls: string }> = {
+  issued: { label: "صادرة/غير مدفوعة", cls: "bg-warning-100 text-warning" },
+  disputed: { label: "معترض عليها", cls: "bg-info-100 text-info" },
+  paid: { label: "مدفوعة", cls: "bg-success-100 text-success" },
+  cancelled: { label: "ملغاة", cls: "bg-sand text-on-surface-muted" },
+};
+export const fmtMoney = (n: number) => `${n.toLocaleString("en-US")} ج.م`;
+
 const min = 60_000;
 
-function seed(now = Date.now()): { tickets: Ticket[]; activity: Activity[]; nextId: number; seededAt: number } {
+type Seed = { tickets: Ticket[]; activity: Activity[]; nextId: number; seededAt: number; permits: Permit[]; fines: Fine[]; scanned: string[]; nextPermit: number; nextFine: number };
+function seed(now = Date.now()): Seed {
   const t = (p: Partial<Ticket> & Pick<Ticket, "id" | "title" | "unit" | "status">): Ticket => ({
     floor: "الدور الأرضي",
     category: "سباكة",
@@ -76,16 +147,45 @@ function seed(now = Date.now()): { tickets: Ticket[]; activity: Activity[]; next
     { at: now - 25 * min, text: "سجّل فريق النظافة حضور 18 من 24 في وردية الصباح", tone: "info" },
     { at: now - 42 * min, text: "تصريح دخول بضائع لكافيه ليالي موقوف مالياً", tone: "bad" },
   ];
-  return { tickets, activity, nextId: 1088, seededAt: now };
+  const p = (x: Partial<Permit> & Pick<Permit, "id" | "type" | "unit" | "status">): Permit => ({
+    icon: "assignment", window: "18:00 – 22:00", date: "اليوم", contractor: "—", workers: 1, createdAt: now - 120 * min, ...x,
+  });
+  const permits: Permit[] = [
+    p({ id: "PR-2207", type: "دخول بضائع", icon: "local_shipping", unit: "G-03", status: "approved", contractor: "توريدات الواحة", workers: 2, driver: "محمود عبد الرحمن", plate: "ق ص ع 4821" }),
+    p({ id: "PR-2184", type: "توريد أغذية", icon: "local_shipping", unit: "FC-04", status: "hold", window: "17:00 – 19:00", contractor: "سعيد محمود", workers: 1, driver: "سعيد محمود", plate: "أ ب ج 1194" }),
+    p({ id: "PR-2214", type: "أعمال صيانة ليلية", icon: "nightlight", unit: "G-03", status: "finance", window: "23:00 – 04:00", date: "غداً", contractor: "شركة المدار", workers: 6, createdAt: now - 40 * min }),
+    p({ id: "PR-2216", type: "دخول بضائع", icon: "local_shipping", unit: "B-14", status: "review", window: "07:00 – 09:30", date: "غداً", contractor: "لوجستيك الخليج", workers: 4, driver: "حسن فاروق", plate: "ر س ط 2290", createdAt: now - 25 * min }),
+    p({ id: "PR-2217", type: "تصريح عمل ساخن (لحام)", icon: "local_fire_department", unit: "F-08", status: "finance", window: "00:00 – 04:00", date: "غداً", contractor: "مؤسسة الإتقان", workers: 3, createdAt: now - 15 * min }),
+  ];
+  const fines: Fine[] = [
+    { id: "VL-412", unit: "FC-04", type: "سد مخرج طوارئ", amount: 2000, inspector: INSPECTOR, status: "disputed", createdAt: now - 300 * min,
+      dispute: "تم إزالة كراتين التوريد خلال 10 دقائق فور انتهاء التفريغ، والممر مفتوح بالكامل الآن." },
+    { id: "VL-409", unit: "A-08", type: "تأخر فتح المحل", amount: 500, inspector: INSPECTOR, status: "paid", createdAt: now - 900 * min },
+  ];
+  return { tickets, activity, nextId: 1088, seededAt: now, permits, fines, scanned: [], nextPermit: 2220, nextFine: 413 };
 }
 
-export type SharedState = Pick<State, "tickets" | "activity" | "nextId" | "seededAt" | "event">;
+export type SharedState = Pick<State, "tickets" | "activity" | "nextId" | "seededAt" | "event" | "permits" | "fines" | "scanned" | "nextPermit" | "nextFine">;
 
 type State = {
   tickets: Ticket[];
   activity: Activity[];
   nextId: number;
   seededAt: number;
+  permits: Permit[];
+  fines: Fine[];
+  scanned: string[];
+  nextPermit: number;
+  nextFine: number;
+  requestPermit: (p: Pick<Permit, "type" | "icon" | "unit" | "window" | "date" | "workers" | "contractor" | "plate" | "driver">) => string;
+  financeDecision: (id: string, ok: boolean, reason?: string) => void;
+  permitDecision: (id: string, ok: boolean) => void;
+  gateScan: (id: string) => { allowed: boolean; reason?: string; permit?: Permit };
+  issueFine: (f: Pick<Fine, "unit" | "type" | "amount" | "note">) => string;
+  payFine: (id: string) => void;
+  disputeFine: (id: string, text: string) => void;
+  resolveDispute: (id: string, cancel: boolean) => void;
+  scanStaff: () => string | null;
   toast?: { id: number; text: string };
   event?: { id: number; text: string };
   createPublicReport: (issue: string, location: { unit: string; floor: string; label: string }, note?: string) => string;
@@ -172,10 +272,94 @@ export const useDemo = create<State>()(
         },
         notify: (text, tone = "info") => set((s) => ({ activity: [{ at: Date.now(), text, tone }, ...s.activity], toast: { id: Date.now(), text }, event: { id: Date.now(), text } })),
         dismissToast: () => set({ toast: undefined }),
+        requestPermit: (x) => {
+          const id = `PR-${get().nextPermit}`;
+          const now = Date.now();
+          const permit: Permit = { ...x, id, status: "finance", createdAt: now };
+          const text = `طلب تصريح جديد ${id}: ${x.type} · ${tenantLabel(x.unit)}`;
+          set((s) => ({
+            permits: [permit, ...s.permits], nextPermit: s.nextPermit + 1,
+            activity: [{ at: now, text, tone: "info" }, ...s.activity], toast: { id: now, text }, event: { id: now, text },
+          }));
+          return id;
+        },
+        financeDecision: (id, ok, reason) => {
+          const p = get().permits.find((x) => x.id === id);
+          if (!p) return;
+          const text = ok ? `موافقة مالية على ${id} · ${tenantLabel(p.unit)}` : `إيقاف مالي للتصريح ${id} · مديونية ${fmtMoney(TENANTS[p.unit]?.debt ?? 0)}`;
+          const now = Date.now();
+          set((s) => ({
+            permits: s.permits.map((x) => (x.id === id ? { ...x, status: ok ? "review" : "hold", note: reason } : x)),
+            activity: [{ at: now, text, tone: ok ? "ok" : "bad" }, ...s.activity], toast: { id: now, text }, event: { id: now, text },
+          }));
+        },
+        permitDecision: (id, ok) => {
+          const now = Date.now();
+          const text = ok ? `اعتماد التصريح ${id} وإرساله للأمن` : `رفض التصريح ${id}`;
+          set((s) => ({
+            permits: s.permits.map((x) => (x.id === id ? { ...x, status: ok ? "approved" : "rejected" } : x)),
+            activity: [{ at: now, text, tone: ok ? "ok" : "bad" }, ...s.activity], toast: { id: now, text }, event: { id: now, text },
+          }));
+        },
+        gateScan: (id) => {
+          const p = get().permits.find((x) => x.id === id);
+          const reason = !p ? "التصريح غير موجود"
+            : p.status === "approved" ? undefined
+            : p.status === "hold" ? "التصريح موقوف مالياً"
+            : p.status === "rejected" ? "التصريح مرفوض"
+            : "التصريح لم يُعتمد بعد";
+          const allowed = !reason;
+          const now = Date.now();
+          const text = allowed ? `بوابة التحميل: دخول ${id} · ${tenantLabel(p!.unit)}` : `بوابة التحميل: محاولة دخول مرفوضة ${id} · ${reason}`;
+          set((s) => ({ activity: [{ at: now, text, tone: allowed ? "ok" : "bad" }, ...s.activity], toast: { id: now, text }, event: { id: now, text } }));
+          return { allowed, reason, permit: p };
+        },
+        issueFine: (f) => {
+          const id = `VL-${get().nextFine}`;
+          const now = Date.now();
+          const text = `مخالفة جديدة ${id}: ${f.type} · ${tenantLabel(f.unit)} · ${fmtMoney(f.amount)}`;
+          set((s) => ({
+            fines: [{ ...f, id, inspector: INSPECTOR, status: "issued", createdAt: now }, ...s.fines], nextFine: s.nextFine + 1,
+            activity: [{ at: now, text, tone: "bad" }, ...s.activity], toast: { id: now, text }, event: { id: now, text },
+          }));
+          return id;
+        },
+        payFine: (id) => {
+          const now = Date.now();
+          const text = `تم سداد المخالفة ${id}`;
+          set((s) => ({
+            fines: s.fines.map((x) => (x.id === id ? { ...x, status: "paid" } : x)),
+            activity: [{ at: now, text, tone: "ok" }, ...s.activity], toast: { id: now, text }, event: { id: now, text },
+          }));
+        },
+        disputeFine: (id, dispute) => {
+          const now = Date.now();
+          const text = `اعتراض جديد على المخالفة ${id}`;
+          set((s) => ({
+            fines: s.fines.map((x) => (x.id === id ? { ...x, status: "disputed", dispute } : x)),
+            activity: [{ at: now, text, tone: "warn" }, ...s.activity], toast: { id: now, text }, event: { id: now, text },
+          }));
+        },
+        resolveDispute: (id, cancel) => {
+          const now = Date.now();
+          const text = cancel ? `إلغاء المخالفة ${id} بعد قبول الاعتراض` : `رفض الاعتراض على ${id} والمخالفة مستحقة`;
+          set((s) => ({
+            fines: s.fines.map((x) => (x.id === id ? { ...x, status: cancel ? "cancelled" : "issued", dispute: cancel ? x.dispute : undefined } : x)),
+            activity: [{ at: now, text, tone: cancel ? "info" : "bad" }, ...s.activity], toast: { id: now, text }, event: { id: now, text },
+          }));
+        },
+        scanStaff: () => {
+          const next = SHIFT_PENDING.find((x) => !get().scanned.includes(x.name));
+          if (!next) return null;
+          const now = Date.now();
+          const text = `تسجيل حضور ${next.name} · ${next.zone}`;
+          set((s) => ({ scanned: [...s.scanned, next.name], activity: [{ at: now, text, tone: "ok" }, ...s.activity], toast: { id: now, text }, event: { id: now, text } }));
+          return next.name;
+        },
         reset: () => set({ ...seed(), toast: undefined }),
       };
     },
-    { name: "riwaq-demo", version: 1, storage: createJSONStorage(() => localStorage) },
+    { name: "riwaq-demo", version: 2, migrate: () => seed() as never, storage: createJSONStorage(() => localStorage) },
   ),
 );
 
