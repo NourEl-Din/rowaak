@@ -1,11 +1,13 @@
 "use client";
 import { useEffect } from "react";
 import { useDemo } from "@/lib/store";
+import { startSync } from "@/lib/sync";
 
 // Shows the latest event from anywhere in the demo (another window included).
 export default function Toast() {
   const toast = useDemo((s) => s.toast);
   const dismiss = useDemo((s) => s.dismissToast);
+  useEffect(() => startSync(), []);
   useEffect(() => {
     if (!toast) return;
     const h = setTimeout(dismiss, 4500);
