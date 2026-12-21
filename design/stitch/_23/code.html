@@ -1,0 +1,351 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المحادثات والقنوات — رِواق | مول النخيل</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F3B3C',
+        'primary-700': '#0A2B2C',
+        'primary-500': '#1F5C5D',
+        'primary-100': '#DCEAE8',
+        'secondary': '#C9A24B',
+        'secondary-700': '#8A6514',
+        'secondary-100': '#F5EBD2',
+        'surface': '#FBF8F1',
+        'surface-raised': '#FFFFFF',
+        'sand': '#F3EBDA',
+        'sand-300': '#E8DFCB',
+        'on-surface': '#14302F',
+        'on-surface-muted': '#5B6B69',
+        'outline': '#E2D9C6',
+        'on-primary': '#F3EBDA',
+        'success': '#246A5A',
+        'success-100': '#DCEDE7',
+        'warning': '#7A570F',
+        'warning-100': '#F5EBD2',
+        'error': '#A93522',
+        'error-100': '#F6DDD7',
+        'info': '#2F6690',
+        'info-100': '#DCE8F2',
+        'dark-surface': '#0B1F20',
+        'dark-surface-raised': '#12292A',
+        'dark-on-surface': '#EDE6D6',
+        'dark-on-surface-muted': '#9DB0AE',
+        'dark-outline': '#22403F',
+        'dark-success': '#588D81',
+        'dark-warning': '#9A8049',
+        'dark-error': '#C06C5E',
+        'dark-info': '#5D88A8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'numeric': ['"IBM Plex Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-display': ['40px', { lineHeight: '1.25', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '1.3', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '1.4', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.6', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '1.4', fontWeight: '600' }],
+        'numeric-kpi': ['32px', { lineHeight: '1.1', fontWeight: '600' }],
+        'numeric-md': ['15px', { lineHeight: '1.4', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="w-full max-w-[390px] mx-auto min-h-[884px] flex flex-col bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-primary text-on-primary px-lg pt-lg pb-lg space-y-md">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-sm">
+          <svg class="w-6 h-6 text-secondary shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M6 28V15C6 9.5 11 4.5 16 2C21 4.5 26 9.5 26 15V28" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M11 28V17C11 13.5 13.5 10.5 16 9C18.5 10.5 21 13.5 21 17V28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+          <div>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary leading-tight">
+              المحادثات
+            </h1>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/80">
+              مول النخيل · 8 رسائل غير مقروءة
+            </span>
+          </div>
+        </div>
+        <button type="button" aria-label="محادثة جديدة" class="w-[40px] h-[40px] rounded-full bg-primary-700 border border-secondary/40 text-secondary flex items-center justify-center hover:bg-primary-500 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">edit_square</span>
+        </button>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="relative">
+        <span class="material-symbols-outlined text-[20px] text-on-surface-muted absolute right-md top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+        <input type="search" id="chat-search-input" placeholder="ابحث عن قناة، بلاغ #TK، أو مستأجر..." class="w-full h-[44px] pr-2xl pl-md rounded-lg bg-surface-raised border border-outline text-on-surface font-body text-body-md placeholder:text-on-surface-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+      </div>
+    </header>
+
+    <!-- Main Grouped Channel List -->
+    <main class="flex-1 px-lg py-lg space-y-xl">
+
+      <!-- Group 1: قنوات الأقسام -->
+      <section aria-label="قنوات الأقسام" class="space-y-sm chat-group">
+        <div class="flex items-center justify-between px-xs">
+          <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">
+            قنوات الأقسام
+          </h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">2 قناة</span>
+        </div>
+
+        <div class="space-y-sm">
+          <a href="#security-gates" class="chat-item block bg-surface-raised border border-outline rounded-lg p-md hover:border-primary/40 transition-colors duration-state-change">
+            <div class="flex items-center gap-md">
+              <div class="w-11 h-11 rounded-lg bg-primary-100 text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]">tag</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">
+                    #فريق-بوابات-الأمن
+                  </span>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-surface-muted shrink-0" dir="ltr">
+                    21:14
+                  </span>
+                </div>
+                <div class="flex items-center justify-between gap-sm mt-xs">
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted truncate">
+                    كريم منصور: تم توجيه بديل لبوابة 3
+                  </p>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums min-w-[24px] h-[24px] px-xs rounded-full bg-secondary text-primary-700 inline-flex items-center justify-center shrink-0">
+                    2
+                  </span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <a href="#hvac-team" class="chat-item block bg-surface-raised border border-outline rounded-lg p-md hover:border-primary/40 transition-colors duration-state-change">
+            <div class="flex items-center gap-md">
+              <div class="w-11 h-11 rounded-lg bg-primary-100 text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]">tag</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">
+                    #فنيي-التكييف
+                  </span>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-surface-muted shrink-0" dir="ltr">
+                    20:40
+                  </span>
+                </div>
+                <div class="flex items-center justify-between gap-sm mt-xs">
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted truncate">
+                    محمود السيد: فحص وحدة التبريد AHU-04 مكتمل
+                  </p>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Group 2: محادثات البلاغات -->
+      <section aria-label="محادثات البلاغات" class="space-y-sm chat-group">
+        <div class="flex items-center justify-between px-xs">
+          <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">
+            محادثات البلاغات
+          </h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">تُنشأ تلقائياً لكل بلاغ</span>
+        </div>
+
+        <div class="space-y-sm">
+          <a href="#tk-1042" class="chat-item block bg-surface-raised border border-primary/40 rounded-lg p-md hover:border-primary transition-colors duration-state-change">
+            <div class="flex items-center gap-md">
+              <div class="w-11 h-11 rounded-lg bg-info-100 text-info flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]">water_drop</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">
+                    #TK-1042 تسريب مياه
+                  </span>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-primary shrink-0" dir="ltr">
+                    20:24
+                  </span>
+                </div>
+                <div class="flex items-center justify-between gap-sm mt-xs">
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted truncate">
+                    رسالة صوتية (0:18) · كافيه ليالي G-03
+                  </p>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums min-w-[24px] h-[24px] px-xs rounded-full bg-secondary text-primary-700 inline-flex items-center justify-center shrink-0">
+                    3
+                  </span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <a href="#tk-1039" class="chat-item block bg-surface-raised border border-outline rounded-lg p-md hover:border-primary/40 transition-colors duration-state-change">
+            <div class="flex items-center gap-md">
+              <div class="w-11 h-11 rounded-lg bg-warning-100 text-warning flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]">ac_unit</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">
+                    #TK-1039 عطل تكييف مركزي
+                  </span>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-surface-muted shrink-0" dir="ltr">
+                    19:50
+                  </span>
+                </div>
+                <div class="flex items-center justify-between gap-sm mt-xs">
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted truncate">
+                    زارا · B-14: يرجى فحص درجة الحرارة
+                  </p>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums min-w-[24px] h-[24px] px-xs rounded-full bg-secondary text-primary-700 inline-flex items-center justify-center shrink-0">
+                    1
+                  </span>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Group 3: دعم المستأجرين -->
+      <section aria-label="دعم المستأجرين" class="space-y-sm chat-group">
+        <div class="flex items-center justify-between px-xs">
+          <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">
+            دعم المستأجرين
+          </h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">2 محادثة</span>
+        </div>
+
+        <div class="space-y-sm">
+          <a href="#layali-support" class="chat-item block bg-surface-raised border border-outline rounded-lg p-md hover:border-primary/40 transition-colors duration-state-change">
+            <div class="flex items-center gap-md">
+              <div class="w-11 h-11 rounded-full bg-sand border border-outline text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]">storefront</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">
+                    كافيه ليالي · G-03
+                  </span>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-surface-muted shrink-0" dir="ltr">
+                    18:10
+                  </span>
+                </div>
+                <div class="flex items-center justify-between gap-sm mt-xs">
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted truncate">
+                    بانتظار اعتماد تصريح الدخول المسائي
+                  </p>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums min-w-[24px] h-[24px] px-xs rounded-full bg-secondary text-primary-700 inline-flex items-center justify-center shrink-0">
+                    2
+                  </span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <a href="#sham-support" class="chat-item block bg-surface-raised border border-outline rounded-lg p-md hover:border-primary/40 transition-colors duration-state-change">
+            <div class="flex items-center gap-md">
+              <div class="w-11 h-11 rounded-full bg-sand border border-outline text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]">restaurant</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">
+                    مطعم الشام · FC-04
+                  </span>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-surface-muted shrink-0" dir="ltr">
+                    أمس
+                  </span>
+                </div>
+                <div class="flex items-center justify-between gap-sm mt-xs">
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted truncate">
+                    تم استلام اعتراض المخالفة وجاري المراجعة
+                  </p>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('chat-search-input');
+      const items = document.querySelectorAll('.chat-item');
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          const q = searchInput.value.trim().toLowerCase();
+          items.forEach(function (item) {
+            const text = item.textContent.toLowerCase();
+            item.hidden = q.length > 0 && !text.includes(q);
+          });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

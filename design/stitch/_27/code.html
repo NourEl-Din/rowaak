@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الإعدادات — الأدوار والصلاحيات | رِواق</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F3B3C',
+        'primary-700': '#0A2B2C',
+        'primary-500': '#1F5C5D',
+        'primary-100': '#DCEAE8',
+        'secondary': '#C9A24B',
+        'secondary-700': '#8A6514',
+        'secondary-100': '#F5EBD2',
+        'surface': '#FBF8F1',
+        'surface-raised': '#FFFFFF',
+        'sand': '#F3EBDA',
+        'sand-300': '#E8DFCB',
+        'on-surface': '#14302F',
+        'on-surface-muted': '#5B6B69',
+        'outline': '#E2D9C6',
+        'on-primary': '#F3EBDA',
+        'success': '#246A5A',
+        'success-100': '#DCEDE7',
+        'warning': '#7A570F',
+        'warning-100': '#F5EBD2',
+        'error': '#A93522',
+        'error-100': '#F6DDD7',
+        'info': '#2F6690',
+        'info-100': '#DCE8F2',
+        'dark-surface': '#0B1F20',
+        'dark-surface-raised': '#12292A',
+        'dark-on-surface': '#EDE6D6',
+        'dark-on-surface-muted': '#9DB0AE',
+        'dark-outline': '#22403F',
+        'dark-success': '#588D81',
+        'dark-warning': '#9A8049',
+        'dark-error': '#C06C5E',
+        'dark-info': '#5D88A8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'numeric': ['"IBM Plex Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-display': ['40px', { lineHeight: '1.25', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '1.3', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '1.4', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.6', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '1.4', fontWeight: '600' }],
+        'numeric-kpi': ['32px', { lineHeight: '1.1', fontWeight: '600' }],
+        'numeric-md': ['15px', { lineHeight: '1.4', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="w-full min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Right Sidebar (active: الإعدادات) -->
+    <aside class="hidden lg:flex w-[264px] shrink-0 min-h-[1024px] bg-primary text-on-primary flex-col justify-between border-l border-primary-700" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-xl p-xl">
+        <div class="flex items-center gap-md pb-md border-b border-primary-500/40">
+          <div class="w-10 h-10 rounded-md bg-primary-700 border border-secondary/40 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-secondary" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M6 28V15C6 9.5 11 4.5 16 2C21 4.5 26 9.5 26 15V28" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M11 28V17C11 13.5 13.5 10.5 16 9C18.5 10.5 21 13.5 21 17V28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary leading-tight">رِواق</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/70">إدارة العمليات</span>
+          </div>
+        </div>
+
+        <nav aria-label="القائمة الرئيسية" class="flex flex-col gap-xs">
+          <a href="#dashboard" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">لوحة التحكم</span>
+          </a>
+          <a href="#tickets" class="flex items-center justify-between px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary">
+            <div class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[20px]">build</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">البلاغات والصيانة</span>
+            </div>
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums px-sm rounded-full bg-primary-700 text-secondary">27</span>
+          </a>
+          <a href="#tenants" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary">
+            <span class="material-symbols-outlined text-[20px]">storefront</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">المستأجرون</span>
+          </a>
+          <a href="#permits" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary">
+            <span class="material-symbols-outlined text-[20px]">assignment</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">الطلبات والتصاريح</span>
+          </a>
+          <a href="#security" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary">
+            <span class="material-symbols-outlined text-[20px]">shield</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">الأمن والمخالفات</span>
+          </a>
+          <a href="#settings" aria-current="page" class="relative flex items-center gap-md px-md py-md rounded-md bg-primary-700 text-on-primary">
+            <span class="absolute right-0 top-2 bottom-2 w-1 rounded-full bg-secondary"></span>
+            <span class="material-symbols-outlined text-[20px] text-secondary">settings</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">الإعدادات</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-xl border-t border-primary-500/40">
+        <div class="p-md rounded-md bg-primary-700/70 flex items-center justify-between">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary">مول النخيل</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/70">12 دور نشط</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-secondary">admin_panel_settings</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header & Settings Sub-Navigation -->
+      <header class="bg-surface-raised border-b border-outline px-xl pt-lg pb-0 space-y-md">
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+              الإعدادات · الأدوار والصلاحيات
+            </h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+              مصفوفة صلاحيات الوصول (عرض / إنشاء / تعديل / اعتماد) لكل دور عبر وحدات المنصة
+            </p>
+          </div>
+          <button type="button" id="new-role-btn" class="h-[44px] px-xl rounded-lg bg-primary text-on-primary hover:bg-primary-700 font-label text-label-md inline-flex items-center gap-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]">add</span>
+            <span data-design-text-token="label-md">دور جديد</span>
+          </button>
+        </div>
+
+        <nav aria-label="أقسام الإعدادات" class="flex items-center gap-md overflow-x-auto">
+          <a href="#sla" class="px-md py-md border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-body text-body-md shrink-0">
+            قواعد SLA
+          </a>
+          <a href="#zones" class="px-md py-md border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-body text-body-md shrink-0">
+            المناطق وأكواد QR
+          </a>
+          <a href="#roles" aria-current="page" class="px-md py-md border-b-2 border-primary text-primary font-label text-label-md shrink-0">
+            الأدوار والصلاحيات
+          </a>
+          <a href="#departments" class="px-md py-md border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-body text-body-md shrink-0">
+            الأقسام
+          </a>
+          <a href="#shifts" class="px-md py-md border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-body text-body-md shrink-0">
+            الورديات
+          </a>
+        </nav>
+      </header>
+
+      <main class="flex-1 p-xl space-y-lg">
+
+        <!-- New Role Inline Form -->
+        <form id="new-role-form" hidden class="bg-surface-raised border border-primary/40 rounded-xl p-lg flex flex-wrap items-end gap-md shadow-sm">
+          <label class="flex-1 min-w-[220px] flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">اسم الدور الجديد</span>
+            <input type="text" placeholder="مثال: منسق الفعاليات" class="h-[44px] px-md rounded-lg bg-surface border border-outline font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <button type="submit" class="h-[44px] px-xl rounded-lg bg-primary text-on-primary font-label text-label-md">إضافة الدور</button>
+        </form>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center justify-between gap-md bg-sand border border-outline rounded-lg px-lg py-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">مفتاح الصلاحيات داخل كل خلية:</span>
+          <div class="flex flex-wrap items-center gap-md">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">عرض</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">إنشاء</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">تعديل</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">اعتماد</span>
+          </div>
+        </div>
+
+        <!-- Permissions Matrix Table -->
+        <section class="bg-surface-raised border border-outline rounded-xl overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-right border-collapse">
+              <thead class="bg-sand border-b border-outline">
+                <tr>
+                  <th class="px-md py-md font-label text-label-md text-on-surface sticky right-0 bg-sand z-10" data-design-text-token="label-md">الدور</th>
+                  <th class="px-md py-md font-label text-label-md text-on-surface" data-design-text-token="label-md">البلاغات والصيانة</th>
+                  <th class="px-md py-md font-label text-label-md text-on-surface" data-design-text-token="label-md">التصاريح</th>
+                  <th class="px-md py-md font-label text-label-md text-on-surface" data-design-text-token="label-md">المستأجرون</th>
+                  <th class="px-md py-md font-label text-label-md text-on-surface" data-design-text-token="label-md">المالية</th>
+                  <th class="px-md py-md font-label text-label-md text-on-surface" data-design-text-token="label-md">الأمن والمخالفات</th>
+                  <th class="px-md py-md font-label text-label-md text-on-surface" data-design-text-token="label-md">التصاميم TCD</th>
+                </tr>
+              </thead>
+              <tbody id="roles-tbody" class="divide-y divide-outline">
+                <!-- Populated cleanly via semantic markup for all 12 roles -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const roles = [
+        { name: 'مدير العمليات', perms: ['1111', '1111', '1111', '1101', '1111', '1111'] },
+        { name: 'الجودة', perms: ['1111', '1000', '1000', '0000', '1110', '1000'] },
+        { name: 'الصيانة', perms: ['1110', '1000', '1000', '0000', '1000', '1000'] },
+        { name: 'النظافة', perms: ['1110', '0000', '0000', '0000', '0000', '0000'] },
+        { name: 'الأمن', perms: ['1100', '1001', '1000', '0000', '1111', '0000'] },
+        { name: 'التصاريح', perms: ['1000', '1111', '1000', '1000', '1000', '1000'] },
+        { name: 'TCD', perms: ['1000', '1001', '1000', '0000', '0000', '1111'] },
+        { name: 'التأجير', perms: ['1000', '1000', '1111', '1000', '1000', '1000'] },
+        { name: 'المالية', perms: ['1000', '1001', '1000', '1111', '1101', '0000'] },
+        { name: 'التسويق', perms: ['1000', '1100', '1000', '0000', '0000', '1000'] },
+        { name: 'خدمة العملاء', perms: ['1110', '1000', '1100', '0000', '1000', '0000'] },
+        { name: 'المستأجر', perms: ['1100', '1100', '0000', '1000', '1000', '1100'] }
+      ];
+      const labels = ['عرض', 'إنشاء', 'تعديل', 'اعتماد'];
+      const tbody = document.getElementById('roles-tbody');
+
+      if (tbody) {
+        roles.forEach(function (role) {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-sand/30';
+          let html = '<td class="px-md py-md font-label text-label-md text-on-surface sticky right-0 bg-surface-raised whitespace-nowrap" data-design-text-token="label-md">' + role.name + '</td>';
+
+          role.perms.forEach(function (mask) {
+            html += '<td class="px-md py-md"><div class="flex items-center gap-xs">';
+            for (let i = 0; i < 4; i++) {
+              const active = mask[i] === '1';
+              html +=
+                '<button type="button" aria-pressed="' + active + '" class="perm-toggle px-xs py-xs rounded-sm text-body-sm font-body transition-colors duration-state-change ' +
+                (active ? 'bg-primary text-on-primary' : 'bg-surface border border-outline text-on-surface-muted') +
+                '">' + labels[i] + '</button>';
+            }
+            html += '</div></td>';
+          });
+          tr.innerHTML = html;
+          tbody.appendChild(tr);
+        });
+
+        tbody.addEventListener('click', function (e) {
+          const btn = e.target.closest('.perm-toggle');
+          if (!btn) return;
+          const active = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', active ? 'false' : 'true');
+          btn.classList.toggle('bg-primary', !active);
+          btn.classList.toggle('text-on-primary', !active);
+          btn.classList.toggle('bg-surface', active);
+          btn.classList.toggle('border', active);
+          btn.classList.toggle('border-outline', active);
+          btn.classList.toggle('text-on-surface-muted', active);
+        });
+      }
+
+      const newRoleBtn = document.getElementById('new-role-btn');
+      const newRoleForm = document.getElementById('new-role-form');
+      if (newRoleBtn && newRoleForm) {
+        newRoleBtn.addEventListener('click', function () {
+          newRoleForm.hidden = !newRoleForm.hidden;
+        });
+        newRoleForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          newRoleForm.hidden = true;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

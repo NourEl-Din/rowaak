@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إنهاء المهمة #TK-1042 — تطبيق الفني | رِواق</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F3B3C',
+        'primary-700': '#0A2B2C',
+        'primary-500': '#1F5C5D',
+        'primary-100': '#DCEAE8',
+        'secondary': '#C9A24B',
+        'secondary-700': '#8A6514',
+        'secondary-100': '#F5EBD2',
+        'surface': '#FBF8F1',
+        'surface-raised': '#FFFFFF',
+        'sand': '#F3EBDA',
+        'sand-300': '#E8DFCB',
+        'on-surface': '#14302F',
+        'on-surface-muted': '#5B6B69',
+        'outline': '#E2D9C6',
+        'on-primary': '#F3EBDA',
+        'success': '#246A5A',
+        'success-100': '#DCEDE7',
+        'warning': '#7A570F',
+        'warning-100': '#F5EBD2',
+        'error': '#A93522',
+        'error-100': '#F6DDD7',
+        'info': '#2F6690',
+        'info-100': '#DCE8F2',
+        'dark-surface': '#0B1F20',
+        'dark-surface-raised': '#12292A',
+        'dark-on-surface': '#EDE6D6',
+        'dark-on-surface-muted': '#9DB0AE',
+        'dark-outline': '#22403F',
+        'dark-success': '#588D81',
+        'dark-warning': '#9A8049',
+        'dark-error': '#C06C5E',
+        'dark-info': '#5D88A8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'numeric': ['"IBM Plex Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-display': ['40px', { lineHeight: '1.25', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '1.3', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '1.4', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.6', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '1.4', fontWeight: '600' }],
+        'numeric-kpi': ['32px', { lineHeight: '1.1', fontWeight: '600' }],
+        'numeric-md': ['15px', { lineHeight: '1.4', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="w-full max-w-[390px] mx-auto min-h-[884px] bg-surface flex flex-col relative pb-[148px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline px-lg py-md flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm min-w-0">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="رجوع إلى تفاصيل المهمة" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-md bg-surface-raised text-on-surface border border-outline shrink-0 hover:bg-sand transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+        </button>
+        <div class="flex flex-col min-w-0">
+          <h1 data-design-text-token="label-md" class="font-label text-label-md text-on-surface">إنهاء المهمة <span class="font-numeric tabular-nums text-primary">#TK-1042</span></h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">تسريب مياه في السقف · محل B-14</span>
+        </div>
+      </div>
+
+      <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-error-100 text-error shrink-0">
+        <span class="material-symbols-outlined text-[15px]">timer</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">متأخر 15 د</span>
+      </span>
+    </header>
+
+    <!-- Main Form -->
+    <main class="flex-1 px-lg pt-lg flex flex-col gap-lg">
+
+      <!-- Mandatory After-Repair Photos (2 thumbnails) -->
+      <section class="bg-surface-raised border border-outline rounded-lg p-lg shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+            صور بعد الإصلاح <span class="text-error">*</span>
+          </h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-success">تم رفع 2 صور</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-sm">
+          <div class="relative rounded-md overflow-hidden border border-outline">
+            <img src="images/image_1.png" alt="صورة بعد الإصلاح 1 — استبدال الوصلة النحاسية" class="w-full h-24 object-cover">
+            <button type="button" aria-label="حذف الصورة الأولى" class="absolute top-xs left-xs w-6 h-6 rounded-full bg-surface-raised text-on-surface border border-outline flex items-center justify-center">
+              <span class="material-symbols-outlined text-[14px]">close</span>
+            </button>
+          </div>
+
+          <div class="relative rounded-md overflow-hidden border border-outline">
+            <img src="images/image_2.png" alt="صورة بعد الإصلاح 2 — إغلاق لوحة السقف" class="w-full h-24 object-cover">
+            <button type="button" aria-label="حذف الصورة الثانية" class="absolute top-xs left-xs w-6 h-6 rounded-full bg-surface-raised text-on-surface border border-outline flex items-center justify-center">
+              <span class="material-symbols-outlined text-[14px]">close</span>
+            </button>
+          </div>
+
+          <button type="button" class="h-24 rounded-md bg-surface border border-dashed border-outline text-primary flex flex-col items-center justify-center gap-xs hover:bg-sand transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]">add_a_photo</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">إضافة</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Late SLA Required Delay Reason -->
+      <section class="bg-error-100/60 border border-error/30 rounded-lg p-lg flex flex-col gap-sm">
+        <div class="flex items-center gap-xs text-error">
+          <span class="material-symbols-outlined text-[18px]">warning</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">تجاوز وقت الاستجابة المحدد (15 دقيقة)</span>
+        </div>
+
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+            سبب التأخير <span class="text-error">*</span>
+          </span>
+          <select class="w-full h-[44px] px-md rounded-md bg-surface-raised text-on-surface border border-outline font-body text-body-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            <option value>اختر سبب التأخير...</option>
+            <option value="parts" selected>انتظار توفر قطعة غيار من المخزن</option>
+            <option value="access">صعوبة الوصول لمصدر التسريب في السقف</option>
+            <option value="tenant">تداخل مع ساعات الذروة داخل المحل</option>
+            <option value="valve">تأخر إغلاق المحبس الرئيسي للمنطقة</option>
+          </select>
+        </label>
+      </section>
+
+      <!-- Completion Notes -->
+      <section class="bg-surface-raised border border-outline rounded-lg p-lg shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col gap-sm">
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">ملاحظات الإصلاح</span>
+          <textarea rows="3" placeholder="اكتب ملخصاً للإصلاح الذي تم..." class="w-full p-md rounded-md bg-surface text-on-surface placeholder:text-on-surface-muted border border-outline font-body text-body-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">تم استبدال الوصلة النحاسية التالفة واختبار الضغط لمدة 15 دقيقة دون أي تسريب.</textarea>
+        </label>
+      </section>
+
+      <!-- Secondary Actions: Suspend Job & Transfer to Another Department -->
+      <section class="flex flex-col gap-sm">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">إجراءات بديلة</span>
+
+        <div class="grid grid-cols-2 gap-sm">
+          <button id="btn-toggle-suspend" type="button" class="h-[44px] px-md rounded-md bg-surface-raised text-warning border border-outline flex items-center justify-center gap-xs hover:bg-sand transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]">pause_circle</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">تعليق المهمة</span>
+          </button>
+
+          <button id="btn-toggle-transfer" type="button" class="h-[44px] px-md rounded-md bg-surface-raised text-primary border border-outline flex items-center justify-center gap-xs hover:bg-sand transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">تحويل لقسم آخر</span>
+          </button>
+        </div>
+
+        <!-- Inline Panel: Suspend Job (Reason + Expected Resume Date) -->
+        <div id="panel-suspend" class="bg-sand border border-outline rounded-lg p-lg flex flex-col gap-md" hidden>
+          <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface">تفاصيل تعليق المهمة</h3>
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">سبب التعليق <span class="text-error">*</span></span>
+            <input type="text" placeholder="مثال: بانتظار توريد محبس خاص..." class="w-full h-[44px] px-md rounded-md bg-surface-raised text-on-surface placeholder:text-on-surface-muted border border-outline font-body text-body-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">تاريخ الاستئناف المتوقع <span class="text-error">*</span></span>
+            <input type="date" dir="ltr" value="2026-12-18" class="w-full h-[44px] px-md rounded-md bg-surface-raised text-on-surface border border-outline font-numeric text-body-sm text-right focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+        </div>
+
+        <!-- Inline Panel: Transfer to Another Department (Reason + Department) -->
+        <div id="panel-transfer" class="bg-sand border border-outline rounded-lg p-lg flex flex-col gap-md" hidden>
+          <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface">تحويل لقسم آخر</h3>
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">القسم المختص</span>
+            <select class="w-full h-[44px] px-md rounded-md bg-surface-raised text-on-surface border border-outline font-body text-body-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="electrical">قسم الكهرباء</option>
+              <option value="ac">قسم التكييف</option>
+              <option value="civil">الأعمال المدنية والجبس</option>
+              <option value="escalators">المصاعد والسلالم</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">سبب التحويل <span class="text-error">*</span></span>
+            <input type="text" placeholder="اكتب سبب التحويل للقسم..." class="w-full h-[44px] px-md rounded-md bg-surface-raised text-on-surface placeholder:text-on-surface-muted border border-outline font-body text-body-sm focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Persistent Floating Corner Buttons: Customer Service & Red SOS -->
+    <div class="fixed bottom-[84px] left-lg z-30 flex flex-col items-start gap-sm">
+      <button type="button" aria-label="خدمة العملاء" class="h-[44px] px-md rounded-full bg-surface-raised text-primary border border-outline shadow-[0_16px_40px_rgba(15,59,60,0.18)] flex items-center gap-xs hover:bg-sand transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]">support_agent</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">خدمة العملاء</span>
+      </button>
+
+      <button type="button" aria-label="نداء طوارئ SOS" class="h-[44px] px-md rounded-full bg-error text-surface-raised shadow-[0_16px_40px_rgba(15,59,60,0.18)] flex items-center gap-xs hover:opacity-90 transition-opacity duration-state-change">
+        <span class="material-symbols-outlined text-[18px]">emergency</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">SOS طوارئ</span>
+      </button>
+    </div>
+
+    <!-- Fixed Primary Submit Button -->
+    <footer class="fixed bottom-0 inset-x-0 mx-auto w-full max-w-[390px] bg-surface-raised border-t border-outline px-lg py-md z-20">
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full h-[48px] px-lg rounded-md bg-primary text-on-primary font-label text-label-md flex items-center justify-center gap-sm hover:bg-primary-500 transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]">task_alt</span>
+        <span data-design-text-token="label-md">إرسال للتحقق</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const btnSuspend = document.getElementById('btn-toggle-suspend');
+      const btnTransfer = document.getElementById('btn-toggle-transfer');
+      const panelSuspend = document.getElementById('panel-suspend');
+      const panelTransfer = document.getElementById('panel-transfer');
+
+      btnSuspend.addEventListener('click', () => {
+        const willShow = panelSuspend.hidden;
+        panelSuspend.hidden = !willShow;
+        panelTransfer.hidden = true;
+      });
+
+      btnTransfer.addEventListener('click', () => {
+        const willShow = panelTransfer.hidden;
+        panelTransfer.hidden = !willShow;
+        panelSuspend.hidden = true;
+      });
+    })();
+  </script>
+
+
+</body></html>

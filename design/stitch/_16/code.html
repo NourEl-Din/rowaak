@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إصدار مخالفة — مفتش الجودة | رِواق</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F3B3C',
+        'primary-700': '#0A2B2C',
+        'primary-500': '#1F5C5D',
+        'primary-100': '#DCEAE8',
+        'secondary': '#C9A24B',
+        'secondary-700': '#8A6514',
+        'secondary-100': '#F5EBD2',
+        'surface': '#FBF8F1',
+        'surface-raised': '#FFFFFF',
+        'sand': '#F3EBDA',
+        'sand-300': '#E8DFCB',
+        'on-surface': '#14302F',
+        'on-surface-muted': '#5B6B69',
+        'outline': '#E2D9C6',
+        'on-primary': '#F3EBDA',
+        'success': '#246A5A',
+        'success-100': '#DCEDE7',
+        'warning': '#7A570F',
+        'warning-100': '#F5EBD2',
+        'error': '#A93522',
+        'error-100': '#F6DDD7',
+        'info': '#2F6690',
+        'info-100': '#DCE8F2',
+        'dark-surface': '#0B1F20',
+        'dark-surface-raised': '#12292A',
+        'dark-on-surface': '#EDE6D6',
+        'dark-on-surface-muted': '#9DB0AE',
+        'dark-outline': '#22403F',
+        'dark-success': '#588D81',
+        'dark-warning': '#9A8049',
+        'dark-error': '#C06C5E',
+        'dark-info': '#5D88A8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'numeric': ['"IBM Plex Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-display': ['40px', { lineHeight: '1.25', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '1.3', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '1.4', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.6', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '1.4', fontWeight: '600' }],
+        'numeric-kpi': ['32px', { lineHeight: '1.1', fontWeight: '600' }],
+        'numeric-md': ['15px', { lineHeight: '1.4', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="w-full max-w-[390px] mx-auto min-h-[884px] bg-surface flex flex-col relative pb-[100px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline px-lg py-md flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="رجوع" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-md bg-surface-raised text-on-surface border border-outline shrink-0 hover:bg-sand transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+        </button>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">إصدار مخالفة</h1>
+      </div>
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">لائحة المخالفات</span>
+    </header>
+
+    <!-- Main Form -->
+    <main class="flex-1 px-lg pt-lg flex flex-col gap-lg">
+
+      <!-- Select Tenant / Unit -->
+      <section class="flex flex-col gap-xs">
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">المستأجر والوحدة</span>
+          <select class="w-full h-[44px] px-md rounded-md bg-surface-raised text-on-surface border border-outline font-body text-body-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="G-03" selected>كافيه ليالي · G-03</option>
+            <option value="B-14">متجر النخيل للأزياء · B-14</option>
+            <option value="F-02">مطعم الديوان · F-02</option>
+            <option value="A-08">بصريات الرؤية · A-08</option>
+          </select>
+        </label>
+      </section>
+
+      <!-- Violation Type -->
+      <section class="flex flex-col gap-sm">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">نوع المخالفة</span>
+        <div id="violation-list" class="grid grid-cols-1 gap-sm">
+          <button type="button" data-amount="2,000 ج.م" class="violation-btn w-full p-md rounded-md bg-primary-100 text-primary border-2 border-primary flex items-center justify-between transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">سد مخرج طوارئ</span>
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums">2,000 ج.م</span>
+          </button>
+
+          <button type="button" data-amount="1,000 ج.م" class="violation-btn w-full p-md rounded-md bg-surface-raised text-on-surface border border-outline flex items-center justify-between hover:bg-sand transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">لافتة غير مصرح بها</span>
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md text-on-surface-muted tabular-nums">1,000 ج.م</span>
+          </button>
+
+          <button type="button" data-amount="500 ج.م" class="violation-btn w-full p-md rounded-md bg-surface-raised text-on-surface border border-outline flex items-center justify-between hover:bg-sand transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">تأخر فتح المحل</span>
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md text-on-surface-muted tabular-nums">500 ج.م</span>
+          </button>
+
+          <button type="button" data-amount="1,500 ج.م" class="violation-btn w-full p-md rounded-md bg-surface-raised text-on-surface border border-outline flex items-center justify-between hover:bg-sand transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">التخلص الخاطئ من القمامة</span>
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md text-on-surface-muted tabular-nums">1,500 ج.م</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Auto-filled Fine Amount -->
+      <section class="bg-sand border border-outline rounded-lg p-lg flex items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">قيمة الغرامة المقررة</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">تُحتسب تلقائياً من جدول الغرامات</span>
+        </div>
+        <span id="fine-amount" data-design-text-token="numeric-md" class="px-lg py-sm rounded-md bg-surface-raised border border-outline text-error font-numeric text-numeric-md tabular-nums">2,000 ج.م</span>
+      </section>
+
+      <!-- Mandatory Photo Evidence -->
+      <section class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+            صورة الإثبات <span class="text-error">*</span>
+          </span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-success">تم إرفاق صورة</span>
+        </div>
+
+        <div class="relative rounded-lg overflow-hidden border border-outline">
+          <img src="images/image_1.png" alt="إثبات مخالفة سد مخرج الطوارئ بكراتين البضائع" class="w-full h-40 object-cover">
+          <button type="button" class="absolute bottom-sm left-sm px-md py-xs rounded-md bg-surface-raised text-primary border border-outline flex items-center gap-xs hover:bg-sand">
+            <span class="material-symbols-outlined text-[16px]">photo_camera</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">إعادة الالتقاط</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Notes -->
+      <section class="flex flex-col gap-xs">
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">ملاحظات المفتش</span>
+          <textarea rows="3" placeholder="أضف تفاصيل المخالفة أو التنبيهات..." class="w-full p-md rounded-md bg-surface-raised text-on-surface placeholder:text-on-surface-muted border border-outline font-body text-body-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">تكديس كراتين توريد أمام مخرج الطوارئ الخلفي رقم 3، وتم تنبيه مدير الفرع بإزالتها فوراً.</textarea>
+        </label>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Primary Button -->
+    <footer class="fixed bottom-0 inset-x-0 mx-auto w-full max-w-[390px] bg-surface-raised border-t border-outline px-lg py-md z-20">
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full h-[48px] px-lg rounded-md bg-primary text-on-primary flex items-center justify-center gap-sm hover:bg-primary-500 transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]">gavel</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">إصدار المخالفة</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const btns = document.querySelectorAll('.violation-btn');
+      const fineAmount = document.getElementById('fine-amount');
+
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('bg-primary-100', active);
+            b.classList.toggle('text-primary', active);
+            b.classList.toggle('border-2', active);
+            b.classList.toggle('border-primary', active);
+            b.classList.toggle('bg-surface-raised', !active);
+            b.classList.toggle('text-on-surface', !active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-outline', !active);
+          });
+          fineAmount.textContent = btn.getAttribute('data-amount');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

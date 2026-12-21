@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بلاغ جديد — مفتش الجودة | رِواق</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F3B3C',
+        'primary-700': '#0A2B2C',
+        'primary-500': '#1F5C5D',
+        'primary-100': '#DCEAE8',
+        'secondary': '#C9A24B',
+        'secondary-700': '#8A6514',
+        'secondary-100': '#F5EBD2',
+        'surface': '#FBF8F1',
+        'surface-raised': '#FFFFFF',
+        'sand': '#F3EBDA',
+        'sand-300': '#E8DFCB',
+        'on-surface': '#14302F',
+        'on-surface-muted': '#5B6B69',
+        'outline': '#E2D9C6',
+        'on-primary': '#F3EBDA',
+        'success': '#246A5A',
+        'success-100': '#DCEDE7',
+        'warning': '#7A570F',
+        'warning-100': '#F5EBD2',
+        'error': '#A93522',
+        'error-100': '#F6DDD7',
+        'info': '#2F6690',
+        'info-100': '#DCE8F2',
+        'dark-surface': '#0B1F20',
+        'dark-surface-raised': '#12292A',
+        'dark-on-surface': '#EDE6D6',
+        'dark-on-surface-muted': '#9DB0AE',
+        'dark-outline': '#22403F',
+        'dark-success': '#588D81',
+        'dark-warning': '#9A8049',
+        'dark-error': '#C06C5E',
+        'dark-info': '#5D88A8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'numeric': ['"IBM Plex Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-display': ['40px', { lineHeight: '1.25', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '1.3', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '1.4', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.6', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '1.4', fontWeight: '600' }],
+        'numeric-kpi': ['32px', { lineHeight: '1.1', fontWeight: '600' }],
+        'numeric-md': ['15px', { lineHeight: '1.4', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="w-full max-w-[390px] mx-auto min-h-[884px] bg-surface flex flex-col relative pb-[100px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline px-lg py-md flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="رجوع إلى جولة التفتيش" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-md bg-surface-raised text-on-surface border border-outline shrink-0 hover:bg-sand transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+        </button>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">بلاغ جديد</h1>
+      </div>
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">جولة المساء</span>
+    </header>
+
+    <!-- Form Content -->
+    <main class="flex-1 px-lg pt-lg flex flex-col gap-lg">
+
+      <!-- 1. Mandatory Camera Photo First -->
+      <section class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+            صورة الملاحظة <span class="text-error">*</span>
+          </span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">إلزامي قبل الإرسال</span>
+        </div>
+
+        <button type="button" class="w-full min-h-[140px] rounded-lg bg-sand border-2 border-dashed border-primary/40 flex flex-col items-center justify-center gap-sm p-lg hover:bg-sand-300 transition-colors duration-state-change">
+          <div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]">photo_camera</span>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary">التقاط صورة بالكاميرا</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">اضغط لفتح الكاميرا وتوثيق المشكلة</span>
+        </button>
+      </section>
+
+      <!-- 2. Searchable Zone / Unit with Recent Zones -->
+      <section class="flex flex-col gap-sm">
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">المنطقة أو الوحدة</span>
+          <div class="relative flex items-center w-full">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted absolute right-md pointer-events-none" aria-hidden="true">search</span>
+            <input type="text" value="محل B-14 · الدور الأرضي" placeholder="ابحث عن المنطقة أو رقم المحل..." class="w-full h-[44px] pr-3xl pl-md rounded-md bg-surface-raised text-on-surface placeholder:text-on-surface-muted border border-outline font-body text-body-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </label>
+
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">المناطق الأخيرة:</span>
+          <div class="flex flex-wrap gap-xs">
+            <button type="button" class="px-md py-xs rounded-full bg-primary-100 text-primary border border-primary font-body text-body-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">محل B-14</span>
+            </button>
+            <button type="button" class="px-md py-xs rounded-full bg-surface-raised text-on-surface border border-outline font-body text-body-sm hover:bg-sand">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">كافيه ليالي · G-03</span>
+            </button>
+            <button type="button" class="px-md py-xs rounded-full bg-surface-raised text-on-surface border border-outline font-body text-body-sm hover:bg-sand">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">بوابة 2 · الدور الأرضي</span>
+            </button>
+            <button type="button" class="px-md py-xs rounded-full bg-surface-raised text-on-surface border border-outline font-body text-body-sm hover:bg-sand">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">ردهة المطاعم F-02</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Department Chips -->
+      <section class="flex flex-col gap-sm">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">القسم المختص</span>
+        <div id="dept-chips" class="flex flex-wrap gap-sm">
+          <button type="button" data-active="true" class="dept-chip px-md py-sm rounded-full bg-primary-100 text-primary border border-primary transition-colors duration-state-change">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">تكييف</span>
+          </button>
+          <button type="button" data-active="false" class="dept-chip px-md py-sm rounded-full bg-surface-raised text-on-surface border border-outline hover:bg-sand transition-colors duration-state-change">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">كهرباء</span>
+          </button>
+          <button type="button" data-active="false" class="dept-chip px-md py-sm rounded-full bg-surface-raised text-on-surface border border-outline hover:bg-sand transition-colors duration-state-change">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">سلالم ومصاعد</span>
+          </button>
+          <button type="button" data-active="false" class="dept-chip px-md py-sm rounded-full bg-surface-raised text-on-surface border border-outline hover:bg-sand transition-colors duration-state-change">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">سباكة</span>
+          </button>
+          <button type="button" data-active="false" class="dept-chip px-md py-sm rounded-full bg-surface-raised text-on-surface border border-outline hover:bg-sand transition-colors duration-state-change">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">نظافة</span>
+          </button>
+          <button type="button" data-active="false" class="dept-chip px-md py-sm rounded-full bg-surface-raised text-on-surface border border-outline hover:bg-sand transition-colors duration-state-change">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">مدني</span>
+          </button>
+          <button type="button" data-active="false" class="dept-chip px-md py-sm rounded-full bg-surface-raised text-on-surface border border-outline hover:bg-sand transition-colors duration-state-change">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">مكافحة حشرات</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. Urgency with SLA Hint -->
+      <section class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">درجة الأهمية</span>
+          <span id="sla-hint" data-design-text-token="body-sm" class="px-sm py-xs rounded-full bg-error-100 text-error font-body text-body-sm tabular-nums">إصلاح خلال 2 س</span>
+        </div>
+
+        <div id="urgency-group" class="grid grid-cols-3 gap-sm">
+          <button type="button" data-sla="إصلاح خلال 2 س" data-badge="bg-error-100 text-error" class="urgency-btn h-[44px] rounded-md bg-error-100 text-error border-2 border-error flex items-center justify-center transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">عالية</span>
+          </button>
+
+          <button type="button" data-sla="إصلاح خلال 6 س" data-badge="bg-warning-100 text-warning" class="urgency-btn h-[44px] rounded-md bg-surface-raised text-on-surface border border-outline flex items-center justify-center hover:bg-sand transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">متوسطة</span>
+          </button>
+
+          <button type="button" data-sla="إصلاح خلال 24 س" data-badge="bg-primary-100 text-primary" class="urgency-btn h-[44px] rounded-md bg-surface-raised text-on-surface border border-outline flex items-center justify-center hover:bg-sand transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">منخفضة</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Submit Button -->
+    <footer class="fixed bottom-0 inset-x-0 mx-auto w-full max-w-[390px] bg-surface-raised border-t border-outline px-lg py-md z-20">
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full h-[48px] px-lg rounded-md bg-primary text-on-primary flex items-center justify-center gap-sm hover:bg-primary-500 transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]">send</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">إرسال البلاغ</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const deptChips = document.querySelectorAll('.dept-chip');
+      deptChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          deptChips.forEach((c) => {
+            const active = c === chip;
+            c.classList.toggle('bg-primary-100', active);
+            c.classList.toggle('text-primary', active);
+            c.classList.toggle('border-primary', active);
+            c.classList.toggle('bg-surface-raised', !active);
+            c.classList.toggle('text-on-surface', !active);
+            c.classList.toggle('border-outline', !active);
+          });
+        });
+      });
+
+      const urgencyBtns = document.querySelectorAll('.urgency-btn');
+      const slaHint = document.getElementById('sla-hint');
+      urgencyBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          slaHint.textContent = btn.getAttribute('data-sla');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

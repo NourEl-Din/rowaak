@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>متابعة البلاغ #TK-1042 — كافيه ليالي | رِواق</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F3B3C',
+        'primary-700': '#0A2B2C',
+        'primary-500': '#1F5C5D',
+        'primary-100': '#DCEAE8',
+        'secondary': '#C9A24B',
+        'secondary-700': '#8A6514',
+        'secondary-100': '#F5EBD2',
+        'surface': '#FBF8F1',
+        'surface-raised': '#FFFFFF',
+        'sand': '#F3EBDA',
+        'sand-300': '#E8DFCB',
+        'on-surface': '#14302F',
+        'on-surface-muted': '#5B6B69',
+        'outline': '#E2D9C6',
+        'on-primary': '#F3EBDA',
+        'success': '#246A5A',
+        'success-100': '#DCEDE7',
+        'warning': '#7A570F',
+        'warning-100': '#F5EBD2',
+        'error': '#A93522',
+        'error-100': '#F6DDD7',
+        'info': '#2F6690',
+        'info-100': '#DCE8F2',
+        'dark-surface': '#0B1F20',
+        'dark-surface-raised': '#12292A',
+        'dark-on-surface': '#EDE6D6',
+        'dark-on-surface-muted': '#9DB0AE',
+        'dark-outline': '#22403F',
+        'dark-success': '#588D81',
+        'dark-warning': '#9A8049',
+        'dark-error': '#C06C5E',
+        'dark-info': '#5D88A8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'numeric': ['"IBM Plex Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-display': ['40px', { lineHeight: '1.25', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '1.3', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '1.4', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.6', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '1.4', fontWeight: '600' }],
+        'numeric-kpi': ['32px', { lineHeight: '1.1', fontWeight: '600' }],
+        'numeric-md': ['15px', { lineHeight: '1.4', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="w-full max-w-[390px] mx-auto min-h-[884px] bg-surface flex flex-col justify-between relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="bg-surface-raised border-b border-outline px-lg py-md flex items-center justify-between">
+      <div class="flex items-center gap-sm">
+        <a href="#requests" aria-label="رجوع" class="w-10 h-10 rounded-md flex items-center justify-center text-primary hover:bg-sand">
+          <span class="material-symbols-outlined text-[22px]">arrow_forward</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">متابعة البلاغ</h1>
+          <span data-design-text-token="body-sm" class="font-numeric text-body-sm tabular-nums text-on-surface-muted">#TK-1042 · G-03</span>
+        </div>
+      </div>
+      <span data-design-text-token="body-sm" class="px-md py-xs rounded-full bg-warning-100 text-warning font-body text-body-sm">قيد التنفيذ</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-lg py-lg pb-24 flex flex-col gap-lg">
+
+      <!-- Ticket Summary -->
+      <section class="bg-surface-raised border border-outline rounded-lg p-md flex flex-col gap-xs shadow-[0_1px_2px_rgba(15,59,60,0.06)]">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">تسريب مياه في السقف</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">سباكة · فُتح اليوم 09:45</span>
+      </section>
+
+      <!-- Assigned Technician Card with ETA -->
+      <section class="bg-surface-raised border border-outline rounded-lg p-md shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0">
+            <span data-design-text-token="label-md">أس</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">أحمد السعيد</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">فني صيانة</span>
+            <span data-design-text-token="body-sm" class="inline-flex items-center gap-xs px-sm rounded-full bg-warning-100 text-warning font-body text-body-sm w-fit">خلال 20 دقيقة</span>
+          </div>
+        </div>
+        <button type="button" aria-label="اتصال بالفني" class="w-11 h-11 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]">call</span>
+        </button>
+      </section>
+
+      <!-- Vertical Status Timeline -->
+      <section class="bg-surface-raised border border-outline rounded-lg p-lg shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col gap-md">
+        <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface">حالة الطلب</h2>
+
+        <div class="flex flex-col gap-md">
+          <!-- Step 1: Done -->
+          <div class="flex items-start gap-md">
+            <div class="w-7 h-7 rounded-full bg-success text-surface-raised flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]">check</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">تم استلام البلاغ</span>
+              <span data-design-text-token="body-sm" class="font-numeric text-body-sm tabular-nums text-on-surface-muted">09:45</span>
+            </div>
+          </div>
+
+          <!-- Step 2: Done -->
+          <div class="flex items-start gap-md">
+            <div class="w-7 h-7 rounded-full bg-success text-surface-raised flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]">check</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">تم تعيين الفني أحمد السعيد</span>
+              <span data-design-text-token="body-sm" class="font-numeric text-body-sm tabular-nums text-on-surface-muted">09:57</span>
+            </div>
+          </div>
+
+          <!-- Step 3: Current -->
+          <div class="flex items-start gap-md">
+            <div class="w-7 h-7 rounded-full bg-primary text-on-primary ring-4 ring-secondary/40 flex items-center justify-center font-numeric text-body-sm shrink-0">3</div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary">الفني في الطريق إليك</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">الوصول المتوقع خلال 20 دقيقة</span>
+            </div>
+          </div>
+
+          <!-- Step 4: Upcoming -->
+          <div class="flex items-start gap-md">
+            <div class="w-7 h-7 rounded-full bg-sand border border-outline text-on-surface-muted flex items-center justify-center font-numeric text-body-sm shrink-0">4</div>
+            <div class="flex flex-col">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">إتمام الإصلاح</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rating Stars (After Completion) -->
+      <section class="bg-sand/70 border border-outline rounded-lg p-lg flex flex-col items-center gap-sm text-center">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">تقييم الخدمة بعد الانتهاء</span>
+        <div class="flex items-center gap-sm" role="group" aria-label="تقييم من 5 نجوم">
+          <button type="button" class="star-btn text-secondary" aria-label="نجمة 1">
+            <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+          </button>
+          <button type="button" class="star-btn text-secondary" aria-label="نجمة 2">
+            <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+          </button>
+          <button type="button" class="star-btn text-secondary" aria-label="نجمة 3">
+            <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+          </button>
+          <button type="button" class="star-btn text-secondary" aria-label="نجمة 4">
+            <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+          </button>
+          <button type="button" class="star-btn text-on-surface-muted" aria-label="نجمة 5">
+            <span class="material-symbols-outlined text-[28px]">star</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation (5 items) -->
+    <nav aria-label="التنقل السفلي" class="fixed bottom-0 inset-x-0 mx-auto w-full max-w-[390px] bg-surface-raised border-t border-outline px-sm py-xs grid grid-cols-5 items-center z-20">
+      <a href="#home" class="h-[48px] flex flex-col items-center justify-center gap-xs text-on-surface-muted">
+        <span class="material-symbols-outlined text-[22px]">home</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">الرئيسية</span>
+      </a>
+      <a href="#requests" aria-current="page" class="h-[48px] flex flex-col items-center justify-center gap-xs text-primary">
+        <span class="material-symbols-outlined text-[22px] text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;">receipt_long</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">طلباتي</span>
+      </a>
+      <a href="#permits" class="h-[48px] flex flex-col items-center justify-center gap-xs text-on-surface-muted">
+        <span class="material-symbols-outlined text-[22px]">assignment</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">التصاريح</span>
+      </a>
+      <a href="#notifications" class="h-[48px] flex flex-col items-center justify-center gap-xs text-on-surface-muted">
+        <span class="material-symbols-outlined text-[22px]">notifications</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">الإشعارات</span>
+      </a>
+      <a href="#profile" class="h-[48px] flex flex-col items-center justify-center gap-xs text-on-surface-muted">
+        <span class="material-symbols-outlined text-[22px]">person</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">حسابي</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+
+</body></html>

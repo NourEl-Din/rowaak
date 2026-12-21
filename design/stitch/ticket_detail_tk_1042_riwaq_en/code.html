@@ -1,0 +1,544 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ticket Detail #TK-1042 — Riwaq | Al Nakheel Mall</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F3B3C',
+        'primary-700': '#0A2B2C',
+        'primary-500': '#1F5C5D',
+        'primary-100': '#DCEAE8',
+        'secondary': '#C9A24B',
+        'secondary-700': '#8A6514',
+        'secondary-100': '#F5EBD2',
+        'surface': '#FBF8F1',
+        'surface-raised': '#FFFFFF',
+        'sand': '#F3EBDA',
+        'sand-300': '#E8DFCB',
+        'on-surface': '#14302F',
+        'on-surface-muted': '#5B6B69',
+        'outline': '#E2D9C6',
+        'on-primary': '#F3EBDA',
+        'success': '#246A5A',
+        'success-100': '#DCEDE7',
+        'warning': '#7A570F',
+        'warning-100': '#F5EBD2',
+        'error': '#A93522',
+        'error-100': '#F6DDD7',
+        'info': '#2F6690',
+        'info-100': '#DCE8F2',
+        'dark-surface': '#0B1F20',
+        'dark-surface-raised': '#12292A',
+        'dark-on-surface': '#EDE6D6',
+        'dark-on-surface-muted': '#9DB0AE',
+        'dark-outline': '#22403F',
+        'dark-success': '#588D81',
+        'dark-warning': '#9A8049',
+        'dark-error': '#C06C5E',
+        'dark-info': '#5D88A8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Noto Kufi Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'numeric': ['"IBM Plex Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-display': ['40px', { lineHeight: '1.25', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '1.3', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '1.4', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.6', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '1.4', fontWeight: '600' }],
+        'numeric-kpi': ['32px', { lineHeight: '1.1', fontWeight: '600' }],
+        'numeric-md': ['15px', { lineHeight: '1.4', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-numeric antialiased">
+
+  <div class="w-full min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar (LTR Navigation Shell — active: Tickets & Maintenance) -->
+    <aside class="hidden lg:flex w-[264px] shrink-0 min-h-[1024px] bg-primary text-on-primary flex-col justify-between border-r border-primary-700" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-xl p-xl">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-md pb-md border-b border-primary-500/40">
+          <div class="w-10 h-10 rounded-md bg-primary-700 border border-secondary/40 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-secondary" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M6 28V15C6 9.5 11 4.5 16 2C21 4.5 26 9.5 26 15V28" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M11 28V17C11 13.5 13.5 10.5 16 9C18.5 10.5 21 13.5 21 17V28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-numeric text-headline-md text-on-primary leading-tight">Riwaq</span>
+            <span data-design-text-token="body-sm" class="font-numeric text-body-sm text-on-primary/70">Operations Console</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-xs">
+          <a href="#dashboard" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;">dashboard</span>
+            <span data-design-text-token="body-md" class="font-numeric text-body-md">Dashboard</span>
+          </a>
+
+          <a href="#tickets" aria-current="page" class="relative flex items-center justify-between px-md py-md rounded-md bg-primary-700 text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="absolute left-0 top-2 bottom-2 w-1 rounded-full bg-secondary"></span>
+            <div class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[20px] text-secondary" style="font-variation-settings: &#39;wght&#39; 300;">build</span>
+              <span data-design-text-token="label-md" class="font-numeric text-label-md">Tickets &amp; Maintenance</span>
+            </div>
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums px-sm rounded-full bg-primary text-secondary">27</span>
+          </a>
+
+          <a href="#tenants" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;">storefront</span>
+            <span data-design-text-token="body-md" class="font-numeric text-body-md">Tenants</span>
+          </a>
+
+          <a href="#permits" class="flex items-center justify-between px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;">assignment</span>
+              <span data-design-text-token="body-md" class="font-numeric text-body-md">Permits &amp; Requests</span>
+            </div>
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums px-sm rounded-full bg-primary-700 text-on-primary/90">9</span>
+          </a>
+
+          <a href="#staff" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;">badge</span>
+            <span data-design-text-token="body-md" class="font-numeric text-body-md">Staff &amp; Attendance</span>
+          </a>
+
+          <a href="#security" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;">shield</span>
+            <span data-design-text-token="body-md" class="font-numeric text-body-md">Security &amp; Fines</span>
+          </a>
+
+          <a href="#reports" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;">bar_chart</span>
+            <span data-design-text-token="body-md" class="font-numeric text-body-md">Reports</span>
+          </a>
+
+          <a href="#settings" class="flex items-center gap-md px-md py-md rounded-md text-on-primary/80 hover:bg-primary-500/40 hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;">settings</span>
+            <span data-design-text-token="body-md" class="font-numeric text-body-md">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Shift Status Footer -->
+      <div class="p-xl border-t border-primary-500/40">
+        <div class="p-md rounded-md bg-primary-700/70 flex items-center justify-between">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-md" class="font-numeric text-label-md text-on-primary">Morning Shift</span>
+            <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-primary/70">08:00 - 16:00</span>
+          </div>
+          <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+      <!-- Top Header Bar -->
+      <header class="w-full bg-surface-raised border-b border-outline px-xl py-md">
+        <div class="w-full max-w-[1440px] mx-auto flex items-center justify-between gap-lg">
+
+          <!-- Left Side (LTR Start): Property Switcher & Search -->
+          <div class="flex items-center gap-lg flex-1 min-w-0">
+            <button type="button" class="inline-flex items-center gap-sm h-[44px] px-md rounded-md bg-sand text-on-surface border border-outline font-numeric text-label-md transition-colors duration-state-change ease-state-change hover:bg-sand-300 shrink-0">
+              <span class="material-symbols-outlined text-[18px] text-primary">domain</span>
+              <span data-design-text-token="label-md">Al Nakheel Mall ▾</span>
+            </button>
+
+            <div class="relative flex items-center w-full max-w-md">
+              <span class="material-symbols-outlined text-[20px] text-on-surface-muted absolute left-md pointer-events-none">search</span>
+              <input type="search" placeholder="Search ticket, unit like B-14, or tenant..." class="w-full h-[44px] pl-3xl pr-md rounded-md bg-surface text-on-surface placeholder:text-on-surface-muted border border-outline font-numeric text-body-md transition-colors duration-state-change ease-state-change focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+          </div>
+
+          <!-- Right Side (LTR End): Notifications & User Menu -->
+          <div class="flex items-center gap-lg shrink-0">
+            <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-[44px] h-[44px] rounded-md bg-surface text-on-surface border border-outline hover:bg-sand transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[22px]">notifications</span>
+              <span data-design-text-token="body-sm" class="absolute -top-1 -right-1 min-w-[20px] h-[20px] px-xs rounded-full bg-error text-surface-raised font-numeric text-body-sm tabular-nums flex items-center justify-center">5</span>
+            </button>
+
+            <div class="flex items-center gap-md pl-md border-l border-outline">
+              <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-numeric text-label-md shrink-0">
+                <span data-design-text-token="label-md">TM</span>
+              </div>
+              <div class="hidden sm:flex flex-col">
+                <span data-design-text-token="label-md" class="font-numeric text-label-md text-on-surface leading-tight">Tarek Mansour</span>
+                <span data-design-text-token="body-sm" class="font-numeric text-body-sm text-on-surface-muted">Operations Director</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </header>
+
+      <!-- Main Ticket Detail Content -->
+      <main class="w-full max-w-[1440px] mx-auto px-xl py-xl flex flex-col gap-xl flex-1">
+
+        <!-- Contextual Back Header -->
+        <section class="flex flex-col gap-md">
+          <a href="#tickets" class="inline-flex items-center gap-xs text-primary hover:text-primary-500 font-numeric text-label-md w-fit transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+            <span data-design-text-token="label-md">Back to Tickets &amp; Maintenance</span>
+          </a>
+
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <div class="flex flex-wrap items-center gap-md">
+              <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums px-md py-xs rounded-md bg-sand border border-outline text-on-surface">#TK-1042</span>
+              <h1 data-design-text-token="headline-lg" class="font-numeric text-headline-lg text-on-surface">Ceiling Water Leak · Unit B-14 · Ground Floor</h1>
+            </div>
+            <span data-design-text-token="label-md" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-100 text-primary font-numeric text-label-md">In Progress</span>
+          </div>
+        </section>
+
+        <!-- Two-Column Detail Grid -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+          <!-- Left Column (Main) -->
+          <div class="lg:col-span-7 flex flex-col gap-xl min-w-0">
+
+            <!-- Status Stepper Card -->
+            <article class="bg-surface-raised border border-outline rounded-lg p-[20px] shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col gap-md">
+              <h2 data-design-text-token="label-md" class="font-numeric text-label-md text-on-surface-muted">Ticket Lifecycle</h2>
+              <div class="grid grid-cols-5 gap-sm items-start">
+                <!-- Step 1: Done -->
+                <div class="flex flex-col items-center gap-xs text-center">
+                  <div class="w-8 h-8 rounded-full bg-success text-surface-raised flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[18px]">check</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-numeric text-body-sm text-on-surface">Received</span>
+                </div>
+                <!-- Step 2: Done -->
+                <div class="flex flex-col items-center gap-xs text-center">
+                  <div class="w-8 h-8 rounded-full bg-success text-surface-raised flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[18px]">check</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-numeric text-body-sm text-on-surface">Assigned</span>
+                </div>
+                <!-- Step 3: Current (Highlighted) -->
+                <div class="flex flex-col items-center gap-xs text-center">
+                  <div class="w-8 h-8 rounded-full bg-primary text-on-primary ring-4 ring-secondary/40 flex items-center justify-center font-numeric text-body-sm tabular-nums">
+                    3
+                  </div>
+                  <span data-design-text-token="label-md" class="font-numeric text-label-md text-primary">In Progress</span>
+                </div>
+                <!-- Step 4: Upcoming -->
+                <div class="flex flex-col items-center gap-xs text-center">
+                  <div class="w-8 h-8 rounded-full bg-sand border border-outline text-on-surface-muted flex items-center justify-center font-numeric text-body-sm tabular-nums">
+                    4
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-numeric text-body-sm text-on-surface-muted">Resolved</span>
+                </div>
+                <!-- Step 5: Upcoming -->
+                <div class="flex flex-col items-center gap-xs text-center">
+                  <div class="w-8 h-8 rounded-full bg-sand border border-outline text-on-surface-muted flex items-center justify-center font-numeric text-body-sm tabular-nums">
+                    5
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-numeric text-body-sm text-on-surface-muted">Closed</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Tenant Description & 3 Photo Thumbnails -->
+            <article class="bg-surface-raised border border-outline rounded-lg p-[20px] shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col gap-lg">
+              <header class="flex items-center justify-between">
+                <h2 data-design-text-token="headline-md" class="font-numeric text-headline-md text-on-surface">Description &amp; Attached Photos</h2>
+                <span data-design-text-token="body-sm" class="font-numeric text-body-sm text-on-surface-muted">3 photos</span>
+              </header>
+
+              <p data-design-text-token="body-md" class="font-numeric text-body-md text-on-surface text-pretty">
+                Continuous water leak noticed from the suspended ceiling above the front display corner in Unit B-14 since 09:30 AM, causing water pooling on the marble floor near the entrance. A temporary caution barrier has been placed until the maintenance team arrives.
+              </p>
+
+              <div class="grid grid-cols-3 gap-md">
+                <div class="flex flex-col gap-xs">
+                  <img src="images/image_1.png" alt="Ceiling leak photo in Unit B-14" class="w-full h-36 object-cover rounded-md border border-outline">
+                  <span data-design-text-token="body-sm" class="font-numeric text-body-sm text-on-surface-muted">False Ceiling — 09:42</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <img src="images/image_2.png" alt="Chilled water pipe inspection above ceiling" class="w-full h-36 object-cover rounded-md border border-outline">
+                  <span data-design-text-token="body-sm" class="font-numeric text-body-sm text-on-surface-muted">Access Hatch — 10:14</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <img src="images/image_3.png" alt="Water pooling on store floor" class="w-full h-36 object-cover rounded-md border border-outline">
+                  <span data-design-text-token="body-sm" class="font-numeric text-body-sm text-on-surface-muted">Entrance Floor — 09:43</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- SLA Panel -->
+            <article class="bg-surface-raised border border-outline rounded-lg p-[20px] shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col gap-lg">
+              <h2 data-design-text-token="headline-md" class="font-numeric text-headline-md text-on-surface">Service Level Agreement (SLA)</h2>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+                <!-- Response SLA -->
+                <div class="p-lg rounded-md bg-surface border border-outline flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-md" class="font-numeric text-label-md text-on-surface">Response SLA</span>
+                    <span data-design-text-token="body-sm" class="px-md py-xs rounded-full bg-success-100 text-success font-numeric text-body-sm">Met</span>
+                  </div>
+                  <span data-design-text-token="numeric-kpi" class="font-numeric text-numeric-kpi tabular-nums text-success">12 min</span>
+                  <span data-design-text-token="body-sm" class="font-numeric text-body-sm text-on-surface-muted">Max response target: 30 min</span>
+                </div>
+
+                <!-- Resolution SLA -->
+                <div class="p-lg rounded-md bg-surface border border-outline flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-md" class="font-numeric text-label-md text-on-surface">Resolution SLA</span>
+                    <span data-design-text-token="body-sm" class="px-md py-xs rounded-full bg-warning-100 text-warning font-numeric text-body-sm">At Risk</span>
+                  </div>
+                  <span data-design-text-token="numeric-kpi" class="font-numeric text-numeric-kpi tabular-nums text-warning">01:12:40</span>
+                  <div class="w-full h-2 rounded-full bg-sand overflow-hidden">
+                    <div class="w-3/4 h-full bg-secondary rounded-full"></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Assigned Technician Card -->
+            <article class="bg-surface-raised border border-outline rounded-lg p-[20px] shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-wrap items-center justify-between gap-lg">
+              <div class="flex items-center gap-md">
+                <div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-numeric text-label-md shrink-0">
+                  <span data-design-text-token="label-md">AS</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-md" class="font-numeric text-label-md text-on-surface">Ahmed Al-Saeed</span>
+                  <span data-design-text-token="body-sm" class="font-numeric text-body-sm text-on-surface-muted">Senior Plumbing &amp; HVAC Tech · Morning Shift</span>
+                  <div class="inline-flex items-center gap-xs text-primary">
+                    <span class="material-symbols-outlined text-[16px]">call</span>
+                    <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums">+966 55 412 8890</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- COMPONENT: button-secondary -->
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm h-[44px] px-lg rounded-md bg-surface-raised text-primary border border-outline font-numeric text-label-md transition-colors duration-state-change ease-state-change hover:bg-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+                <span data-design-text-token="label-md">Reassign</span>
+              </button>
+            </article>
+
+          </div>
+
+          <!-- Right Column (Details, Materials, Activity Timeline) -->
+          <div class="lg:col-span-5 flex flex-col gap-xl min-w-0">
+
+            <!-- Details Card -->
+            <article class="bg-surface-raised border border-outline rounded-lg p-[20px] shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col gap-lg">
+              <h2 data-design-text-token="headline-md" class="font-numeric text-headline-md text-on-surface">Ticket Details</h2>
+
+              <dl class="flex flex-col divide-y divide-outline">
+                <div class="py-sm first:pt-0 flex items-center justify-between gap-md">
+                  <dt data-design-text-token="body-sm" class="font-numeric text-body-sm text-on-surface-muted">Category</dt>
+                  <dd><span data-design-text-token="body-sm" class="px-md py-xs rounded-full bg-sand text-on-surface font-numeric text-body-sm">Plumbing</span></dd>
+                </div>
+                <div class="py-sm flex items-center justify-between gap-md">
+                  <dt data-design-text-token="body-sm" class="font-numeric text-body-sm text-on-surface-muted">Priority</dt>
+                  <dd><span data-design-text-token="body-sm" class="px-md py-xs rounded-full bg-error-100 text-error font-numeric text-body-sm">Urgent</span></dd>
+                </div>
+                <div class="py-sm flex items-center justify-between gap-md">
+                  <dt data-design-text-token="body-sm" class="font-numeric text-body-sm text-on-surface-muted">Reporter</dt>
+                  <dd data-design-text-token="label-md" class="font-numeric text-label-md text-on-surface">Noura Al-Otaibi · Unit B-14 (Elite Fashion)</dd>
+                </div>
+                <div class="py-sm flex items-center justify-between gap-md">
+                  <dt data-design-text-token="body-sm" class="font-numeric text-body-sm text-on-surface-muted">Source</dt>
+                  <dd data-design-text-token="body-md" class="font-numeric text-body-md text-on-surface">Tenant App</dd>
+                </div>
+                <div class="py-sm last:pb-0 flex items-center justify-between gap-md">
+                  <dt data-design-text-token="body-sm" class="font-numeric text-body-sm text-on-surface-muted">Opened At</dt>
+                  <dd data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-surface">16/12/2026 · 09:45</dd>
+                </div>
+              </dl>
+            </article>
+
+            <!-- Materials Used -->
+            <article class="bg-surface-raised border border-outline rounded-lg p-[20px] shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col gap-md">
+              <header class="flex items-center justify-between">
+                <h2 data-design-text-token="headline-md" class="font-numeric text-headline-md text-on-surface">Materials Used</h2>
+                <button type="button" class="inline-flex items-center gap-xs font-numeric text-label-md text-primary hover:text-primary-500">
+                  <span class="material-symbols-outlined text-[18px]">add</span>
+                  <span data-design-text-token="label-md">Add Material</span>
+                </button>
+              </header>
+
+              <ul class="flex flex-col divide-y divide-outline">
+                <li class="py-sm first:pt-0 flex items-center justify-between gap-md">
+                  <span data-design-text-token="body-md" class="font-numeric text-body-md text-on-surface">Chilled water pipe insulation sleeve</span>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-surface-muted">2 pcs</span>
+                </li>
+                <li class="py-sm flex items-center justify-between gap-md">
+                  <span data-design-text-token="body-md" class="font-numeric text-body-md text-on-surface">Thermal silicone sealant</span>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-surface-muted">1 tube</span>
+                </li>
+                <li class="py-sm last:pb-0 flex items-center justify-between gap-md">
+                  <span data-design-text-token="body-md" class="font-numeric text-body-md text-on-surface">Moisture-resistant sealing tape</span>
+                  <span data-design-text-token="numeric-md" class="font-numeric text-numeric-md tabular-nums text-on-surface-muted">1 roll</span>
+                </li>
+              </ul>
+            </article>
+
+            <!-- Activity Timeline & Comment Input -->
+            <article class="bg-surface-raised border border-outline rounded-lg p-[20px] shadow-[0_1px_2px_rgba(15,59,60,0.06)] flex flex-col gap-lg">
+              <h2 data-design-text-token="headline-md" class="font-numeric text-headline-md text-on-surface">Activity Log &amp; Comments</h2>
+
+              <div id="timeline-list" class="flex flex-col gap-md">
+                <div class="flex items-start gap-md">
+                  <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-numeric text-body-sm shrink-0">AS</div>
+                  <div class="flex-1 bg-surface border border-outline rounded-md p-md flex flex-col gap-xs">
+                    <div class="flex items-center justify-between">
+                      <span data-design-text-token="label-md" class="font-numeric text-label-md text-on-surface">Ahmed Al-Saeed</span>
+                      <span data-design-text-token="body-sm" class="font-numeric text-body-sm tabular-nums text-on-surface-muted">10:32</span>
+                    </div>
+                    <p data-design-text-token="body-sm" class="font-numeric text-body-sm text-on-surface">Located leak source at drain joint above false ceiling; replacing insulation sleeve now.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-md">
+                  <div class="w-8 h-8 rounded-full bg-sand text-on-surface flex items-center justify-center font-numeric text-body-sm shrink-0">NO</div>
+                  <div class="flex-1 bg-surface border border-outline rounded-md p-md flex flex-col gap-xs">
+                    <div class="flex items-center justify-between">
+                      <span data-design-text-token="label-md" class="font-numeric text-label-md text-on-surface">Noura Al-Otaibi (Tenant)</span>
+                      <span data-design-text-token="body-sm" class="font-numeric text-body-sm tabular-nums text-on-surface-muted">10:05</span>
+                    </div>
+                    <p data-design-text-token="body-sm" class="font-numeric text-body-sm text-on-surface">Thanks for the quick response, the technician is currently inside the store.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-md">
+                  <div class="w-8 h-8 rounded-full bg-primary-100 text-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[18px]">person_add</span>
+                  </div>
+                  <div class="flex flex-col gap-xs">
+                    <span data-design-text-token="body-sm" class="font-numeric text-body-sm text-on-surface">Technician Ahmed Al-Saeed assigned to ticket</span>
+                    <span data-design-text-token="body-sm" class="font-numeric text-body-sm tabular-nums text-on-surface-muted">09:57</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Add Comment Input -->
+              <form id="comment-form" class="flex items-center gap-sm pt-sm border-t border-outline">
+                <input id="comment-input" type="text" placeholder="Add a comment" class="flex-1 h-[44px] px-md rounded-md bg-surface text-on-surface placeholder:text-on-surface-muted border border-outline font-numeric text-body-md transition-colors duration-state-change focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                <button type="submit" aria-label="Send comment" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-md bg-primary text-on-primary hover:bg-primary-500 transition-colors duration-state-change shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">send</span>
+                </button>
+              </form>
+            </article>
+
+          </div>
+
+        </section>
+
+      </main>
+
+      <!-- Bottom Action Bar -->
+      <footer class="w-full bg-surface-raised border-t border-outline px-xl py-md">
+        <div class="w-full max-w-[1440px] mx-auto flex items-center justify-between gap-md">
+          <span data-design-text-token="body-sm" class="font-numeric text-body-sm text-on-surface-muted">Last updated: Today 10:32</span>
+          <div class="flex items-center gap-md">
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm h-[44px] px-lg rounded-md bg-surface-raised text-primary border border-outline font-numeric text-label-md transition-colors duration-state-change ease-state-change hover:bg-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-md">Escalate</span>
+            </button>
+
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm h-[44px] px-lg rounded-md bg-primary text-on-primary font-numeric text-label-md transition-colors duration-state-change ease-state-change hover:bg-primary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-md">Close Ticket</span>
+            </button>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('comment-form');
+      const input = document.getElementById('comment-input');
+      const list = document.getElementById('timeline-list');
+      if (form && input && list) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const text = input.value.trim();
+          if (!text) return;
+          const item = document.createElement('div');
+          item.className = 'flex items-start gap-md';
+          item.innerHTML =
+            '<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-numeric text-body-sm shrink-0">TM</div>' +
+            '<div class="flex-1 bg-surface border border-outline rounded-md p-md flex flex-col gap-xs">' +
+              '<div class="flex items-center justify-between">' +
+                '<span data-design-text-token="label-md" class="font-numeric text-label-md text-on-surface">Tarek Mansour</span>' +
+                '<span data-design-text-token="body-sm" class="font-numeric text-body-sm tabular-nums text-on-surface-muted">Just now</span>' +
+              '</div>' +
+              '<p data-design-text-token="body-sm" class="font-numeric text-body-sm text-on-surface"></p>' +
+            '</div>';
+          item.querySelector('p').textContent = text;
+          list.prepend(item);
+          input.value = '';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
