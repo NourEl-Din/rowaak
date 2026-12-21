@@ -72,6 +72,33 @@ function ScaledFrame({ src, width, height }: { src: string; width: number; heigh
   );
 }
 
+// A desktop page that fills its box: laid out at least minWidth wide, scaled down only as much as needed, scrolling inside.
+function FillFrame({ src, minWidth }: { src: string; minWidth: number }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState({ w: minWidth, h: 800, s: 1 });
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => {
+      const w = Math.max(minWidth, el.clientWidth);
+      const s = el.clientWidth / w;
+      setSize({ w, h: el.clientHeight / s, s });
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [minWidth]);
+  return (
+    <div ref={box} className="relative w-full h-full overflow-hidden">
+      <iframe
+        src={src}
+        title={src}
+        style={{ width: size.w, height: size.h, transform: `scale(${size.s})`, transformOrigin: "top right" }}
+        className="absolute top-0 right-0 border-0 bg-surface"
+      />
+    </div>
+  );
+}
+
 // A phone with real proportions: as tall as the space allows, width follows the screen's aspect.
 const PHONE_W = 375;
 const PHONE_H = 780;
@@ -135,7 +162,7 @@ export default function Tour() {
         </button>
       </header>
 
-      <div className="flex flex-wrap xl:flex-nowrap gap-lg p-lg xl:h-[calc(100vh-64px)] xl:min-h-[700px]">
+      <div className="flex flex-wrap min-[1700px]:flex-nowrap gap-lg p-lg min-[1700px]:h-[calc(100vh-64px)] min-[1700px]:min-h-[700px]">
         <aside className="w-[300px] shrink-0 bg-surface-raised rounded-lg border border-outline p-lg flex flex-col gap-md">
           <p className="font-body text-body-sm text-on-surface-muted">{scenario.pitch}</p>
           <ol className="flex flex-col gap-xs">
@@ -167,15 +194,15 @@ export default function Tour() {
           </div>
         </aside>
 
-        <section className="flex-1 xl:flex-none xl:w-[380px] flex flex-col items-center gap-sm h-[calc(100vh-112px)] min-h-[540px] xl:h-auto xl:min-h-0">
+        <section className="flex-1 min-[1700px]:flex-none min-[1700px]:w-[380px] flex flex-col items-center gap-sm h-[calc(100vh-112px)] min-h-[540px] min-[1700px]:h-auto min-[1700px]:min-h-0">
           <span className="font-label text-label-md text-primary-700">الموبايل</span>
           <Phone key={`p-${phone}-${nonce}`} src={phone} />
         </section>
 
-        <section className="w-full xl:w-auto xl:flex-1 flex flex-col gap-sm min-w-0 min-h-0">
+        <section className="w-full min-[1700px]:w-auto min-[1700px]:flex-1 flex flex-col gap-sm min-w-0 min-h-0">
           <span className="font-label text-label-md text-primary-700">لوحة تحكم الإدارة</span>
-          <div className="aspect-[1440/1000] xl:aspect-auto xl:flex-1 rounded-lg border border-outline shadow-[0_16px_40px_rgba(15,59,60,.18)] overflow-hidden bg-surface">
-            <ScaledFrame key={`c-${consoleUrl}-${nonce}`} src={consoleUrl} width={1440} height={1000} />
+          <div className="h-[calc(100vh-112px)] min-h-[540px] min-[1700px]:h-auto min-[1700px]:min-h-0 min-[1700px]:flex-1 rounded-lg border border-outline shadow-[0_16px_40px_rgba(15,59,60,.18)] overflow-hidden bg-surface">
+            <FillFrame key={`c-${consoleUrl}-${nonce}`} src={consoleUrl} minWidth={1180} />
           </div>
         </section>
       </div>
