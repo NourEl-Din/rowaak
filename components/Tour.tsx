@@ -109,19 +109,15 @@ function Phone({ src }: { src: string }) {
   useEffect(() => {
     const el = area.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => {
-      const byH = el.clientHeight;
-      const byW = ((el.clientWidth - 2 * BEZEL) * PHONE_H) / PHONE_W + 2 * BEZEL;
-      setH(Math.max(420, Math.min(byH, byW, PHONE_H + 2 * BEZEL)));
-    });
+    const ro = new ResizeObserver(() => setH(Math.max(360, Math.min(el.clientHeight, PHONE_H + 2 * BEZEL))));
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
   const w = ((h - 2 * BEZEL) * PHONE_W) / PHONE_H + 2 * BEZEL;
   return (
-    <div ref={area} className="flex-1 min-h-0 w-full flex justify-center items-start">
+    <div ref={area} style={{ width: w }} className="flex-1 min-h-0 flex justify-center items-start">
       <div style={{ width: w, height: h, borderWidth: BEZEL }}
-        className="rounded-[40px] border-primary-700 shadow-[0_24px_60px_rgba(15,59,60,.35)] overflow-hidden bg-surface shrink-0">
+        className="rounded-[36px] border-primary-700 shadow-[0_24px_60px_rgba(15,59,60,.35)] overflow-hidden bg-surface shrink-0">
         <ScaledFrame src={src} width={PHONE_W} height={PHONE_H} />
       </div>
     </div>
@@ -142,7 +138,7 @@ export default function Tour() {
   const last = st === scenario.steps.length - 1;
 
   return (
-    <div className="min-h-screen flex flex-col bg-sand-300">
+    <div className="min-h-screen flex flex-col bg-sand-300 min-w-[1000px]">
       <header className="bg-primary text-on-primary flex items-center gap-lg px-lg h-[64px] shrink-0">
         <Link href="/" className="flex items-center gap-sm">
           <ArchMark className="w-7 h-7 text-secondary" />
@@ -162,49 +158,49 @@ export default function Tour() {
         </button>
       </header>
 
-      <div className="flex flex-wrap min-[1700px]:flex-nowrap gap-lg p-lg min-[1700px]:h-[calc(100vh-64px)] min-[1700px]:min-h-[700px]">
-        <aside className="w-[300px] shrink-0 bg-surface-raised rounded-lg border border-outline p-lg flex flex-col gap-md">
-          <p className="font-body text-body-sm text-on-surface-muted">{scenario.pitch}</p>
-          <ol className="flex flex-col gap-xs">
-            {scenario.steps.map((s, i) => (
-              <li key={i}>
-                <button onClick={() => go(sc, i)} className={`w-full flex items-center gap-sm p-sm rounded-md text-right ${i === st ? "bg-primary-100" : "hover:bg-sand"}`}>
-                  <span className={`w-6 h-6 rounded-full flex items-center justify-center font-numeric text-[13px] shrink-0 ${i < st ? "bg-success text-surface-raised" : i === st ? "bg-primary text-on-primary" : "bg-sand text-on-surface-muted"}`}>
-                    {i < st ? "✓" : i + 1}
-                  </span>
-                  <span className={`font-body text-body-sm ${i === st ? "text-primary font-label" : "text-on-surface"}`}>{s.title}</span>
-                </button>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-auto flex flex-col gap-sm p-md rounded-lg bg-sand border border-outline animate-enter" key={`${sc}-${st}`}>
-            <span className="self-start px-sm py-xs rounded-full bg-secondary-100 text-secondary-700 font-label text-[12px]">{step.who}</span>
-            <h2 className="font-headline text-headline-md text-on-surface">{step.title}</h2>
-            <p className="font-body text-body-md text-on-surface">{step.body}</p>
-          </div>
-          <div className="flex gap-sm">
-            <button disabled={st === 0} onClick={() => go(sc, st - 1)} className="h-[44px] px-md rounded-md border border-outline font-label text-label-md disabled:opacity-40">السابق</button>
+      <div className="h-[calc(100vh-64px)] min-h-[500px] flex flex-col gap-md p-md">
+        <div className="shrink-0 bg-surface-raised rounded-lg border border-outline px-lg py-md flex flex-col gap-sm">
+          <div className="flex items-center gap-md">
+            <ol className="flex items-center gap-xs flex-wrap flex-1">
+              {scenario.steps.map((s, i) => (
+                <li key={i}>
+                  <button onClick={() => go(sc, i)} className={`flex items-center gap-xs px-sm py-xs rounded-full ${i === st ? "bg-primary-100" : "hover:bg-sand"}`}>
+                    <span className={`w-6 h-6 rounded-full flex items-center justify-center font-numeric text-[13px] shrink-0 ${i < st ? "bg-success text-surface-raised" : i === st ? "bg-primary text-on-primary" : "bg-sand text-on-surface-muted"}`}>
+                      {i < st ? "✓" : i + 1}
+                    </span>
+                    <span className={`font-body text-body-sm whitespace-nowrap ${i === st ? "text-primary font-label" : "text-on-surface"}`}>{s.title}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <button disabled={st === 0} onClick={() => go(sc, st - 1)} className="h-[40px] px-md rounded-md border border-outline font-label text-label-md disabled:opacity-40 shrink-0">السابق</button>
             <button
               onClick={() => (last ? go((sc + 1) % SCENARIOS.length, 0) : go(sc, st + 1))}
-              className="flex-1 h-[44px] rounded-md bg-primary text-on-primary font-label text-label-md flex items-center justify-center gap-xs"
+              className="h-[40px] px-lg rounded-md bg-primary text-on-primary font-label text-label-md flex items-center justify-center gap-xs shrink-0"
             >
               {last ? `السيناريو التالي: ${SCENARIOS[(sc + 1) % SCENARIOS.length].title}` : "الخطوة التالية"}
               <span className="material-symbols-outlined text-[18px]">arrow_back</span>
             </button>
           </div>
-        </aside>
-
-        <section className="flex-1 min-[1700px]:flex-none min-[1700px]:w-[380px] flex flex-col items-center gap-sm h-[calc(100vh-112px)] min-h-[540px] min-[1700px]:h-auto min-[1700px]:min-h-0">
-          <span className="font-label text-label-md text-primary-700">الموبايل</span>
-          <Phone key={`p-${phone}-${nonce}`} src={phone} />
-        </section>
-
-        <section className="w-full min-[1700px]:w-auto min-[1700px]:flex-1 flex flex-col gap-sm min-w-0 min-h-0">
-          <span className="font-label text-label-md text-primary-700">لوحة تحكم الإدارة</span>
-          <div className="h-[calc(100vh-112px)] min-h-[540px] min-[1700px]:h-auto min-[1700px]:min-h-0 min-[1700px]:flex-1 rounded-lg border border-outline shadow-[0_16px_40px_rgba(15,59,60,.18)] overflow-hidden bg-surface">
-            <FillFrame key={`c-${consoleUrl}-${nonce}`} src={consoleUrl} minWidth={1180} />
+          <div className="flex items-baseline gap-sm animate-enter" key={`${sc}-${st}`}>
+            <span className="px-sm py-xs rounded-full bg-secondary-100 text-secondary-700 font-label text-[12px] shrink-0">{step.who}</span>
+            <h2 className="font-headline text-[18px] text-on-surface shrink-0">{step.title}:</h2>
+            <p className="font-body text-body-md text-on-surface">{step.body}</p>
           </div>
-        </section>
+        </div>
+
+        <div className="flex-1 min-h-0 flex gap-md">
+          <section className="shrink-0 flex flex-col items-center gap-xs min-h-0">
+            <span className="font-label text-label-md text-primary-700">الموبايل</span>
+            <Phone key={`p-${phone}-${nonce}`} src={phone} />
+          </section>
+          <section className="flex-1 flex flex-col gap-xs min-w-0 min-h-0">
+            <span className="font-label text-label-md text-primary-700">لوحة تحكم الإدارة</span>
+            <div className="flex-1 min-h-0 rounded-lg border border-outline shadow-[0_16px_40px_rgba(15,59,60,.18)] overflow-hidden bg-surface">
+              <FillFrame key={`c-${consoleUrl}-${nonce}`} src={consoleUrl} minWidth={1100} />
+            </div>
+          </section>
+        </div>
       </div>
     </div>
   );
