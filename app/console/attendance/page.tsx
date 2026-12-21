@@ -1,4 +1,4 @@
-import Screen from "@/screens/generated/Attendance";
+import Screen from "@/screens/live/Attendance";
 
 export const metadata = { title: "الحضور والورديات · رِواق" };
 

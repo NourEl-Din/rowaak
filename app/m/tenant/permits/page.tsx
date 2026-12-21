@@ -1,4 +1,4 @@
-import Screen from "@/screens/generated/TenantPermits";
+import Screen from "@/screens/live/TenantPermitsPage";
 
 export const metadata = { title: "التصاريح · رِواق" };
 

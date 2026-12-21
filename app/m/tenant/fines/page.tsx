@@ -1,4 +1,4 @@
-import Screen from "@/screens/generated/TenantFines";
+import Screen from "@/screens/live/TenantFines";
 
 export const metadata = { title: "المخالفات · رِواق" };
 

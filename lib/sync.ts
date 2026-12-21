@@ -23,7 +23,7 @@ function room() {
 
 function shared(): SharedState {
   const s = useDemo.getState();
-  return { tickets: s.tickets, activity: s.activity, nextId: s.nextId, seededAt: s.seededAt, event: s.event };
+  return { tickets: s.tickets, activity: s.activity, nextId: s.nextId, seededAt: s.seededAt, event: s.event, permits: s.permits, fines: s.fines, scanned: s.scanned, nextPermit: s.nextPermit, nextFine: s.nextFine };
 }
 
 function applyRemote(state: SharedState) {
@@ -62,12 +62,13 @@ export function startSync() {
       console.warn("sync load failed", error.message);
       return;
     }
-    if (data?.state) applyRemote(data.state as SharedState);
+    // A row saved by an older version of the demo lacks the newer lists: start it fresh.
+    if (data?.state && (data.state as SharedState).permits) applyRemote(data.state as SharedState);
     else await push();
 
     useDemo.subscribe((s, p) => {
       if (applyingRemote) return;
-      if (s.tickets !== p.tickets || s.activity !== p.activity || s.nextId !== p.nextId || s.seededAt !== p.seededAt) push();
+      if (s.tickets !== p.tickets || s.activity !== p.activity || s.permits !== p.permits || s.fines !== p.fines || s.scanned !== p.scanned || s.seededAt !== p.seededAt) push();
     });
 
     client!

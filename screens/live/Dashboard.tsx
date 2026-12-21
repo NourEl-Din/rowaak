@@ -1,4 +1,5 @@
 // Based on design/stitch/_2 (generated), with live counts, critical tickets and activity from the demo store.
+import { AttendanceOf, PendingPermits } from "@/components/live/AttendanceLive";
 import { OpenCount, CriticalCount, CriticalRows, ActivityRows } from "@/components/live/DashboardLive";
 import Link from "next/link";
 import ConsoleSidebar from "@/components/ConsoleSidebar";
@@ -160,7 +161,7 @@ export default function Dashboard() {
                 </div>
                 <div className="flex flex-col gap-xs">
                   <span data-design-text-token="numeric-kpi" className="font-numeric text-numeric-kpi tabular-nums text-on-surface">
-                    {"182/196"}
+                    <AttendanceOf />
                   </span>
                   {" "}
                   <span data-design-text-token="body-sm" className="font-body text-body-sm text-on-surface-muted">
@@ -180,7 +181,7 @@ export default function Dashboard() {
                 </div>
                 <div className="flex flex-col gap-xs">
                   <span data-design-text-token="numeric-kpi" className="font-numeric text-numeric-kpi tabular-nums text-on-surface">
-                    {"9"}
+                    <PendingPermits />
                   </span>
                   {" "}
                   <span data-design-text-token="body-sm" className="font-body text-body-sm text-on-surface-muted">

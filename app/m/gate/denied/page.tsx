@@ -1,12 +1,12 @@
-import Nav from "@/components/Nav";
-import Screen from "@/screens/generated/GateDenied";
+import { Suspense } from "react";
+import Screen from "@/screens/live/GateResult";
 
 export const metadata = { title: "ممنوع الدخول · رِواق" };
 
 export default function Page() {
   return (
-    <Nav to={{ arrow_forward: "/m/gate", "إبلاغ المشرف": "/m/gate" }}>
-      <Screen />
-    </Nav>
+    <Suspense>
+      <Screen allowed={false} />
+    </Suspense>
   );
 }

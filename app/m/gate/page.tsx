@@ -1,12 +1,12 @@
-import Nav from "@/components/Nav";
-import Screen from "@/screens/generated/Gate";
+import { Suspense } from "react";
+import Screen from "@/screens/live/GatePage";
 
 export const metadata = { title: "بوابة التحميل · رِواق" };
 
 export default function Page() {
   return (
-    <Nav to={{ "مسح رمز QR": "/m/gate/allowed", "تحقق": "/m/gate/denied" }}>
+    <Suspense>
       <Screen />
-    </Nav>
+    </Suspense>
   );
 }
