@@ -1,4 +1,4 @@
-import Screen from "@/screens/generated/PublicReport";
+import Screen from "@/screens/live/PublicReport";
 
 export const metadata = { title: "بلاغ الزائر بالـ QR · رِواق" };
 

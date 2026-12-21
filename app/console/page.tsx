@@ -1,4 +1,4 @@
-import Screen from "@/screens/generated/Dashboard";
+import Screen from "@/screens/live/Dashboard";
 
 export const metadata = { title: "لوحة التحكم · رِواق" };
 

@@ -1,4 +1,4 @@
-import Screen from "@/screens/generated/TechJobs";
+import Screen from "@/screens/live/TechJobs";
 
 export const metadata = { title: "مهامي · رِواق" };
 

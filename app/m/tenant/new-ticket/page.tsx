@@ -1,7 +1,12 @@
-import Screen from "@/screens/generated/TenantNewTicket";
+import { Suspense } from "react";
+import Screen from "@/screens/live/TenantNewTicket";
 
 export const metadata = { title: "بلاغ صيانة جديد · رِواق" };
 
 export default function Page() {
-  return <Screen />;
+  return (
+    <Suspense>
+      <Screen />
+    </Suspense>
+  );
 }

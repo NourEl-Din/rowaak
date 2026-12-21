@@ -1,5 +1,6 @@
 "use client";
 import { create } from "zustand";
+import { useEffect, useState } from "react";
 import { persist, createJSONStorage } from "zustand/middleware";
 
 export type TicketStatus = "new" | "assigned" | "in_progress" | "awaiting_verify" | "on_hold" | "closed";
@@ -28,13 +29,13 @@ export type Ticket = {
 
 export type Activity = { at: number; text: string; tone: "ok" | "warn" | "bad" | "info" };
 
-export const TECHNICIAN = "أحمد سمير";
-export const INSPECTOR = "منى عادل";
+export const TECHNICIAN = "أحمد السعيد";
+export const INSPECTOR = "طارق العتيبي";
 export const MANAGER = "طارق منصور";
 
 const min = 60_000;
 
-function seed(now = Date.now()): { tickets: Ticket[]; activity: Activity[]; nextId: number } {
+function seed(now = Date.now()): { tickets: Ticket[]; activity: Activity[]; nextId: number; seededAt: number } {
   const t = (p: Partial<Ticket> & Pick<Ticket, "id" | "title" | "unit" | "status">): Ticket => ({
     floor: "الدور الأرضي",
     category: "سباكة",
@@ -61,6 +62,13 @@ function seed(now = Date.now()): { tickets: Ticket[]; activity: Activity[]; next
     t({ id: "TK-1047", title: "باب الطوارئ لا يغلق", unit: "بوابة 4", status: "new", priority: "high", category: "مدني", source: "quality", createdAt: now - 6 * min, slaMinutes: 120 }),
     t({ id: "TK-1036", title: "انسداد صرف المطبخ", unit: "F-07", floor: "ساحة المطاعم", status: "on_hold", category: "سباكة", holdReason: "بانتظار قطع غيار", assignee: "سامح علي", createdAt: now - 300 * min }),
     t({ id: "TK-1031", title: "سلم كهربائي متوقف", unit: "سلم 2", status: "awaiting_verify", priority: "urgent", category: "سلالم ومصاعد", assignee: "وليد حسن", createdAt: now - 160 * min, afterPhoto: true }),
+    t({ id: "TK-1041", title: "ضعف التبريد في المعرض", unit: "G-08", status: "new", priority: "high", category: "تكييف", createdAt: now - 20 * min, slaMinutes: 120 }),
+    t({ id: "TK-1037", title: "تنظيف زجاج الممر الشرقي", unit: "S-04", floor: "الدور الثاني", status: "assigned", category: "نظافة", source: "quality", assignee: "سعاد درويش", createdAt: now - 50 * min }),
+    t({ id: "TK-1040", title: "تذبذب كهرباء لوحة التوزيع", unit: "E-02", floor: "الدور الأول", status: "in_progress", priority: "high", category: "كهرباء", assignee: "مصطفى فتحي", createdAt: now - 110 * min, slaMinutes: 120 }),
+    t({ id: "TK-1043", title: "معالجة رش وقائي", unit: "ساحة المطاعم", floor: "الدور الثاني", status: "in_progress", category: "مكافحة حشرات", source: "pest", assignee: "شركة بيست جارد", createdAt: now - 30 * min }),
+    t({ id: "TK-1033", title: "تغيير محبس مياه", unit: "B-02", floor: "الدور الأول", status: "awaiting_verify", category: "سباكة", source: "paid", assignee: "سامح علي", createdAt: now - 200 * min, afterPhoto: true }),
+    t({ id: "TK-1035", title: "إصلاح شفاط المطبخ", unit: "F-03", floor: "ساحة المطاعم", status: "on_hold", category: "تكييف", holdReason: "بانتظار دخول المحل", assignee: "كريم فوزي", createdAt: now - 260 * min }),
+    t({ id: "TK-1025", title: "قفل باب دورة المياه", unit: "دورة مياه 3", status: "closed", category: "مدني", source: "qr", createdAt: now - 600 * min }),
     t({ id: "TK-1028", title: "أرضية زلقة عند المدخل", unit: "بوابة 1", status: "closed", category: "نظافة", source: "qr", createdAt: now - 400 * min }),
   ];
   const activity: Activity[] = [
@@ -68,13 +76,14 @@ function seed(now = Date.now()): { tickets: Ticket[]; activity: Activity[]; next
     { at: now - 25 * min, text: "سجّل فريق النظافة حضور 18 من 24 في وردية الصباح", tone: "info" },
     { at: now - 42 * min, text: "تصريح دخول بضائع لكافيه ليالي موقوف مالياً", tone: "bad" },
   ];
-  return { tickets, activity, nextId: 1088 };
+  return { tickets, activity, nextId: 1088, seededAt: now };
 }
 
 type State = {
   tickets: Ticket[];
   activity: Activity[];
   nextId: number;
+  seededAt: number;
   toast?: { id: number; text: string };
   createPublicReport: (issue: string, location: { unit: string; floor: string; label: string }, note?: string) => string;
   assign: (id: string, who?: string) => void;
@@ -83,6 +92,9 @@ type State = {
   submitForVerification: (id: string, note?: string) => void;
   approve: (id: string) => void;
   reject: (id: string, reason: string) => void;
+  comment: (id: string, text: string) => void;
+  createTicket: (p: Pick<Ticket, "title" | "unit" | "floor" | "category" | "priority" | "source" | "reporter"> & { description?: string }) => string;
+  notify: (text: string, tone?: Activity["tone"]) => void;
   dismissToast: () => void;
   reset: () => void;
 };
@@ -135,6 +147,24 @@ export const useDemo = create<State>()(
         approve: (id) => update(id, () => ({ status: "closed" }), { who: INSPECTOR, text: "اعتماد الجودة وإغلاق البلاغ" }, { text: `أُغلق ${id} بعد اعتماد الجودة`, tone: "ok" }),
         reject: (id, reason) =>
           update(id, () => ({ status: "in_progress" }), { who: INSPECTOR, text: `رفض الجودة: ${reason}` }, { text: `رفضت الجودة إصلاح ${id}`, tone: "bad" }),
+        comment: (id, text) => update(id, () => ({}), { who: MANAGER, text }),
+        createTicket: (p) => {
+          const id = `TK-${get().nextId}`;
+          const now = Date.now();
+          const sla = p.priority === "urgent" ? 60 : p.priority === "high" ? 120 : 240;
+          const ticket: Ticket = {
+            ...p, id, status: "new", createdAt: now, slaMinutes: sla,
+            timeline: [{ at: now, who: p.reporter ?? "", text: `تم فتح البلاغ من ${SOURCE_LABEL[p.source].label}` }],
+          };
+          set((s) => ({
+            tickets: [ticket, ...s.tickets],
+            nextId: s.nextId + 1,
+            activity: [{ at: now, text: `بلاغ جديد ${id}: ${p.title} · ${p.unit}`, tone: "warn" }, ...s.activity],
+            toast: { id: now, text: `بلاغ جديد ${id}: ${p.title}` },
+          }));
+          return id;
+        },
+        notify: (text, tone = "info") => set((s) => ({ activity: [{ at: Date.now(), text, tone }, ...s.activity], toast: { id: Date.now(), text } })),
         dismissToast: () => set({ toast: undefined }),
         reset: () => set({ ...seed(), toast: undefined }),
       };
@@ -150,7 +180,7 @@ if (typeof window !== "undefined") {
   });
 }
 
-export const openTicketCount = (s: Pick<State, "tickets">) => 20 + s.tickets.filter((t) => t.status !== "closed").length;
+export const openTicketCount = (s: Pick<State, "tickets">) => 16 + s.tickets.filter((t) => t.status !== "closed").length;
 
 export function slaState(t: Ticket, now = Date.now()) {
   const elapsed = (now - t.createdAt) / min;
@@ -190,3 +220,13 @@ export const SOURCE_LABEL: Record<Source, { label: string; icon: string }> = {
   paid: { label: "خدمة مدفوعة", icon: "request_quote" },
   pest: { label: "مكافحة الحشرات", icon: "pest_control" },
 };
+
+// True once the saved demo state has loaded in the browser (avoids server/client mismatch).
+export function useReady() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    if (useDemo.persist.hasHydrated()) setReady(true);
+    return useDemo.persist.onFinishHydration(() => setReady(true));
+  }, []);
+  return ready;
+}
